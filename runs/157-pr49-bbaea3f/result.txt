@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=pack/disable-elokosa pr=49 sha=bbaea3fbb56b89f798039087116c424b8e8670b4 run=157
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
