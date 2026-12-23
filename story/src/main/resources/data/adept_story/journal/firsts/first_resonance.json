@@ -1,0 +1,17 @@
+{
+  "trigger": {
+    "type": "focus_resonance"
+  },
+  "text": {
+    "public": [
+      "adept_story.journal.firsts.first_resonance.public"
+    ],
+    "streamer": [
+      "adept_story.journal.firsts.first_resonance.streamer"
+    ]
+  },
+  "note": {
+    "public": "adept_story.journal.firsts.first_resonance.note.public",
+    "streamer": "adept_story.journal.firsts.first_resonance.note.streamer"
+  }
+}
