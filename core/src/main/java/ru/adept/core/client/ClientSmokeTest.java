@@ -62,6 +62,7 @@ public final class ClientSmokeTest {
             new Scene("gauss_third", 22.5, 1.0, 2.5, 0, 0, false),
             new Scene("gauss_table", 22.5, 1.0, 2.5, 0, 0, true),
             new Scene("gauss_table_apex", 22.5, 1.0, 2.5, 0, 0, true),
+            new Scene("pair_choice", 22.5, 1.0, 2.5, 0, 0, true),
             // Энергоклинок и тяжёлая броня: модели на витрине, броня на игроке, мастерская (GaussScenes).
             new Scene("blade_proto", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("blade_final", 22.5, 1.2, 2.5, 0, 0, false),
