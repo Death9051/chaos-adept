@@ -75,7 +75,8 @@
 ## Что показал fullpack (05.11)
 
 - Improved Mobs: команда ядра при смене уровня узлов вызывается. Рост сложности со временем выключен конфигом (PR #25). Для Обсидилита и Перчатки (Bosses of Mass Destruction) Improved Mobs не может собрать настройки и пропускает их.
-- GeckoLib 4.9.3: несколько анимаций не читаются (idle, attack, attack\_single, supernova — похоже, Mowzie's Mobs). Проверить в игре; при необходимости закрепить версию GeckoLib, под которую собран Mowzie's.
+- GeckoLib 4.9.3 остаётся (разбор 15.11, срез 4). Не читаются 6 анимаций с битыми данными в самих модах: в ключевых кадрах стоит «-» или «NaN» вместо числа. Born in Chaos: idle у малого скелета, малого скелета-демона и костяного беса, attack у алого преследователя — эти движения не играют, мобы работают. Mowzie's Mobs: supernova у Умвути (в сборке выключен) и attack_single у элокосы-ревуна — новый моб Mowzie's 1.8, появляется по умолчанию; в «Мобах» его нет, вопрос «Ядру» в questions.md. Закрепление версии не помогает: тот же строгий разбор выражений есть и в 4.8.3, а Mowzie's требует не ниже 4.8.3. Чинить копией файлов нельзя (ассеты чужих модов) — ждать исправления у авторов. Наши модели (гаусс) грузятся со всей сборкой без ошибок.
+- Improved Mobs рисует надпись «Difficulty» в углу экрана — выключена клиентским конфигом (pack/config/improvedmobs/client.toml).
 - Размер свёрнутого броненосца менял Improved Mobs (масштаб ±10 %); наши мобы исключены из его изменений (PR #25).
 - Мелочи без влияния: ModernFix и Lithium спорят за один метод (ModernFix уступает); EMI без перевода тегов Terralith и Mowzie's; у верблюда нет правила спавна.
 - Подтянутые зависимости: Lithostitched (Tectonic, Terralith), TenshiLib (Improved Mobs), Cloth Config и CERBON's API (Bosses of Mass Destruction), Kotlin for Forge и libIPN (Inventory Profiles Next), Searchables (Controlling).
