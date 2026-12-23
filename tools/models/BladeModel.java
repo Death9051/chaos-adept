@@ -177,25 +177,42 @@ public class BladeModel extends GaussModel {
         both(Mat.ARC, 2, -4, -0.5, 1, 1, 1);
     }
 
-    /** Гнездо с кристаллом на грани стержня: спереди (dir 0), сзади (1), справа (2), слева (3). */
+    /** Пустое гнездо на грани стержня: спереди (dir 0), сзади (1), справа (2), слева (3). */
     static void socket(int dir) {
         switch (dir) {
             case 0 -> {
-                box(Mat.CRYSTAL, -1, 25, -2.1, 2, 3, 1);
                 box(Mat.BRASS, -1.5, 24, -2.4, 3, 1, 1);
             }
             case 1 -> {
-                box(Mat.CRYSTAL, -1, 25, 1.1, 2, 3, 1);
                 box(Mat.BRASS, -1.5, 24, 1.4, 3, 1, 1);
             }
             case 2 -> {
-                box(Mat.CRYSTAL, 1.1, 25, -1, 1, 3, 2);
                 box(Mat.BRASS, 1.4, 24.05, -1.5, 1, 1, 3);
             }
             default -> {
-                box(Mat.CRYSTAL, -2.1, 25, -1, 1, 3, 2);
                 box(Mat.BRASS, -2.4, 24.05, -1.5, 1, 1, 3);
             }
+        }
+    }
+
+    /**
+     * Кристалл фокуса в гнезде: целый камень или два осколка со сдвигом. Кости focus_crystalN_ok и _cracked,
+     * видны, когда в гнезде стоит фокус (client/EnergyBladeRenderer).
+     */
+    static void crystal(int dir) {
+        boolean x = dir >= 2;
+        double near = dir == 0 || dir == 3 ? -2.1 : 1.1;
+        double out = dir == 0 || dir == 3 ? -0.5 : 0.5;
+        int w = x ? 1 : 2, d = x ? 2 : 1;
+        part("focus", "crystal" + dir + "_ok");
+        box(Mat.FOCUS, x ? near : -1, 25, x ? -1 : near, w, 3, d);
+        part("focus", "crystal" + dir + "_cracked");
+        box(Mat.FOCUS, x ? near : -1, 25, x ? -1 : near, w, 1, d);
+        Cube shard = box(Mat.FOCUS, x ? near + out : -0.6, 26.3, x ? -0.6 : near + out, w, 2, d);
+        if (x) {
+            shard.rotX(24);
+        } else {
+            shard.rotZ(24);
         }
     }
 
@@ -227,6 +244,9 @@ public class BladeModel extends GaussModel {
         // Вершина «Перехлёст»: разрядники между гнёздами.
         part("focus", "apex");
         both(Mat.ARC, 3.9, 25.5, -0.5, 1, 2, 1);
+        for (int i = 0; i < 4; i++) {
+            crystal(i);
+        }
     }
 
     static void contour() {
@@ -365,7 +385,7 @@ public class BladeModel extends GaussModel {
         Files.createDirectories(assets.resolve("textures/artifact"));
         Files.createDirectories(assets.resolve("animations/item"));
         Files.writeString(assets.resolve("geo/item/energy_blade.geo.json"), geoJson(), StandardCharsets.UTF_8);
-        Files.writeString(assets.resolve("animations/item/energy_blade.animation.json"), BLADE_ANIMATIONS, StandardCharsets.UTF_8);
+        writeNew(assets.resolve("animations/item/energy_blade.animation.json"), BLADE_ANIMATIONS);
         ImageIO.write(texture, "png", assets.resolve("textures/artifact/energy_blade.png").toFile());
         ImageIO.write(glowmask, "png", assets.resolve("textures/artifact/energy_blade_glowmask.png").toFile());
         System.out.println("Кубов: " + CUBES.size() + ", костей: " + BONES.size() + ", текстура " + texW + "×" + texH);

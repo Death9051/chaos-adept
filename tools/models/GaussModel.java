@@ -87,6 +87,8 @@ public class GaussModel {
         FIELD,
         /** Кромка поля: глубже по цвету, чем само поле. */
         FIELD_EDGE,
+        /** Кристалл фокуса: оттенки серого, цвет по кристаллу даёт рендер. Светится целиком. */
+        FOCUS,
         /** Сырое поле: неровное, с тёмными провалами. */
         FIELD_RAW,
         /** Манекен для предпросмотра брони, в модель не попадает. */
@@ -724,6 +726,9 @@ public class GaussModel {
                     return ARC[3];
                 }
                 return ARC[midA ? 0 : y % 7 == 3 ? 1 : 2];
+            case FOCUS:
+                glow[0] = true;
+                return f == Face.UP || (side && b == B - 1 && a == 0) ? 0xFFFFFF : side && b < B / 2 ? 0xA8A8A8 : 0xE6E6E6;
             case FIELD_EDGE:
                 glow[0] = true;
                 return ARC[3];
@@ -1014,6 +1019,10 @@ public class GaussModel {
                     if (part.startsWith("add")) {
                         return part.charAt(3) - '0' <= add[i];
                     }
+                    if (part.startsWith("crystal")) {
+                        // Кристаллы фокусов: в предпросмотре — целые во всех открытых гнёздах.
+                        return part.endsWith("_ok") && part.charAt(7) - '0' <= base[i];
+                    }
                     return apex[i];
                 }
             }
@@ -1202,12 +1211,22 @@ public class GaussModel {
 
     /** Могут ли две кости быть видны одновременно: разные варианты основы одного сегмента — нет. */
     static boolean together(String a, String b) {
+        if (a.contains("_crystal") && b.contains("_crystal") && !a.equals(b) && a.charAt(13) == b.charAt(13)) {
+            return false;
+        }
         for (String s : SEGMENTS) {
             if (a.startsWith(s + "_base") && b.startsWith(s + "_base")) {
                 return a.equals(b);
             }
         }
         return true;
+    }
+
+    /** Анимации пишутся только в первый раз: дальше их правят в самом файле, генератор правок не затирает. */
+    static void writeNew(Path file, String text) throws IOException {
+        if (Files.notExists(file)) {
+            Files.writeString(file, text, StandardCharsets.UTF_8);
+        }
     }
 
     public static void main(String[] args) throws IOException {
@@ -1221,7 +1240,7 @@ public class GaussModel {
         Files.createDirectories(assets.resolve("textures/artifact"));
         Files.writeString(assets.resolve("geo/item/gauss_gun.geo.json"), geoJson(), StandardCharsets.UTF_8);
         Files.createDirectories(assets.resolve("animations/item"));
-        Files.writeString(assets.resolve("animations/item/gauss_gun.animation.json"), ANIMATIONS, StandardCharsets.UTF_8);
+        writeNew(assets.resolve("animations/item/gauss_gun.animation.json"), ANIMATIONS);
         ImageIO.write(texture, "png", assets.resolve("textures/artifact/gauss_gun.png").toFile());
         ImageIO.write(glowmask, "png", assets.resolve("textures/artifact/gauss_gun_glowmask.png").toFile());
         System.out.println("Кубов: " + CUBES.size() + ", костей: " + BONES.size() + ", текстура " + texW + "×" + texH);
