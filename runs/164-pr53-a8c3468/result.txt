@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=cancelled
+branch=build/slice4-glow-closed pr=53 sha=a8c34683f0a8159ff39f2007f8442b518206f7b8 run=164
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
