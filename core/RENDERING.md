@@ -12,6 +12,9 @@
   `entityTranslucent`, `itemEntityTranslucentCull`, блоки через `BlockRenderDispatcher`.
 - Свечение (кристаллы, сегменты, глаза мобов) — отдельным слоем `RenderType.eyes` / `entityTranslucentEmissive`
   или glowmask GeckoLib; не через полную яркость основного слоя.
+- `RenderType.eyes` прибавляет цвет к основе. Цвет светящегося текселя делится между слоями: 25% в текстуре, 75% в glowmask
+  (`GLOW_BASE` в `tools/models/GaussModel.java`). Полный цвет в обоих слоях удваивается, и голубой выходит белым.
+- Базовый слой под `eyes` — без сдвига по глубине: `entityCutoutNoCull`, не `armorCutoutNoCull`, иначе свечение не видно.
 - Частицы — ванильные типы (`DustParticleOptions`, `ELECTRIC_SPARK` и т. п.) или свои с
   `ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT` / `OPAQUE`. Своих `ParticleRenderType` с особым состоянием рендера не заводим.
 - Интерфейсы (экраны, строки на экране) рисуются через `GuiGraphics` — Iris их не трогает.

@@ -405,7 +405,7 @@
   "adept_core.gauss_table.name": "Гаусс-пушка",
   "adept_core.gauss_table.subtitle": "Артефакт · прокачка %s из %s",
   "adept_core.gauss_table.projection": "Проекция артефакта",
-  "adept_core.gauss_table.chip.whole": "Пушка целиком",
+  "adept_core.gauss_table.chip.whole": "Артефакт целиком",
   "adept_core.gauss_table.chip.focus": "Фокус · %s · %s/%s",
   "adept_core.gauss_table.chip.try": "Примерка · %s",
   "adept_core.gauss_table.magazine": "Магазин",

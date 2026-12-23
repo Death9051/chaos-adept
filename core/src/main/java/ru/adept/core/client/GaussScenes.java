@@ -43,12 +43,12 @@ final class GaussScenes {
             case "gauss_proto" -> show(server, o, "gauss_gun", 0, 0.8, 110, 1.8);
             case "gauss_partial" -> show(server, o, "gauss_gun", PARTIAL, 0.8, 110, 1.8);
             case "gauss_final" -> show(server, o, "gauss_gun", FINAL, 0.8, 110, 1.8);
-            case "blade_proto" -> show(server, o, "energy_blade", 0, 0.5, 20, 0.2);
-            case "blade_final" -> show(server, o, "energy_blade", FINAL, 0.5, 20, 0.2);
-            case "armor_proto" -> show(server, o, "heavy_armor_display", 0, 1.1, 25, 0.1);
-            case "armor_partial" -> show(server, o, "heavy_armor_display", PARTIAL, 1.1, 25, 0.1);
-            case "armor_final" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 25, 0.1);
-            case "armor_back" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 205, 0.1);
+            case "blade_proto" -> show(server, o, "energy_blade", 0, 0.65, 200, 0.3);
+            case "blade_final" -> show(server, o, "energy_blade", FINAL, 0.65, 200, 0.3);
+            case "armor_proto" -> show(server, o, "heavy_armor_display", 0, 1.1, 205, 0.1);
+            case "armor_partial" -> show(server, o, "heavy_armor_display", PARTIAL, 1.1, 205, 0.1);
+            case "armor_final" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 205, 0.1);
+            case "armor_back" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 25, 0.1);
             case "armor_worn" -> {
                 run(server, "kill @e[tag=gauss_show]");
                 run(server, "adept artifact heavy @p 3 3 1");
@@ -126,7 +126,8 @@ final class GaussScenes {
     }
 
     /**
-     * Модель на площадке: предмет-витрина, облик задан данными предмета. scale — размер, yaw — поворот витрины,
+     * Модель на площадке: предмет-витрина, облик задан данными предмета. scale — размер, yaw — поворот витрины (сама витрина
+     * доворачивает предмет на 180°: лицом к камере модель стоит при yaw около 180),
      * dy — высота над полом.
      */
     private static void show(MinecraftServer server, BlockPos o, String item, int look, double scale, int yaw, double dy) {
