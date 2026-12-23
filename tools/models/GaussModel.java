@@ -726,7 +726,7 @@ public class GaussModel {
                 return ARC[midA ? 0 : y % 7 == 3 ? 1 : 2];
             case FIELD_EDGE:
                 glow[0] = true;
-                return ARC[f == Face.NORTH || f == Face.SOUTH ? 3 : 2];
+                return ARC[3];
             case FIELD_RAW:
                 glow[0] = true;
                 return ARC[(y + x) % 3 == 0 ? 3 : (f == Face.NORTH || f == Face.SOUTH) && midA ? 1 : 2];
