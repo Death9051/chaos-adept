@@ -45,6 +45,7 @@ final class GaussScenes {
             case "gauss_final" -> show(server, o, "gauss_gun", FINAL, 0.8, 110, 1.8);
             case "blade_proto" -> show(server, o, "energy_blade", 0, 0.65, 200, 0.3);
             case "blade_final" -> show(server, o, "energy_blade", FINAL, 0.65, 200, 0.3);
+            case "blade_foci" -> showBladeFoci(server, o);
             case "armor_proto" -> show(server, o, "heavy_armor_display", 0, 1.1, 205, 0.1);
             case "armor_partial" -> show(server, o, "heavy_armor_display", PARTIAL, 1.1, 205, 0.1);
             case "armor_final" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 205, 0.1);
@@ -121,6 +122,10 @@ final class GaussScenes {
                 }
                 run(server, "item replace entity @p hotbar.1 with minecraft:air");
             }
+            case "blade_foci" -> {
+                run(server, "clear @p");
+                run(server, "item replace entity @p hotbar.0 with adept_core:energy_blade");
+            }
             case "gauss_table", "pair_choice", "blade_table", "armor_table", "armor_table_whole" -> mc.setScreen(null);
             case "armor_worn" -> {
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -146,13 +151,36 @@ final class GaussScenes {
      * dy — высота над полом. Свет — только дневной: вместе с факельным шейдерпак пересвечивает металл.
      */
     private static void show(MinecraftServer server, BlockPos o, String item, int look, double scale, int yaw, double dy) {
+        show(server, o, item, look, scale, yaw, dy, "");
+    }
+
+    /** То же с добавкой к данным предмета ({@code data} начинается с запятой). */
+    private static void show(MinecraftServer server, BlockPos o, String item, int look, double scale, int yaw, double dy, String data) {
         run(server, "kill @e[tag=gauss_show]");
         run(server, String.format(Locale.ROOT,
                 "summon minecraft:item_display %.1f %.1f %.1f {item:{id:\"adept_core:%s\",count:1,"
-                        + "components:{\"minecraft:custom_data\":{look:%d}}},item_display:\"none\",Rotation:[%df,0f],"
+                        + "components:{\"minecraft:custom_data\":{look:%d%s}}},item_display:\"none\",Rotation:[%df,0f],"
                         + "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],"
                         + "scale:[%.2ff,%.2ff,%.2ff]},brightness:{sky:15,block:0},Tags:[\"gauss_show\"]}",
-                o.getX() + 22.5, o.getY() + dy, o.getZ() + 6.0, item, look, yaw, scale, scale, scale));
+                o.getX() + 22.5, o.getY() + dy, o.getZ() + 6.0, item, look, data, yaw, scale, scale, scale));
+    }
+
+    /** Клинок с фокусами крупно: изумруд спереди, лазурит сзади, треснувший аметист и алмаз второй цепочки по бокам. */
+    private static void showBladeFoci(MinecraftServer server, BlockPos o) {
+        String focus = "{cut:\"%s\",crystal:\"%s\",durability:%d,max:35%s}";
+        show(server, o, "energy_blade", FINAL, 1.5, 160, 0.2, ",foci0:[" + focus.formatted("mark", "emerald", 30, "") + ","
+                + focus.formatted("steal", "lapis", 20, "") + "," + focus.formatted("stun", "amethyst", 0, ",cracked:1b") + "],foci1:["
+                + focus.formatted("fear", "diamond", 35, "") + "]");
+        // Те же камни и иглы предметами — видно спрайты.
+        run(server, "clear @p");
+        String[] cuts = {"steal", "execute", "disarm", "fear", "mark", "stun", "pull"};
+        String[] crystals = {"quartz", "lapis", "amethyst", "emerald", "diamond", "node"};
+        for (int i = 0; i < cuts.length; i++) {
+            run(server, "item replace entity @p hotbar." + i + " with adept_core:focus[minecraft:custom_data="
+                    + focus.formatted(cuts[i], crystals[i % crystals.length], i == 5 ? 0 : 35, i == 5 ? ",cracked:1b" : "") + "]");
+        }
+        run(server, "item replace entity @p hotbar.7 with adept_core:steel_needle");
+        run(server, "item replace entity @p hotbar.8 with adept_core:red_gold_needle");
     }
 
     /** Пушка в руке игрока: прогресс задаёт облик, заряд и нагрев — данные предмета (нагрев не остывает). */
