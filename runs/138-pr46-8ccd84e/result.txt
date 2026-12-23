@@ -1,0 +1,2 @@
+build=cancelled servertest=cancelled clienttest=cancelled fullpack=cancelled
+branch=core/slice4-gauss pr=46 sha=8ccd84e799c8cc508c2e664cebac18d6231850cb run=138
