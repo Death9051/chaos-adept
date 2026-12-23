@@ -40,6 +40,11 @@ public final class Focuses {
      * События трещины и поломки публикуются здесь.
      */
     public static Wear wear(Player player, ItemStack focus, RandomSource random) {
+        return wear(player, focus, random, FocusConfig.FOCUS_CRACK_CHANCE.get());
+    }
+
+    /** То же с другим шансом «треснет, а не сломается» («Экономия» III гнезда фокуса клинка). */
+    public static Wear wear(Player player, ItemStack focus, RandomSource random, double crackChance) {
         if (FocusCrystal.EMERALD.equals(FocusItem.crystalId(focus)) && random.nextDouble() < FocusConfig.FOCUS_LUCK_CHANCE.get()) {
             return Wear.LUCKY;
         }
@@ -50,7 +55,7 @@ public final class Focuses {
         }
         FocusCut cut = FocusItem.cut(focus);
         String crystal = FocusItem.crystalId(focus);
-        if (random.nextDouble() < FocusConfig.FOCUS_CRACK_CHANCE.get()) {
+        if (random.nextDouble() < crackChance) {
             FocusItem.setCracked(focus, true);
             boolean first = markFirst(player, FIRST_CRACK);
             post(player, new FocusEvent.Cracked(player, cut.id(), crystal, cut.segment(), first));

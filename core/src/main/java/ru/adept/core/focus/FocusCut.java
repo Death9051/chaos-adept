@@ -1,14 +1,22 @@
 package ru.adept.core.focus;
 
 /**
- * Огранка — тип фокуса. В срезе 3 огранки нагрудника лёгкой брони (ответ щита на удар, «Материалы», «Фокусы»):
- * отталкивание, ослепляющая вспышка, быстрый перезаряд щита, замедление вокруг.
+ * Огранка — тип фокуса («Материалы», «Фокусы»). Нагрудник лёгкой брони (ответ щита на удар): отталкивание,
+ * ослепляющая вспышка, быстрый перезаряд щита, замедление вокруг. Оружие (каждый полный удар клинка): похищение, казнь,
+ * разоружение, страх, метка, оглушение, притягивание. Новые огранки — только в конец: номер хранит ограночная машина.
  */
 public enum FocusCut {
     KNOCKBACK("knockback", "light/chest"),
     FLASH("flash", "light/chest"),
     RECHARGE("recharge", "light/chest"),
-    SLOW("slow", "light/chest");
+    SLOW("slow", "light/chest"),
+    STEAL("steal", "blade/focus"),
+    EXECUTE("execute", "blade/focus"),
+    DISARM("disarm", "blade/focus"),
+    FEAR("fear", "blade/focus"),
+    MARK("mark", "blade/focus"),
+    STUN("stun", "blade/focus"),
+    PULL("pull", "blade/focus");
 
     private final String id;
     private final String segment;

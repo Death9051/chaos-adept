@@ -5,6 +5,7 @@ import ru.adept.core.artifact.StepTexts.Step;
 import ru.adept.core.config.BalanceConfig;
 import ru.adept.core.config.BladeConfig;
 import ru.adept.core.config.GaussConfig;
+import ru.adept.core.config.WeaponFocusConfig;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,7 @@ import java.util.function.Supplier;
 
 import static ru.adept.core.artifact.StepTexts.format;
 
-/** Описания ступеней и вершин энергоклинка с числами из конфига (как {@link GaussTexts}). Гнездо фокуса — вместе с фокусами оружия. */
+/** Описания ступеней и вершин энергоклинка с числами из конфига (как {@link GaussTexts}). */
 final class BladeTexts {
     private BladeTexts() {
     }
@@ -64,6 +65,16 @@ final class BladeTexts {
         apex(out, Segment.BLADE_BATTERY, () -> new Object[]{format(BladeConfig.OVERLOAD_COST.get()), format(BladeConfig.OVERLOAD_TICKS.get() / 20.0),
                 format(BladeConfig.OVERLOAD_REACH.get()), pct(BladeConfig.OVERLOAD_DAMAGE.get()), apex()});
 
+        add(out, Segment.BLADE_FOCUS, 0, 1, () -> new Object[]{});
+        add(out, Segment.BLADE_FOCUS, 0, 2, () -> new Object[]{});
+        add(out, Segment.BLADE_FOCUS, 0, 3, () -> new Object[]{format(WeaponFocusConfig.CHAIN_SWITCH.get() / 20.0)});
+        add(out, Segment.BLADE_FOCUS, 1, 1, () -> new Object[]{pct(WeaponFocusConfig.ECONOMY_MANA.get()),
+                format(WeaponFocusConfig.MANA.get() * (1 - WeaponFocusConfig.ECONOMY_MANA.get())), format(WeaponFocusConfig.MANA.get())});
+        add(out, Segment.BLADE_FOCUS, 1, 2, () -> new Object[]{pct(WeaponFocusConfig.ECONOMY_WEAR.get())});
+        add(out, Segment.BLADE_FOCUS, 1, 3, () -> new Object[]{pct(WeaponFocusConfig.ECONOMY_CRACK.get()),
+                pct(ru.adept.core.config.FocusConfig.FOCUS_CRACK_CHANCE.get())});
+        apex(out, Segment.BLADE_FOCUS, () -> new Object[]{format(WeaponFocusConfig.SPILL_RADIUS.get()), pct(WeaponFocusConfig.SPILL_POWER.get()), apex()});
+        apex(out, Segment.BLADE_CONTOUR, () -> new Object[]{apex()});
         add(out, Segment.BLADE_CONTOUR, 1, 1, () -> new Object[]{format(BladeConfig.ABSORB_HIT.get())});
         add(out, Segment.BLADE_CONTOUR, 1, 2, () -> new Object[]{format(BladeConfig.ABSORB_STEP.get()), format(BladeConfig.ABSORB_MAX.get())});
         add(out, Segment.BLADE_CONTOUR, 1, 3, () -> new Object[]{format(BladeConfig.ABSORB_ELITE.get()), format(BladeConfig.ABSORB_BOSS.get())});
