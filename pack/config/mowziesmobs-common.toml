@@ -12,3 +12,7 @@
 # Охотничьи отряды умвутана не появляются.
 [mobs.umvuthana.spawn_config]
 	spawn_rate = 0
+
+# Элокоса-ревун не появляется: его нет в «Мобах», а анимация удара в самом моде битая.
+[mobs.Elokosa.spawn_config]
+	spawn_rate = 0
