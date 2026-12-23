@@ -789,12 +789,13 @@ public class GaussUpgradeScreen extends Screen {
         int width = Math.round(14f * FocusItem.durability(focus) / Math.max(1, FocusItem.max(focus)));
         g.fill(r[0] + 2, r[1] + 15, r[0] + 16, r[1] + 17, BORDER_LIGHT);
         g.fill(r[0] + 2, r[1] + 15, r[0] + 2 + width, r[1] + 17, ACCENT);
-        if (cracked) {
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 200);
-            g.drawString(font, "!", r[0] + 13, r[1] + 2, BAD, true);
-            g.pose().popPose();
-        }
+        // Две буквы огранки: значок у всех фокусов один, без подписи их не различить.
+        String name = Component.translatable("adept_core.focus.cut." + FocusItem.cut(focus).id()).getString();
+        String mark = name.substring(0, Math.min(2, name.length())) + (cracked ? "!" : "");
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        g.drawString(font, mark, r[0] + 9 - font.width(mark) / 2, r[1] + 5, cracked ? BAD : TEXT, true);
+        g.pose().popPose();
     }
 
     private static int needleColor(String material) {
