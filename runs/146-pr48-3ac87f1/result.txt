@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=build/slice4-makeup-notes pr=48 sha=3ac87f10b9f8f3f4822bbd4bf31a124aa6962d54 run=146
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
