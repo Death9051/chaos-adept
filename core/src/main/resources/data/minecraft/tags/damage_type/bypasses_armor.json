@@ -1,4 +1,4 @@
 {
   "replace": false,
-  "values": ["adept_core:rail_pierce"]
+  "values": ["adept_core:rail_pierce", "adept_core:gauss_pierce"]
 }

@@ -197,7 +197,7 @@ public final class HeavyArmorSystem {
         }
         for (ItemStack stack : player.getInventory().items) {
             if (stack.getItem() instanceof GaussGunItem) {
-                int need = Math.min(rate, GaussGunItem.capacity() - GaussGunItem.charge(stack));
+                int need = Math.min(rate, GaussGunItem.capacity(stack) - GaussGunItem.charge(stack));
                 if (need > 0 && base.useElectricity(need)) {
                     GaussGunItem.setCharge(stack, GaussGunItem.charge(stack) + need);
                 }

@@ -47,7 +47,7 @@ public record GaussStats(int look) {
 
     /** Выстрелов в секунду кликами: «Темп» I и вершина ствола. */
     public double fireRate() {
-        double rate = BalanceConfig.GAUSS_FIRE_RATE.get() * (1.0 + (tempo() >= 1 ? GaussConfig.TEMPO_RATE.get() : 0));
+        double rate = BalanceConfig.GAUSS_FIRE_RATE.get() * (1.0 + (tempo() >= 1 ? BalanceConfig.GAUSS_TEMPO_PER_STEP.get() : 0));
         return rate * apexMul(Segment.BARREL);
     }
 

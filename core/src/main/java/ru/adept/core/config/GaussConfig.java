@@ -15,7 +15,6 @@ public final class GaussConfig {
     public static ModConfigSpec.DoubleValue APEX_BONUS;
 
     // Ствол
-    public static ModConfigSpec.DoubleValue TEMPO_RATE;
     public static ModConfigSpec.DoubleValue AUTO_RATE;
     public static ModConfigSpec.DoubleValue SPIN_MAX;
     public static ModConfigSpec.IntValue SPIN_TICKS;
@@ -79,7 +78,6 @@ public final class GaussConfig {
                 .defineInRange("streakGap", 12, 1, 200);
         APEX_BONUS = b.comment("Вершина усиливает свойства своего сегмента на эту долю").defineInRange("apexBonus", 0.15, 0.0, 10.0);
 
-        TEMPO_RATE = b.comment("Ствол, «Темп» I: прибавка скорострельности").defineInRange("tempoRate", 0.2, 0.0, 10.0);
         AUTO_RATE = b.comment("«Темп» II: автоогонь при удержании, выстрелов в секунду").defineInRange("autoRate", 5.0, 0.1, 40.0);
         SPIN_MAX = b.comment("«Темп» III: раскрутка до этой прибавки").defineInRange("spinMax", 0.5, 0.0, 10.0);
         SPIN_TICKS = b.comment("«Темп» III: за столько тиков огня").defineInRange("spinTicks", 40, 1, 1200);

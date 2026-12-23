@@ -74,4 +74,40 @@ public abstract class ArtifactEvent extends AdeptEvent {
             return step;
         }
     }
+
+    /**
+     * Открыта вершина сегмента: артефакт ({@code gauss}, позже {@code blade}, {@code heavy}), сегмент ({@code barrel} и т. д.).
+     * {@code firstOfArtifact} — первая вершина этого артефакта у игрока, {@code first} — первая вершина вообще
+     * (запись журнала «первая вершина»). Приходит сразу после {@link StepUnlocked} с ключом {@code …/apex}.
+     */
+    public static final class ApexUnlocked extends ArtifactEvent {
+        private final String artifact;
+        private final String segment;
+        private final boolean firstOfArtifact;
+        private final boolean first;
+
+        public ApexUnlocked(Player player, String artifact, String segment, boolean firstOfArtifact, boolean first) {
+            super(player);
+            this.artifact = artifact;
+            this.segment = segment;
+            this.firstOfArtifact = firstOfArtifact;
+            this.first = first;
+        }
+
+        public String getArtifact() {
+            return artifact;
+        }
+
+        public String getSegment() {
+            return segment;
+        }
+
+        public boolean isFirstOfArtifact() {
+            return firstOfArtifact;
+        }
+
+        public boolean isFirst() {
+            return first;
+        }
+    }
 }

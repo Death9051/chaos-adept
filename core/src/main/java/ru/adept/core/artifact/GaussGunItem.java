@@ -252,10 +252,6 @@ public class GaussGunItem extends Item implements GeoItem {
         ItemStack stack = player.getItemInHand(hand);
         GaussStats stats = stats(stack);
         if (level.isClientSide) {
-            // Подброс прицела — на клиенте, по тем же условиям, что и выстрел на сервере.
-            if (!player.isShiftKeyDown() && canFireNow(stack, level.getGameTime())) {
-                player.setXRot(player.getXRot() - (float) stats.recoil());
-            }
             if (!player.isShiftKeyDown() && stats.autoFire()) {
                 player.startUsingItem(hand);
             }
@@ -273,11 +269,9 @@ public class GaussGunItem extends Item implements GeoItem {
         return InteractionResultHolder.consume(stack);
     }
 
-    /** Грубая проверка «сейчас выстрелит» по данным предмета (для подброса прицела на клиенте). */
-    private static boolean canFireNow(ItemStack stack, long now) {
-        CompoundTag tag = data(stack);
-        return tag.getLong("reload_until") <= now && tag.getLong("overheat_until") <= now
-                && tag.getDouble("next_shot") <= now && !tag.getList("magazine", Tag.TAG_STRING).isEmpty();
+    /** Счётчик выстрелов: по его росту клиент подбрасывает прицел ({@code GaussClient}). */
+    public static int shots(ItemStack stack) {
+        return data(stack).getInt("shots");
     }
 
     @Override
@@ -293,13 +287,7 @@ public class GaussGunItem extends Item implements GeoItem {
     /** Автоогонь при удержании («Темп» II), с раскруткой («Темп» III). */
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remaining) {
-        if (!(entity instanceof Player player)) {
-            return;
-        }
-        if (level.isClientSide) {
-            if (canFireNow(stack, level.getGameTime())) {
-                player.setXRot(player.getXRot() - (float) stats(stack).recoil());
-            }
+        if (level.isClientSide || !(entity instanceof Player player)) {
             return;
         }
         if (GaussStats.of(player).autoFire()) {
@@ -584,14 +572,16 @@ public class GaussGunItem extends Item implements GeoItem {
         }
         int pay = (int) Math.floor(debt + 1e-9);
         if (!player.isCreative()) {
-            if (tag.getInt("charge") >= pay) {
-                tag.putInt("charge", tag.getInt("charge") - pay);
-            } else if (!payWithMana(player, (int) Math.ceil(pay / (1.0 - stats.converterLoss())))) {
+            // Мана на преобразователь и на стрельбу при перегреве списывается разом: не хватило — не тратится ничего.
+            boolean charged = tag.getInt("charge") >= pay;
+            int mana = (charged ? 0 : (int) Math.ceil(pay / (1.0 - stats.converterLoss())))
+                    + (overheated ? GaussConfig.OVERHEAT_MANA.get() : 0);
+            if (!payWithMana(player, mana)) {
                 level.playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.6f, 1.4f);
                 return false;
             }
-            if (overheated && !payWithMana(player, GaussConfig.OVERHEAT_MANA.get())) {
-                return false;
+            if (charged) {
+                tag.putInt("charge", tag.getInt("charge") - pay);
             }
         }
         debt -= pay;
@@ -625,8 +615,16 @@ public class GaussGunItem extends Item implements GeoItem {
         double rate = player.isUsingItem() && stats.autoFire() ? stats.autoRate((int) (now - spinStart)) : stats.fireRate();
         tag.putDouble("next_shot", Math.max(tag.getDouble("next_shot"), now) + 20.0 / rate);
         boolean impulse = stats.impulse() && streak % GaussConfig.IMPULSE_EVERY.get() == 0;
-        shoot(level, player, stats, material, tag, runes, impulse);
+        // Сначала сохранить выстрел: попадание может вернуть заряд («Рекуперация»), и запись после него затёрла бы возврат.
         save(stack, tag);
+        shoot(level, player, stats, material, tag, runes, impulse);
+        CompoundTag after = data(stack);
+        for (String key : new String[]{"last_target", "stacks", "mark"}) {
+            if (tag.contains(key)) {
+                after.put(key, tag.get(key));
+            }
+        }
+        save(stack, after);
         if (heat >= 1.0 && before < 1.0) {
             animate(player, stack, ANIM_OVERHEAT);
         } else if (heat >= HOT && before < HOT) {
@@ -658,8 +656,7 @@ public class GaussGunItem extends Item implements GeoItem {
     private static void shoot(ServerLevel level, Player player, GaussStats stats, Molten material, CompoundTag tag,
                               RuneSet runes, boolean impulse) {
         double range = stats.range();
-        boolean moving = player.getDeltaMovement().horizontalDistanceSqr() > 0.003;
-        double spread = Math.toRadians(stats.spread(moving));
+        double spread = Math.toRadians(stats.spread(player.isSprinting()));
         Vec3 eye = player.getEyePosition();
         Vec3 look = player.getLookAngle();
         Vec3 dir = look.add(player.getRandom().nextGaussian() * spread * 0.5, player.getRandom().nextGaussian() * spread * 0.5,
