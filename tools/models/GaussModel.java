@@ -89,6 +89,8 @@ public class GaussModel {
         FIELD_EDGE,
         /** Кристалл фокуса: оттенки серого, цвет по кристаллу даёт рендер. Светится целиком. */
         FOCUS,
+        /** Погасший кристалл фокуса (треснул): те же оттенки тусклее, без свечения. */
+        FOCUS_DULL,
         /** Сырое поле: неровное, с тёмными провалами. */
         FIELD_RAW,
         /** Манекен для предпросмотра брони, в модель не попадает. */
@@ -729,6 +731,8 @@ public class GaussModel {
             case FOCUS:
                 glow[0] = true;
                 return f == Face.UP || (side && b == B - 1 && a == 0) ? 0xFFFFFF : side && b < B / 2 ? 0xA8A8A8 : 0xE6E6E6;
+            case FOCUS_DULL:
+                return f == Face.UP ? 0xD0D0D0 : side && b < B / 2 ? 0x747474 : 0xA0A0A0;
             case FIELD_EDGE:
                 glow[0] = true;
                 return ARC[3];

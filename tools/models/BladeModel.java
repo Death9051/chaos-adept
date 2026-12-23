@@ -207,8 +207,8 @@ public class BladeModel extends GaussModel {
         part("focus", "crystal" + dir + "_ok");
         box(Mat.FOCUS, x ? near : -1, 25, x ? -1 : near, w, 3, d);
         part("focus", "crystal" + dir + "_cracked");
-        box(Mat.FOCUS, x ? near : -1, 25, x ? -1 : near, w, 1, d);
-        Cube shard = box(Mat.FOCUS, x ? near + out : -0.6, 26.3, x ? -0.6 : near + out, w, 2, d);
+        box(Mat.FOCUS_DULL, x ? near : -1, 25, x ? -1 : near, w, 1, d);
+        Cube shard = box(Mat.FOCUS_DULL, x ? near + out : -0.6, 26.3, x ? -0.6 : near + out, w, 2, d);
         if (x) {
             shard.rotX(24);
         } else {

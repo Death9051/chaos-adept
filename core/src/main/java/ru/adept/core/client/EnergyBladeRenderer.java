@@ -21,7 +21,7 @@ import software.bernie.geckolib.cache.object.GeoBone;
  * Рендер энергоклинка: к общему облику по сегментам — кристаллы в гнёздах фокуса. Кости {@code focus_crystal0..3},
  * у каждой вид {@code _ok} и {@code _cracked}; видна, когда в гнезде стоит фокус, оттенок — по кристаллу.
  * Гнёзда 0–2 — работающая цепочка, четвёртое («Слоты» III) показывает первый фокус второй цепочки.
- * Треснувший фокус расколот и не светится: он погас и не работает.
+ * Треснувший фокус расколот и не светится (в маске свечения его нет): он погас и не работает.
  */
 public class EnergyBladeRenderer extends ArtifactItemRenderer<EnergyBladeItem> {
     private static final int SOCKETS = 4;
@@ -66,9 +66,6 @@ public class EnergyBladeRenderer extends ArtifactItemRenderer<EnergyBladeItem> {
         String name = bone.getName();
         if (!name.startsWith(BONE)) {
             return colour;
-        }
-        if (glow && name.endsWith("_cracked")) {
-            return 0xFF000000;
         }
         return FastColor.ARGB32.multiply(colour, tints[name.charAt(BONE.length()) - '0']);
     }

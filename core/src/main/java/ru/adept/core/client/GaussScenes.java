@@ -168,7 +168,9 @@ final class GaussScenes {
     /** Клинок с фокусами крупно: изумруд спереди, лазурит сзади, треснувший аметист и алмаз второй цепочки по бокам. */
     private static void showBladeFoci(MinecraftServer server, BlockPos o) {
         String focus = "{cut:\"%s\",crystal:\"%s\",durability:%d,max:35%s}";
-        show(server, o, "energy_blade", FINAL, 1.5, 160, 0.2, ",foci0:[" + focus.formatted("mark", "emerald", 30, "") + ","
+        // Без стоек «Экономии», чтобы они не закрывали гнёзда.
+        int look = GaussLook.with(FINAL, Segment.BLADE_FOCUS, 3, 0, false);
+        show(server, o, "energy_blade", look, 1.5, 215, -0.9, ",foci0:[" + focus.formatted("mark", "emerald", 30, "") + ","
                 + focus.formatted("steal", "lapis", 20, "") + "," + focus.formatted("stun", "amethyst", 0, ",cracked:1b") + "],foci1:["
                 + focus.formatted("fear", "diamond", 35, "") + "]");
         // Те же камни и иглы предметами — видно спрайты.
