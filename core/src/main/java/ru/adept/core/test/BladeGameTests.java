@@ -14,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import ru.adept.core.AdeptCore;
+import ru.adept.core.artifact.BladeAnimController;
 import ru.adept.core.artifact.BladeCombat;
 import ru.adept.core.artifact.BladeStats;
 import ru.adept.core.artifact.EnergyBladeItem;
@@ -213,5 +214,38 @@ public final class BladeGameTests {
         helper.assertTrue(text.isPresent(), "Нет описания " + key + " " + step);
         String shown = text.get().description().getString();
         helper.assertTrue(!shown.startsWith("adept_core.") && !shown.contains("$s"), "Описание " + key + " " + step + ": " + shown);
+    }
+
+    /** Анимации удара: два взмаха чередуются, пятый свой, с «Волной поля» — волна; после пятого счёт начинается заново. */
+    @GameTest(template = "empty")
+    public static void bladeStrikeAnimationsFollowSeries(GameTestHelper helper) {
+        String[] plain = {"swing1", "swing2", "swing1", "swing2", "finish", "swing1"};
+        for (int i = 0; i < plain.length; i++) {
+            String anim = BladeAnimController.strike(i + 1, 5, false);
+            helper.assertTrue(anim.equals(plain[i]), "Удар " + (i + 1) + ": анимация " + anim + " вместо " + plain[i]);
+        }
+        helper.assertTrue(BladeAnimController.strike(5, 5, true).equals("wave") && BladeAnimController.strike(10, 5, true).equals("wave")
+                && BladeAnimController.strike(4, 5, true).equals("swing2"), "Волна — только на последнем ударе серии");
+        helper.assertTrue(BladeAnimController.strike(1, 1, false).equals("finish"), "Серия из одного удара");
+        helper.assertTrue(BladeAnimController.hold < 0, "Остановка анимаций включена вне автотеста");
+        helper.succeed();
+    }
+
+    /** У каждой анимации, которую запускает клинок, есть запись в файле GeckoLib. */
+    @GameTest(template = "empty")
+    public static void bladeAnimationsExistInFile(GameTestHelper helper) {
+        String path = "/assets/adept_core/animations/item/energy_blade.animation.json";
+        try (java.io.InputStream in = AdeptCore.class.getResourceAsStream(path)) {
+            helper.assertTrue(in != null, "Нет файла " + path);
+            var animations = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                    .getAsJsonObject().getAsJsonObject("animations");
+            for (String name : BladeAnimController.ALL) {
+                helper.assertTrue(animations.has(name), "Нет анимации " + name);
+            }
+            helper.assertTrue(animations.has("idle") && animations.has("overdrive"), "Нет покоя или перегрузки");
+        } catch (java.io.IOException e) {
+            helper.fail("Файл анимаций не читается: " + e.getMessage());
+        }
+        helper.succeed();
     }
 }

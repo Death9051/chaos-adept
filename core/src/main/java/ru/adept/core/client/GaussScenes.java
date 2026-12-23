@@ -3,7 +3,16 @@ package ru.adept.core.client;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import ru.adept.core.artifact.BladeAnimController;
+import ru.adept.core.artifact.EnergyBladeItem;
 import ru.adept.core.artifact.GaussLook;
 import ru.adept.core.artifact.GaussLook.Segment;
 import ru.adept.core.table.GaussUpgrades;
@@ -39,6 +48,10 @@ final class GaussScenes {
     /** Подготовка сцены; вызывается в её первый тик. */
     static void start(Minecraft mc, String scene, BlockPos o) {
         MinecraftServer server = mc.getSingleplayerServer();
+        if (scene.startsWith(ANIM)) {
+            startAnimation(mc, server, scene, o);
+            return;
+        }
         switch (scene) {
             case "gauss_proto" -> show(server, o, "gauss_gun", 0, 0.8, 110, 1.8);
             case "gauss_partial" -> show(server, o, "gauss_gun", PARTIAL, 0.8, 110, 1.8);
@@ -112,9 +125,91 @@ final class GaussScenes {
         }
     }
 
+    // ---- действия клинка в середине движения ----
+
+    private static final String ANIM = "anim_";
+    /** Тик после начала сцены, на котором бьёт клинок: к нему он уже достан, а шкала атаки полна. */
+    private static final int ANIM_AT = 24;
+
+    /** Середина движения в тиках — те же {@code hold}, что в tools/models/BladeAnimations.java. */
+    private static double middle(String anim) {
+        return switch (anim) {
+            case "swing1", "swing2" -> 2.4;
+            case "finish" -> 4.0;
+            case "wave" -> 5.2;
+            case "dash" -> 2.8;
+            default -> 10.0;
+        };
+    }
+
+    private static String animation(String scene) {
+        return scene.substring(ANIM.length(), scene.lastIndexOf('_'));
+    }
+
+    private static void startAnimation(Minecraft mc, MinecraftServer server, String scene, BlockPos o) {
+        run(server, "kill @e[tag=gauss_show]");
+        // Без вершин у пятого удара нет волны — виден он сам.
+        run(server, "adept artifact blade @p 3 3 " + ("finish".equals(animation(scene)) ? 0 : 1));
+        run(server, "item replace entity @p hotbar.0 with adept_core:energy_blade");
+        // Мишень за спиной: бить нужно по-настоящему, а в кадре она лишняя.
+        run(server, String.format(Locale.ROOT, "summon minecraft:cow %.1f %.1f %.1f {NoAI:1b,Silent:1b,Tags:[\"gauss_show\"],Health:1000f,"
+                + "attributes:[{id:\"minecraft:generic.max_health\",base:1000}]}", o.getX() + 22.5, (double) o.getY(), o.getZ() + 0.5));
+        if (mc.player != null) {
+            mc.player.getInventory().selected = 0;
+        }
+        mc.options.setCameraType(scene.endsWith("_third") ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
+    }
+
+    /**
+     * Каждый тик сцены. Действие запускается так же, как в игре: удар по мишени, рывок и перегрузка — правой кнопкой;
+     * анимация доходит до середины и замирает, ванильный взмах руки держится на своей середине — видно, как они складываются.
+     */
+    static void tick(Minecraft mc, String scene, int ticks) {
+        if (!scene.startsWith(ANIM) || mc.player == null || mc.getSingleplayerServer() == null) {
+            return;
+        }
+        String anim = animation(scene);
+        boolean hit = !"dash".equals(anim) && !"overload".equals(anim);
+        if (ticks == ANIM_AT) {
+            BladeAnimController.hold = middle(anim);
+            MinecraftServer server = mc.getSingleplayerServer();
+            server.execute(() -> act(server, anim));
+        }
+        if (ticks >= ANIM_AT && hit) {
+            mc.player.swinging = true;
+            mc.player.swingingArm = InteractionHand.MAIN_HAND;
+            mc.player.swingTime = 2;
+        }
+    }
+
+    private static void act(MinecraftServer server, String anim) {
+        ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
+        ItemStack blade = player.getMainHandItem();
+        if ("dash".equals(anim) || "overload".equals(anim)) {
+            player.setShiftKeyDown("overload".equals(anim));
+            blade.use(player.level(), player, InteractionHand.MAIN_HAND);
+            player.setShiftKeyDown(false);
+            return;
+        }
+        // Какой по счёту удар серии: столько уже нанесено.
+        CompoundTag tag = EnergyBladeItem.data(blade);
+        tag.putInt("series", "swing1".equals(anim) ? 0 : "swing2".equals(anim) ? 1 : 4);
+        tag.putLong("last_hit", player.level().getGameTime());
+        blade.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        player.level().getEntitiesOfClass(Cow.class, player.getBoundingBox().inflate(6), c -> c.getTags().contains("gauss_show"))
+                .stream().findFirst().ifPresent(player::attack);
+    }
+
     /** Уборка после сцены. */
     static void end(Minecraft mc, String scene) {
         MinecraftServer server = mc.getSingleplayerServer();
+        if (scene.startsWith(ANIM)) {
+            BladeAnimController.hold = -1;
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            run(server, "kill @e[tag=gauss_show]");
+            run(server, "item replace entity @p hotbar.0 with adept_core:energy_blade");
+            return;
+        }
         switch (scene) {
             case "gauss_third" -> {
                 mc.options.setCameraType(CameraType.FIRST_PERSON);

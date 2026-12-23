@@ -202,6 +202,7 @@ public final class BladeCombat {
         tag.putDouble("mana", Math.min(stats.manaCapacity(), tag.getDouble("mana") + stats.absorb(series, tier(target))));
         // Сохранить до дополнительных ударов: убийство взмахом или волной само дописывает возврат в данные клинка.
         EnergyBladeItem.save(stack, tag);
+        EnergyBladeItem.animate(player, stack, BladeAnimController.strike(series, BladeConfig.SERIES_LENGTH.get(), powered && stats.wave()));
         // Фокусы питает мана: без электричества удар слабый, но эффекты работают.
         focus(level, player, stack, stats, target, series, dealt);
         if (!powered) {

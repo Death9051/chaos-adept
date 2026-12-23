@@ -68,6 +68,19 @@ public final class ClientSmokeTest {
             new Scene("blade_final", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("blade_foci", 22.5, 1.2, 3.6, 0, 0, true),
             new Scene("blade_crystals", 22.0, 1.2, 3.6, 0, 0, false),
+            // Действия клинка, остановленные в середине движения: от первого и от третьего лица (GaussScenes).
+            new Scene("anim_swing1_first", 22.5, 1.0, 2.5, 0, 0, true),
+            new Scene("anim_swing1_third", 22.5, 1.0, 2.5, 0, 0, false),
+            new Scene("anim_swing2_first", 22.5, 1.0, 2.5, 0, 0, true),
+            new Scene("anim_swing2_third", 22.5, 1.0, 2.5, 0, 0, false),
+            new Scene("anim_finish_first", 22.5, 1.0, 2.5, 0, 0, true),
+            new Scene("anim_finish_third", 22.5, 1.0, 2.5, 0, 0, false),
+            new Scene("anim_wave_first", 22.5, 1.0, 2.5, 0, 0, true),
+            new Scene("anim_wave_third", 22.5, 1.0, 2.5, 0, 0, false),
+            new Scene("anim_dash_first", 22.5, 1.0, 2.5, 0, 0, true),
+            new Scene("anim_dash_third", 22.5, 1.0, 0.0, 0, 0, false),
+            new Scene("anim_overload_first", 22.5, 1.0, 2.5, 0, 0, true),
+            new Scene("anim_overload_third", 22.5, 1.0, 2.5, 0, 0, false),
             new Scene("armor_proto", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("armor_partial", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("armor_final", 22.5, 1.2, 2.5, 0, 0, false),
@@ -133,6 +146,7 @@ public final class ClientSmokeTest {
                     GaussScenes.start(mc, scene.name(), origin);
                 }
                 ticks++;
+                GaussScenes.tick(mc, scene.name(), ticks);
                 if (ticks == SCENE_SETUP) {
                     AdeptCore.LOG.info("[clienttest] {}{}", SCENE_PREFIX, scene.name());
                 }
