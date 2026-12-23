@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=core/slice4-gauss pr=46 sha=797a8623f2765ba03f8d8b9de7d413cf2c94b40d run=139
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
