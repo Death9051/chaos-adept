@@ -71,11 +71,12 @@ public final class StoryTriggers {
         Journal.fire(event.getServer(), "artifact_prototype_crafted", Map.of("artifact", event.getArtifact()));
     }
 
+    /** Вершина сегмента. {@code first}: первая вообще ({@code game}), первая у артефакта ({@code artifact}) или {@code none}. */
     @SubscribeEvent
-    public static void onStep(ArtifactEvent.StepUnlocked event) {
-        if (event.getKey().endsWith("/apex")) {
-            Journal.fire(event.getServer(), "artifact_segment_apex", Map.of("key", event.getKey()));
-        }
+    public static void onApex(ArtifactEvent.ApexUnlocked event) {
+        String first = event.isFirst() ? "game" : event.isFirstOfArtifact() ? "artifact" : "none";
+        Journal.fire(event.getServer(), "artifact_segment_apex",
+                Map.of("artifact", nz(event.getArtifact()), "segment", nz(event.getSegment()), "first", first));
     }
 
     @SubscribeEvent

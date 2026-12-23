@@ -28,6 +28,8 @@ public final class TraderTalk {
     private static final int GREETINGS = 5;
     /** Запись журнала о первой сожжённой душе: после неё торговец вспоминает котёл. */
     public static final String FIRST_SOUL = "firsts/first_soul";
+    /** Запись журнала о первой вершине сегмента: после неё торговец замечает, что рун стало меньше. */
+    public static final String FIRST_APEX = "firsts/first_apex";
 
     private TraderTalk() {
     }
@@ -118,8 +120,18 @@ public final class TraderTalk {
             return lines;
         }
 
+        // Первое появление после первой вершины сегмента — реплика о ней (котёл, если был раньше, уже прозвучал).
+        if (data.done.contains(FIRST_APEX) && Journal.markFirst(server, "trader:apex")) {
+            return apexLines(branch);
+        }
+
         lines.add(KEY + "greet." + (1 + server.overworld().getRandom().nextInt(GREETINGS)));
         return lines;
+    }
+
+    /** Реплика о первой вершине; в стримерской ветке следом передача для владыки. */
+    public static List<String> apexLines(String branch) {
+        return branch.equals("streamer") ? List.of(KEY + "apex", KEY + "apex.lord") : List.of(KEY + "apex");
     }
 
     private static void say(Player player, List<String> lines) {
