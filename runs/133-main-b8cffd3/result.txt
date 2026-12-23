@@ -1,8 +1,0 @@
-build=success servertest=success clienttest=cancelled fullpack=success
-branch=main pr= sha=b8cffd3ec7315163f900e588b7aa6c7c047b9db4 run=133
-fullpack: lock=ok
-fullpack: gametest=failure
-fullpack: client=success
-fullpack: shaders=success
-fullpack: soulsofonestrengthmerge failed at -561057, -60, -10658318! Обычные души не слились: 2
-fullpack: 1 required tests failed :(

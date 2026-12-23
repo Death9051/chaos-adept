@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=claude/blade-animations pr=57 sha=3adcc4de3d045b3c0e5d30822c9701bcc01a2904 run=178
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success

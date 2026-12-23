@@ -1,6 +1,0 @@
-lock=ok
-gametest=failure
-client=success
-shaders=success
-soulsofonestrengthmerge failed at -561057, -60, -10658318! Обычные души не слились: 2
-1 required tests failed :(
