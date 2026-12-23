@@ -52,6 +52,8 @@ final class GaussScenes {
             case "armor_worn" -> {
                 run(server, "kill @e[tag=gauss_show]");
                 run(server, "adept artifact heavy @p 3 3 1");
+                // Клинок в руке — тоже финал: видно то же лезвие, что на витрине.
+                run(server, "adept artifact blade @p 3 3 1");
                 run(server, "item replace entity @p armor.head with adept_core:heavy_helmet");
                 run(server, "item replace entity @p armor.chest with adept_core:heavy_chestplate");
                 run(server, "item replace entity @p armor.legs with adept_core:heavy_leggings");
