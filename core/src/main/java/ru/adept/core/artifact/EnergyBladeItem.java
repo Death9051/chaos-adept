@@ -79,8 +79,7 @@ public class EnergyBladeItem extends Item implements GeoItem {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
                 if (renderer == null) {
-                    renderer = new ru.adept.core.client.ArtifactItemRenderer<EnergyBladeItem>(
-                            "item/energy_blade", "energy_blade", "energy_blade", GaussLook.BLADE);
+                    renderer = new ru.adept.core.client.EnergyBladeRenderer();
                 }
                 return renderer;
             }

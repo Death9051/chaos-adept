@@ -87,6 +87,10 @@ public class GaussModel {
         FIELD,
         /** Кромка поля: глубже по цвету, чем само поле. */
         FIELD_EDGE,
+        /** Кристалл фокуса: палитра камня в {@code Cube.pal}, светится целиком. */
+        FOCUS,
+        /** Погасший кристалл фокуса (треснул): та же палитра на тон темнее, без свечения. */
+        FOCUS_DULL,
         /** Сырое поле: неровное, с тёмными провалами. */
         FIELD_RAW,
         /** Манекен для предпросмотра брони, в модель не попадает. */
@@ -113,6 +117,8 @@ public class GaussModel {
         /** Дополнительный поворот вокруг Y после основного (градусы): наклонная плита, развёрнутая по кругу. */
         double yaw;
         int u, v;
+        /** Палитра куба (кристаллы фокусов), тона от блика к тени. */
+        int[] pal;
 
         Cube(String bone, Mat mat, double x, double y, double z, int w, int h, int d) {
             this.bone = bone;
@@ -724,6 +730,11 @@ public class GaussModel {
                     return ARC[3];
                 }
                 return ARC[midA ? 0 : y % 7 == 3 ? 1 : 2];
+            case FOCUS:
+                glow[0] = true;
+                return q.pal[f == Face.UP || (side && b == B - 1 && a == 0) ? 1 : side && b < B / 2 ? 3 : 2];
+            case FOCUS_DULL:
+                return q.pal[f == Face.UP ? 2 : side && b < B / 2 ? 4 : 3];
             case FIELD_EDGE:
                 glow[0] = true;
                 return ARC[3];
@@ -847,6 +858,11 @@ public class GaussModel {
      */
     static final double GLOW_BASE = 0.25;
 
+    /** У кристаллов фокусов свечение слабее: среди них есть светлые, а шейдерпак яркое выбеливает. */
+    static double glowBase(Cube q) {
+        return q.mat == Mat.FOCUS ? 0.5 : GLOW_BASE;
+    }
+
     static void paintTextures() {
         texture = new BufferedImage(texW, texH, BufferedImage.TYPE_INT_ARGB);
         glowmask = new BufferedImage(texW, texH, BufferedImage.TYPE_INT_ARGB);
@@ -858,9 +874,9 @@ public class GaussModel {
                     for (int i = 0; i < r[2]; i++) {
                         int[] p = texel(q, f, i, j);
                         int rgb = paint(q, f, p[0], p[1], p[2], glow);
-                        texture.setRGB(r[0] + i, r[1] + j, 0xFF000000 | (glow[0] ? mul(rgb, GLOW_BASE) : rgb));
+                        texture.setRGB(r[0] + i, r[1] + j, 0xFF000000 | (glow[0] ? mul(rgb, glowBase(q)) : rgb));
                         if (glow[0]) {
-                            glowmask.setRGB(r[0] + i, r[1] + j, 0xFF000000 | mul(rgb, 1 - GLOW_BASE));
+                            glowmask.setRGB(r[0] + i, r[1] + j, 0xFF000000 | mul(rgb, 1 - glowBase(q)));
                         }
                     }
                 }
@@ -1014,6 +1030,11 @@ public class GaussModel {
                     if (part.startsWith("add")) {
                         return part.charAt(3) - '0' <= add[i];
                     }
+                    if (part.startsWith("crystal")) {
+                        // Кристаллы фокусов: в предпросмотре — целые во всех открытых гнёздах.
+                        int socket = part.charAt(7) - '0';
+                        return socket <= base[i] && part.endsWith(new String[]{"_emerald", "_lapis", "_amethyst", "_diamond"}[socket]);
+                    }
                     return apex[i];
                 }
             }
@@ -1062,7 +1083,7 @@ public class GaussModel {
                     for (int i = 0; i < r[2]; i++) {
                         int[] p = texel(q, f, i, j);
                         int rgb = paint(q, f, p[0], p[1], p[2], glow);
-                        rgb = mul(rgb, glow[0] ? GLOW_BASE * light + 1 - GLOW_BASE : light);
+                        rgb = mul(rgb, glow[0] ? glowBase(q) * light + 1 - glowBase(q) : light);
                         // Четыре угла текселя в координатах куба (0..размер), затем в мире с учётом inflate.
                         double[][] corners = new double[4][];
                         for (int cnr = 0; cnr < 4; cnr++) {
@@ -1202,12 +1223,22 @@ public class GaussModel {
 
     /** Могут ли две кости быть видны одновременно: разные варианты основы одного сегмента — нет. */
     static boolean together(String a, String b) {
+        if (a.contains("_crystal") && b.contains("_crystal") && !a.equals(b) && a.charAt(13) == b.charAt(13)) {
+            return false;
+        }
         for (String s : SEGMENTS) {
             if (a.startsWith(s + "_base") && b.startsWith(s + "_base")) {
                 return a.equals(b);
             }
         }
         return true;
+    }
+
+    /** Анимации пишутся только в первый раз: дальше их правят в самом файле, генератор правок не затирает. */
+    static void writeNew(Path file, String text) throws IOException {
+        if (Files.notExists(file)) {
+            Files.writeString(file, text, StandardCharsets.UTF_8);
+        }
     }
 
     public static void main(String[] args) throws IOException {
@@ -1221,7 +1252,7 @@ public class GaussModel {
         Files.createDirectories(assets.resolve("textures/artifact"));
         Files.writeString(assets.resolve("geo/item/gauss_gun.geo.json"), geoJson(), StandardCharsets.UTF_8);
         Files.createDirectories(assets.resolve("animations/item"));
-        Files.writeString(assets.resolve("animations/item/gauss_gun.animation.json"), ANIMATIONS, StandardCharsets.UTF_8);
+        writeNew(assets.resolve("animations/item/gauss_gun.animation.json"), ANIMATIONS);
         ImageIO.write(texture, "png", assets.resolve("textures/artifact/gauss_gun.png").toFile());
         ImageIO.write(glowmask, "png", assets.resolve("textures/artifact/gauss_gun_glowmask.png").toFile());
         System.out.println("Кубов: " + CUBES.size() + ", костей: " + BONES.size() + ", текстура " + texW + "×" + texH);

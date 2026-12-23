@@ -39,7 +39,7 @@ public final class BladeHud {
     private static final int SYNC = 0xFF7CE0D0;
     private static final int GOLD = 0xFFF2C94C;
     private static final int W = 92;
-    private static final int H = 56;
+    private static final int H = 63;
 
     private BladeHud() {
     }
@@ -105,7 +105,7 @@ public final class BladeHud {
         foci(g, mc, x, y + 42, tag, stats, now);
     }
 
-    /** Гнёзда работающей цепочки: первые буквы огранки и полоска прочности; треснувший фокус отмечен «!» и красным. */
+    /** Гнёзда работающей цепочки: спрайт фокуса и полоска прочности под ним; треснувший фокус расколот, полоска красная. */
     private static void foci(GuiGraphics g, Minecraft mc, int x, int y, CompoundTag tag, BladeStats stats, long now) {
         int chain = BladeFoci.chain(tag);
         List<ItemStack> foci = BladeFoci.foci(tag, chain);
@@ -115,18 +115,19 @@ public final class BladeHud {
             return;
         }
         for (int i = 0; i < stats.sockets(); i++) {
-            int cx = x + 4 + i * 29;
+            int cx = x + 4 + i * 22;
             if (i >= foci.size()) {
-                g.fill(cx, y + 9, cx + 25, y + 11, 0xFF2A2C34);
-                g.drawString(mc.font, "–", cx, y, DIM, true);
+                g.fill(cx, y + 17, cx + 16, y + 19, 0xFF2A2C34);
+                g.drawString(mc.font, "–", cx + 5, y + 5, DIM, true);
                 continue;
             }
             ItemStack focus = foci.get(i);
             boolean broken = FocusItem.cracked(focus);
-            String name = Component.translatable("adept_core.focus.cut." + FocusItem.cut(focus).id()).getString();
-            g.drawString(mc.font, (broken ? "!" : "") + name.substring(0, Math.min(broken ? 2 : 3, name.length())), cx, y, broken ? WARN : TEXT, true);
-            g.fill(cx, y + 9, cx + 25, y + 11, 0xFF2A2C34);
-            g.fill(cx, y + 9, cx + Math.round(25f * FocusItem.durability(focus) / FocusItem.max(focus)), y + 11, broken ? WARN : SYNC);
+            g.renderItem(focus, cx, y);
+            // У треснувшего полоска красная во всю ширину: прочность 0, но гнездо занято.
+            int width = broken ? 16 : Math.round(16f * FocusItem.durability(focus) / FocusItem.max(focus));
+            g.fill(cx, y + 17, cx + 16, y + 19, 0xFF2A2C34);
+            g.fill(cx, y + 17, cx + width, y + 19, broken ? WARN : SYNC);
         }
     }
 

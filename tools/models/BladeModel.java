@@ -177,26 +177,59 @@ public class BladeModel extends GaussModel {
         both(Mat.ARC, 2, -4, -0.5, 1, 1, 1);
     }
 
-    /** Гнездо с кристаллом на грани стержня: спереди (dir 0), сзади (1), справа (2), слева (3). */
+    /** Пустое гнездо на грани стержня: спереди (dir 0), сзади (1), справа (2), слева (3). */
     static void socket(int dir) {
         switch (dir) {
             case 0 -> {
-                box(Mat.CRYSTAL, -1, 25, -2.1, 2, 3, 1);
                 box(Mat.BRASS, -1.5, 24, -2.4, 3, 1, 1);
             }
             case 1 -> {
-                box(Mat.CRYSTAL, -1, 25, 1.1, 2, 3, 1);
                 box(Mat.BRASS, -1.5, 24, 1.4, 3, 1, 1);
             }
             case 2 -> {
-                box(Mat.CRYSTAL, 1.1, 25, -1, 1, 3, 2);
                 box(Mat.BRASS, 1.4, 24.05, -1.5, 1, 1, 3);
             }
             default -> {
-                box(Mat.CRYSTAL, -2.1, 25, -1, 1, 3, 2);
                 box(Mat.BRASS, -2.4, 24.05, -1.5, 1, 1, 3);
             }
         }
+    }
+
+    /** Кристаллы фокусов и их палитры — те же, что в tools/sprites/FocusSprites.java. Id — как в FocusCrystal. */
+    static final java.util.Map<String, int[]> CRYSTALS = new java.util.LinkedHashMap<>();
+
+    static {
+        CRYSTALS.put("quartz", new int[]{0xFFFFFF, 0xF4E8E2, 0xDFCAC2, 0xB99F99, 0x8A7074, 0x3E3038});
+        CRYSTALS.put("lapis", new int[]{0x9DB2FF, 0x5B78E6, 0x3450C4, 0x21348F, 0x152262, 0x0B1238});
+        CRYSTALS.put("amethyst", new int[]{0xF5DAFF, 0xD3A0F4, 0xAA6FDA, 0x7B49AE, 0x52307E, 0x2E1A4D});
+        CRYSTALS.put("emerald", new int[]{0xD2FFDF, 0x76EB9D, 0x2FBF66, 0x1C8447, 0x125732, 0x0A331F});
+        CRYSTALS.put("diamond", new int[]{0xF2FFFF, 0xAAF5F0, 0x62DCDA, 0x32AAB4, 0x1F7284, 0x123F52});
+        CRYSTALS.put("node", new int[]{0xFFFFFF, 0xE6F6FF, 0xA9D8FF, 0x2F8CFF, 0x153F9E, 0x0A1F5C});
+    }
+
+    /**
+     * Кристаллы гнезда: на каждый камень кость focus_crystalN_id (целый) и focus_crystalN_id_cracked (два осколка
+     * со сдвигом). Видна одна — по фокусу в гнезде (client/EnergyBladeRenderer). Цвет лежит в текстуре, а не
+     * накладывается рендером: шейдерпак в слое свечения цвет вершин не учитывает.
+     */
+    static void crystal(int dir) {
+        boolean x = dir >= 2;
+        double near = dir == 0 || dir == 3 ? -2.1 : 1.1;
+        double out = dir == 0 || dir == 3 ? -0.5 : 0.5;
+        int w = x ? 1 : 2, d = x ? 2 : 1;
+        CRYSTALS.forEach((id, pal) -> {
+            part("focus", "crystal" + dir + "_" + id);
+            box(Mat.FOCUS, x ? near : -1, 25, x ? -1 : near, w, 3, d).pal = pal;
+            part("focus", "crystal" + dir + "_" + id + "_cracked");
+            box(Mat.FOCUS_DULL, x ? near : -1, 25, x ? -1 : near, w, 1, d).pal = pal;
+            Cube shard = box(Mat.FOCUS_DULL, x ? near + out : -0.6, 26.3, x ? -0.6 : near + out, w, 2, d);
+            shard.pal = pal;
+            if (x) {
+                shard.rotX(24);
+            } else {
+                shard.rotZ(24);
+            }
+        });
     }
 
     static void focus() {
@@ -227,6 +260,9 @@ public class BladeModel extends GaussModel {
         // Вершина «Перехлёст»: разрядники между гнёздами.
         part("focus", "apex");
         both(Mat.ARC, 3.9, 25.5, -0.5, 1, 2, 1);
+        for (int i = 0; i < 4; i++) {
+            crystal(i);
+        }
     }
 
     static void contour() {
@@ -365,7 +401,7 @@ public class BladeModel extends GaussModel {
         Files.createDirectories(assets.resolve("textures/artifact"));
         Files.createDirectories(assets.resolve("animations/item"));
         Files.writeString(assets.resolve("geo/item/energy_blade.geo.json"), geoJson(), StandardCharsets.UTF_8);
-        Files.writeString(assets.resolve("animations/item/energy_blade.animation.json"), BLADE_ANIMATIONS, StandardCharsets.UTF_8);
+        writeNew(assets.resolve("animations/item/energy_blade.animation.json"), BLADE_ANIMATIONS);
         ImageIO.write(texture, "png", assets.resolve("textures/artifact/energy_blade.png").toFile());
         ImageIO.write(glowmask, "png", assets.resolve("textures/artifact/energy_blade_glowmask.png").toFile());
         System.out.println("Кубов: " + CUBES.size() + ", костей: " + BONES.size() + ", текстура " + texW + "×" + texH);

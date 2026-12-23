@@ -478,7 +478,22 @@ public class GaussUpgradeScreen extends Screen {
     private ItemStack previewStack(int shown) {
         var tag = preview.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
                 net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
-        if (tag.getInt(GaussLook.TAG) != shown || tag.getInt(GaussGunRenderer.FOCUS_TAG) != segment + 1) {
+        boolean changed = false;
+        if (subject == Subject.BLADE) {
+            // Кристаллы в гнёздах — как на клинке игрока.
+            var blade = EnergyBladeItem.data(bladeInBag());
+            for (String key : List.of("foci0", "foci1", "chain")) {
+                if (!java.util.Objects.equals(tag.get(key), blade.get(key))) {
+                    changed = true;
+                    if (blade.contains(key)) {
+                        tag.put(key, blade.get(key).copy());
+                    } else {
+                        tag.remove(key);
+                    }
+                }
+            }
+        }
+        if (changed || tag.getInt(GaussLook.TAG) != shown || tag.getInt(GaussGunRenderer.FOCUS_TAG) != segment + 1) {
             tag.putInt(GaussLook.TAG, shown);
             tag.putInt(GaussGunRenderer.FOCUS_TAG, segment + 1);
             preview.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
@@ -781,7 +796,7 @@ public class GaussUpgradeScreen extends Screen {
         }
     }
 
-    /** Фокус в ячейке с полоской прочности; треснувший — красная рамка и «!». */
+    /** Фокус в ячейке с полоской прочности; треснувший — расколотый камень и красная рамка. */
     private void drawFocus(GuiGraphics g, ItemStack focus, int[] r, boolean hover) {
         boolean cracked = FocusItem.cracked(focus);
         g.renderOutline(r[0], r[1], r[2], r[3], cracked ? BAD : hover ? TEXT : ACCENT);
@@ -789,13 +804,6 @@ public class GaussUpgradeScreen extends Screen {
         int width = Math.round(14f * FocusItem.durability(focus) / Math.max(1, FocusItem.max(focus)));
         g.fill(r[0] + 2, r[1] + 15, r[0] + 16, r[1] + 17, BORDER_LIGHT);
         g.fill(r[0] + 2, r[1] + 15, r[0] + 2 + width, r[1] + 17, ACCENT);
-        // Две буквы огранки: значок у всех фокусов один, без подписи их не различить.
-        String name = Component.translatable("adept_core.focus.cut." + FocusItem.cut(focus).id()).getString();
-        String mark = name.substring(0, Math.min(2, name.length())) + (cracked ? "!" : "");
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 200);
-        g.drawString(font, mark, r[0] + 9 - font.width(mark) / 2, r[1] + 5, cracked ? BAD : TEXT, true);
-        g.pose().popPose();
     }
 
     private static int needleColor(String material) {
