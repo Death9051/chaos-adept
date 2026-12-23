@@ -31,6 +31,9 @@ public class ArtifactTableScreen extends AbstractContainerScreen<ArtifactTableMe
     private int shownState = -1;
     /** Выбранный, но ещё не подтверждённый вариант пары: -1 — нет. */
     private int pendingChoice = -1;
+    /** Поворот превью мышью, общий для обеих карточек. */
+    private float userSpin;
+    private boolean spinning;
     /** Перестроить кнопки на следующем тике (не внутри обработчика нажатия). */
     private boolean dirty;
 
@@ -38,6 +41,171 @@ public class ArtifactTableScreen extends AbstractContainerScreen<ArtifactTableMe
         super(menu, inventory, title);
         this.imageWidth = 280;
         this.imageHeight = 180;
+    }
+
+    /** Открыть окно на вкладке с уже отмеченным вариантом (сцена показа выбора пары). */
+    ArtifactTableScreen preselect(int tab, int button) {
+        this.tab = tab;
+        this.pendingChoice = button;
+        return this;
+    }
+
+    // ---- выбор пары: две карточки с 3D-превью ----
+
+    /** Вариант пары: ключ текстов, кнопка меню, предмет и ракурс модели ({@code null} — модели нет, вращается значок). */
+    private record Variant(String key, int button, ItemStack stack, GaussUpgradeScreen.Subject subject) {
+    }
+
+    /** Варианты вкладки слева направо. */
+    private Variant[] variants() {
+        return switch (tab) {
+            case 1 -> new Variant[]{
+                    new Variant("heavy", ArtifactTableMenu.BTN_CHOOSE_HEAVY, GaussUpgradeScreen.Subject.HEAVY.item().get(), GaussUpgradeScreen.Subject.HEAVY),
+                    new Variant("light", ArtifactTableMenu.BTN_CHOOSE_LIGHT, new ItemStack(ru.adept.core.registry.ModItems.LIGHT_CHESTPLATE.get()), null)};
+            case 2 -> new Variant[]{
+                    new Variant("gauss", ArtifactTableMenu.BTN_CHOOSE_GAUSS, GaussUpgradeScreen.Subject.GAUSS.item().get(), GaussUpgradeScreen.Subject.GAUSS),
+                    new Variant("rail", ArtifactTableMenu.BTN_CHOOSE_RAIL, new ItemStack(ru.adept.core.registry.ModItems.RAIL_GUN.get()), null)};
+            default -> new Variant[]{
+                    new Variant("blade", ArtifactTableMenu.BTN_CHOOSE_BLADE, GaussUpgradeScreen.Subject.BLADE.item().get(), GaussUpgradeScreen.Subject.BLADE),
+                    // Молота в коде ещё нет: на его месте ванильная булава.
+                    new Variant("hammer", ArtifactTableMenu.BTN_CHOOSE_HAMMER, new ItemStack(net.minecraft.world.item.Items.MACE), null)};
+        };
+    }
+
+    private boolean choosing() {
+        return tab != 3 && choice() == 0;
+    }
+
+    /** Карточка превью: x, y, ширина, высота на экране. */
+    private int[] card(int index) {
+        return new int[]{leftPos + 10 + index * 134, topPos + 40, 126, 62};
+    }
+
+    private int cardAt(double mx, double my) {
+        if (choosing()) {
+            for (int i = 0; i < 2; i++) {
+                int[] c = card(i);
+                if (mx >= c[0] && mx < c[0] + c[2] && my >= c[1] && my < c[1] + c[3] + 18) {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    private void initChoice() {
+        Variant[] variants = variants();
+        for (int i = 0; i < variants.length; i++) {
+            Variant v = variants[i];
+            int[] c = card(i);
+            // Выбранный вариант отмечен и стрелкой в названии, и рамкой карточки.
+            MutableComponent name = Component.translatable("adept_core.table." + v.key());
+            addRenderableWidget(Button.builder(pendingChoice == v.button() ? Component.literal("▶ ").append(name).withStyle(ChatFormatting.GOLD) : name,
+                    b -> {
+                        pendingChoice = v.button();
+                        dirty = true;
+                    }).bounds(c[0], c[1] + c[3] + 2, c[2], 16).build());
+        }
+        boolean picked = pendingChoice >= 0;
+        Button confirm = Button.builder(picked ? Component.translatable("adept_core.table.confirm").withStyle(ChatFormatting.GOLD)
+                        : Component.translatable("adept_core.table.choose.first"),
+                b -> {
+                    press(pendingChoice);
+                    pendingChoice = -1;
+                    dirty = true;
+                }).bounds(leftPos + 150, topPos + 160, 120, 16).build();
+        confirm.active = picked;
+        addRenderableWidget(confirm);
+    }
+
+    private void drawCards(GuiGraphics g, int mouseX, int mouseY) {
+        Variant[] variants = variants();
+        int hovered = cardAt(mouseX, mouseY);
+        float seconds = (net.minecraft.Util.getMillis() % 3_600_000L) / 1000f;
+        for (int i = 0; i < variants.length; i++) {
+            int[] c = card(i);
+            boolean picked = pendingChoice == variants[i].button();
+            g.fill(c[0], c[1], c[0] + c[2], c[1] + c[3], 0xFF0F0D14);
+            g.renderOutline(c[0], c[1], c[2], c[3], picked ? 0xFFF2C94C : i == hovered ? TEXT : 0x80B08D57);
+            drawModel(g, c, variants[i], seconds * 30f + userSpin);
+        }
+    }
+
+    /** Модель (или значок-заглушка) в карточке, вращается вокруг вертикальной оси. */
+    private void drawModel(GuiGraphics g, int[] c, Variant v, float angle) {
+        if (minecraft == null) {
+            return;
+        }
+        com.mojang.blaze3d.vertex.PoseStack pose = g.pose();
+        g.enableScissor(c[0] + 1, c[1] + 1, c[0] + c[2] - 1, c[1] + c[3] - 1);
+        pose.pushPose();
+        pose.translate(c[0] + c[2] / 2f, c[1] + c[3] / 2f, 150f);
+        GaussUpgradeScreen.Subject s = v.subject();
+        float zoom = s == null ? c[3] * 0.72f : Math.min(c[2] / s.spanX(), c[3] / s.spanY()) * 0.95f;
+        pose.scale(zoom, zoom, -zoom);
+        pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180f));
+        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(12f));
+        if (s != null && s.roll() != 0f) {
+            pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(s.roll()));
+        }
+        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees((s == null ? 0f : s.whole()[4]) + angle));
+        if (s != null) {
+            pose.translate(-s.whole()[0] / 16f, -s.whole()[1] / 16f - 0.01f, -s.whole()[2] / 16f);
+        }
+        com.mojang.blaze3d.platform.Lighting.setupForEntityInInventory();
+        minecraft.getItemRenderer().renderStatic(v.stack(), net.minecraft.world.item.ItemDisplayContext.NONE, 0xF000F0,
+                net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, pose, g.bufferSource(), minecraft.level, 0);
+        g.flush();
+        com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
+        pose.popPose();
+        g.disableScissor();
+    }
+
+    /** Подсказка, описание варианта под курсором (или выбранного) и предупреждение, что выбор навсегда. */
+    private void drawChoiceText(GuiGraphics g, int mouseX, int mouseY) {
+        g.drawWordWrap(font, Component.translatable("adept_core.table.choose.hint." + tab), 10, 21, 260, MUTED);
+        Variant[] variants = variants();
+        int shown = cardAt(mouseX, mouseY);
+        for (int i = 0; shown < 0 && i < variants.length; i++) {
+            if (pendingChoice == variants[i].button()) {
+                shown = i;
+            }
+        }
+        Component text = shown < 0 ? Component.translatable("adept_core.table.choose.preview")
+                : Component.translatable("adept_core.table." + variants[shown].key() + ".desc");
+        var lines = font.split(text, 260);
+        for (int i = 0; i < Math.min(4, lines.size()); i++) {
+            g.drawString(font, lines.get(i), 10, 123 + i * 9, shown < 0 ? MUTED : TEXT, false);
+        }
+        g.drawString(font, Component.translatable("adept_core.table.choose.warning"), 10, 164, 0xFFFF8060, false);
+    }
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        // Карточка раньше super: окно контейнера считает обработанным любой клик. Кнопка с названием — под моделью, её не трогаем.
+        int card = button == 0 ? cardAt(mx, my) : -1;
+        if (card < 0 || my >= card(card)[1] + card(card)[3]) {
+            return super.mouseClicked(mx, my, button);
+        }
+        spinning = true;
+        pendingChoice = variants()[card].button();
+        dirty = true;
+        return true;
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (spinning && choosing()) {
+            userSpin += (float) dx * 1.5f;
+            return true;
+        }
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        spinning = false;
+        return super.mouseReleased(mx, my, button);
     }
 
     /** Описание вкладки: выбор, собран ли прототип, ступень, кнопки и ключи текстов. */
@@ -126,31 +294,13 @@ public class ArtifactTableScreen extends AbstractContainerScreen<ArtifactTableMe
             initSingles(leftPos + 10, topPos + 26);
             return;
         }
+        if (choice() == 0) {
+            initChoice();
+            return;
+        }
         Tab info = tabInfo();
         int x = leftPos + 10;
         int y = topPos + 26;
-        // Броня: первый вариант на экране — тяжёлая (в срезе есть прототип), второй — лёгкая.
-        String a = tab == 1 ? info.second() : info.first();
-        String bKey = tab == 1 ? info.first() : info.second();
-        int aBtn = tab == 1 ? info.choiceSecond() : info.choiceFirst();
-        int bBtn = tab == 1 ? info.choiceFirst() : info.choiceSecond();
-        if (choice() == 0) {
-            addRenderableWidget(Button.builder(Component.translatable("adept_core.table." + a), b -> { pendingChoice = aBtn; dirty = true; })
-                    .bounds(x, y + 40, 105, 20)
-                    .tooltip(Tooltip.create(Component.translatable("adept_core.table." + a + ".desc"))).build());
-            addRenderableWidget(Button.builder(Component.translatable("adept_core.table." + bKey), b -> { pendingChoice = bBtn; dirty = true; })
-                    .bounds(x + 115, y + 40, 105, 20)
-                    .tooltip(Tooltip.create(Component.translatable("adept_core.table." + bKey + ".desc"))).build());
-            if (pendingChoice >= 0) {
-                addRenderableWidget(Button.builder(Component.translatable("adept_core.table.confirm").withStyle(ChatFormatting.GOLD),
-                        b -> {
-                            press(pendingChoice);
-                            pendingChoice = -1;
-                            dirty = true;
-                        }).bounds(x + 30, y + 100, 160, 20).build());
-            }
-            return;
-        }
         // Грубые компоненты — всегда доступны после выбора пары.
         for (int i = 0; i < TableActions.CRUDE.size(); i++) {
             TableActions.Craft craft = TableActions.CRUDE.get(i);
@@ -293,6 +443,9 @@ public class ArtifactTableScreen extends AbstractContainerScreen<ArtifactTableMe
         g.renderOutline(leftPos, topPos, imageWidth, imageHeight, FRAME);
         g.renderOutline(leftPos + 2, topPos + 2, imageWidth - 4, imageHeight - 4, 0x80B08D57);
         g.fill(leftPos + 10, topPos + 18, leftPos + imageWidth - 10, topPos + 19, MANA);
+        if (choosing()) {
+            drawCards(g, mouseX, mouseY);
+        }
     }
 
     @Override
@@ -309,25 +462,21 @@ public class ArtifactTableScreen extends AbstractContainerScreen<ArtifactTableMe
             drawResult(g);
             return;
         }
+        if (choosing()) {
+            drawChoiceText(g, mouseX, mouseY);
+            return;
+        }
         Tab info = tabInfo();
-        if (choice() == 0) {
-            g.drawWordWrap(font, Component.translatable("adept_core.table.choose.hint." + tab), 10, 26, 220, MUTED);
-            if (pendingChoice >= 0) {
-                g.drawWordWrap(font, Component.translatable("adept_core.table.choose.warning")
-                        .withStyle(ChatFormatting.RED), 10, 92, 220, 0xFFFF6060);
+        g.drawString(font, Component.translatable("adept_core.table.components"), 10, 26, MUTED, false);
+        if (hasPrototype()) {
+            MutableComponent label = Component.translatable("adept_core.table.segment." + tab);
+            StepTexts.find(info.stepKey(), 1).ifPresent(step -> label.append(": ").append(step.name()));
+            g.drawString(font, label, 10, 136, MUTED, false);
+            if (stepDone() > 0) {
+                g.drawString(font, Component.translatable("adept_core.table.done"), 170, 136, 0xFF60D060, false);
             }
         } else {
-            g.drawString(font, Component.translatable("adept_core.table.components"), 10, 26, MUTED, false);
-            if (hasPrototype()) {
-                MutableComponent label = Component.translatable("adept_core.table.segment." + tab);
-                StepTexts.find(info.stepKey(), 1).ifPresent(step -> label.append(": ").append(step.name()));
-                g.drawString(font, label, 10, 136, MUTED, false);
-                if (stepDone() > 0) {
-                    g.drawString(font, Component.translatable("adept_core.table.done"), 170, 136, 0xFF60D060, false);
-                }
-            } else {
-                g.drawWordWrap(font, Component.translatable("adept_core.table." + info.later() + ".later"), 10, 106, 220, MUTED);
-            }
+            g.drawWordWrap(font, Component.translatable("adept_core.table." + info.later() + ".later"), 10, 106, 220, MUTED);
         }
         drawResult(g);
     }

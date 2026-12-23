@@ -632,6 +632,7 @@ public final class BalanceConfig {
         FocusConfig.define(b);
         RuneConfig.define(b);
         HeroConfig.define(b);
+        GaussConfig.define(b);
 
         SPEC = b.build();
     }

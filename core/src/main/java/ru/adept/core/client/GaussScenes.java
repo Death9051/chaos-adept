@@ -81,6 +81,11 @@ final class GaussScenes {
                 mc.setScreen(new GaussUpgradeScreen(null, () -> PARTIAL, id -> {
                 }).select(Segment.BARREL, 1, 2).tryOn());
             }
+            // Выбор пары: обе карточки с превью, отмечена гаусс-пушка. Меню без сервера — выбор пуст, как в начале игры.
+            case "pair_choice" -> mc.setScreen(new ArtifactTableScreen(
+                    new ru.adept.core.table.ArtifactTableMenu(0, mc.player.getInventory()), mc.player.getInventory(),
+                    net.minecraft.network.chat.Component.translatable("container.adept_core.artifact_table"))
+                    .preselect(2, ru.adept.core.table.ArtifactTableMenu.BTN_CHOOSE_GAUSS));
             case "gauss_table_apex" -> {
                 run(server, "give @p adept_core:lens_3_magic 1");
                 run(server, "give @p adept_core:lens_3_tech 1");
@@ -106,7 +111,7 @@ final class GaussScenes {
                 }
                 run(server, "item replace entity @p hotbar.1 with minecraft:air");
             }
-            case "gauss_table", "blade_table", "armor_table", "armor_table_whole" -> mc.setScreen(null);
+            case "gauss_table", "pair_choice", "blade_table", "armor_table", "armor_table_whole" -> mc.setScreen(null);
             case "armor_worn" -> {
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 run(server, "item replace entity @p armor.head with minecraft:air");

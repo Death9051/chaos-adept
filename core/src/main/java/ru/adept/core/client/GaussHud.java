@@ -55,7 +55,7 @@ public final class GaussHud {
         }
         CompoundTag tag = GaussGunItem.data(stack);
         long now = mc.level.getGameTime();
-        int capacity = Math.max(1, GaussGunItem.capacity());
+        int capacity = Math.max(1, GaussGunItem.capacity(stack));
         int charge = tag.getInt("charge");
         double heat = GaussGunItem.heat(tag, now);
         long overheat = tag.getLong("overheat_until") - now;
@@ -93,7 +93,7 @@ public final class GaussHud {
         } else if (reload > 0) {
             status = Component.translatable("adept_core.gauss.hud.reload", String.format(java.util.Locale.ROOT, "%.1f", reload / 20.0));
         } else {
-            status = Component.translatable("adept_core.gauss.hud.magazine", magazine, BalanceConfig.GAUSS_MAGAZINE.get());
+            status = Component.translatable("adept_core.gauss.hud.magazine", magazine, GaussGunItem.magazineSize(stack));
             color = magazine == 0 ? WARN : TEXT;
         }
         g.drawString(mc.font, status, x + 4, y + 23, color, true);

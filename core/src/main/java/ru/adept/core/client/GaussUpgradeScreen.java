@@ -614,11 +614,12 @@ public class GaussUpgradeScreen extends Screen {
             return;
         }
         List<String> needles = GaussGunItem.magazine(gun);
-        int capacity = Math.max(1, BalanceConfig.GAUSS_MAGAZINE.get());
+        int capacity = Math.max(1, GaussGunItem.magazineSize(gun));
         Component count = Component.translatable("adept_core.gauss_table.magazine.count", needles.size(), capacity);
         g.drawString(font, count, r[0] + r[2] - 6 - font.width(count), r[1] + 5, MUTED, false);
         int cell = Math.max(2, (r[2] - 12) / capacity);
-        for (int i = 0; i < capacity; i++) {
+        // Большой магазин на узкой панели не вылезает за край: число игл всегда есть в заголовке.
+        for (int i = 0; i < Math.min(capacity, (r[2] - 12) / cell); i++) {
             int x = r[0] + 6 + i * cell;
             int y = r[1] + 17;
             if (i < needles.size()) {
@@ -778,8 +779,9 @@ public class GaussUpgradeScreen extends Screen {
         State st = state(current);
         g.drawString(font, upper(Component.translatable("adept_core.gauss_table.card." + st.name().toLowerCase(Locale.ROOT))),
                 x, c[1] + 5, LORE, false);
-        boolean works = node.step() == 1 && (TableActions.GAUSS_TEMPO.equals(node.key())
-                || TableActions.BLADE_EDGE.equals(node.key()) || TableActions.HEAVY_BASTION.equals(node.key()));
+        // У гаусс-пушки действуют все ступени и вершины; у клинка и брони — пока только первые ступени «Кромки» и «Бастиона».
+        boolean works = subject == Subject.GAUSS || node.step() == 1
+                && (TableActions.BLADE_EDGE.equals(node.key()) || TableActions.HEAVY_BASTION.equals(node.key()));
         if (!works) {
             Component pending = Component.translatable("adept_core.gauss_table.pending");
             if (font.width(pending) < inner - 110) {

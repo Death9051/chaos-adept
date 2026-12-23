@@ -33,16 +33,13 @@ public final class StepTexts {
         }
     }
 
-    private static final List<Step> STEPS = List.of(
+    private static final List<Step> STEPS = concat(GaussTexts.steps(), List.of(
             new Step(TableActions.BLADE_EDGE, 1, () -> new Object[]{
                     format(BalanceConfig.BLADE_EDGE_DAMAGE_PER_STEP.get()),
                     format(BalanceConfig.BLADE_BASE_DAMAGE.get() + BalanceConfig.BLADE_EDGE_DAMAGE_PER_STEP.get())}),
             new Step(TableActions.HEAVY_BASTION, 1, () -> new Object[]{
                     format(100 * (BalanceConfig.HEAVY_PLATE_ABSORB.get() + BalanceConfig.HEAVY_BASTION_PER_STEP.get())),
                     format(100 * BalanceConfig.HEAVY_PLATE_ABSORB.get())}),
-            new Step(TableActions.GAUSS_TEMPO, 1, () -> new Object[]{
-                    format(BalanceConfig.GAUSS_FIRE_RATE.get() * (1 + BalanceConfig.GAUSS_TEMPO_PER_STEP.get())),
-                    format(BalanceConfig.GAUSS_FIRE_RATE.get())}),
             new Step(TableActions.ACCUMULATOR_CAPACITY, 1, () -> new Object[]{
                     format(ru.adept.core.config.ManaConfig.accumulatorCapacity(1)),
                     format(ru.adept.core.config.ManaConfig.accumulatorCapacity(0))}),
@@ -61,7 +58,13 @@ public final class StepTexts {
                     format(ru.adept.core.config.FocusConfig.shieldCapacity(1)),
                     format(ru.adept.core.config.FocusConfig.shieldCapacity(0)),
                     format(ru.adept.core.config.FocusConfig.LIGHT_MANA_PER_UNIT.get())})
-    );
+    ));
+
+    private static List<Step> concat(List<Step> a, List<Step> b) {
+        List<Step> out = new java.util.ArrayList<>(a);
+        out.addAll(b);
+        return List.copyOf(out);
+    }
 
     private static final Map<String, Step> BY_ID = STEPS.stream()
             .collect(java.util.stream.Collectors.toUnmodifiableMap(s -> s.key() + "#" + s.level(), s -> s));

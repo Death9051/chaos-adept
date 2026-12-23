@@ -56,7 +56,7 @@ public final class ArtifactPower {
         for (ItemStack stack : player.getInventory().items) {
             if (stack.getItem() instanceof GaussGunItem) {
                 out.add(new Consumer(stack, Resource.ELECTRICITY, () -> GaussGunItem.charge(stack),
-                        v -> GaussGunItem.setCharge(stack, v), GaussGunItem.capacity()));
+                        v -> GaussGunItem.setCharge(stack, v), GaussGunItem.capacity(stack)));
             }
             if (stack.getItem() instanceof ru.adept.core.artifact.RailGunItem) {
                 out.add(new Consumer(stack, Resource.ELECTRICITY, () -> ru.adept.core.artifact.RailGunItem.charge(stack),
