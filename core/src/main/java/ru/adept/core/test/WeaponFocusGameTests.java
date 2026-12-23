@@ -230,7 +230,8 @@ public final class WeaponFocusGameTests {
         helper.assertTrue(StepTexts.find(Segment.BLADE_FOCUS.apexKey(), 1).isPresent() && StepTexts.find(Segment.BLADE_CONTOUR.apexKey(), 1).isPresent(), "Описания вершин");
         for (Resonance r : Resonance.values()) {
             String key = "adept_core.resonance." + r.id() + ".desc";
-            helper.assertTrue(!net.minecraft.network.chat.Component.translatable(key).getString().equals(key), "Нет текста " + key);
+            String desc = net.minecraft.network.chat.Component.translatable(key, r.descArgs()).getString();
+            helper.assertTrue(!desc.equals(key) && !desc.contains("$s"), "Описание резонанса " + r.id() + ": " + desc);
         }
         for (FocusCut cut : FocusCut.values()) {
             String text = net.minecraft.network.chat.Component.translatable("adept_core.focus.effect." + cut.id(), FocusItem.effectArgs(cut, 1.0)).getString();

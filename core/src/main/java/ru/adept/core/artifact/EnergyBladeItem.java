@@ -317,7 +317,7 @@ public class EnergyBladeItem extends Item implements GeoItem {
             }
             for (ru.adept.core.focus.Resonance r : ru.adept.core.focus.Resonance.of(BladeFoci.cuts(foci))) {
                 tooltip.add(Component.translatable("adept_core.resonance." + r.id()).withStyle(ChatFormatting.LIGHT_PURPLE));
-                FocusItem.wrapped(tooltip, Component.translatable("adept_core.resonance." + r.id() + ".desc"), ChatFormatting.GRAY);
+                FocusItem.wrapped(tooltip, Component.translatable("adept_core.resonance." + r.id() + ".desc", r.descArgs()), ChatFormatting.GRAY);
             }
         }
         FocusItem.wrapped(tooltip, Component.translatable(stats.secondChain() ? "adept_core.blade.hint.foci_two" : "adept_core.blade.hint.foci"), ChatFormatting.DARK_GRAY);
