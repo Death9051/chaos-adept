@@ -130,7 +130,7 @@ final class GaussScenes {
     /**
      * Модель на площадке: предмет-витрина, облик задан данными предмета. scale — размер, yaw — поворот витрины (сама витрина
      * доворачивает предмет на 180°: лицом к камере модель стоит при yaw около 180),
-     * dy — высота над полом.
+     * dy — высота над полом. Свет — только дневной: вместе с факельным шейдерпак пересвечивает металл.
      */
     private static void show(MinecraftServer server, BlockPos o, String item, int look, double scale, int yaw, double dy) {
         run(server, "kill @e[tag=gauss_show]");
@@ -138,7 +138,7 @@ final class GaussScenes {
                 "summon minecraft:item_display %.1f %.1f %.1f {item:{id:\"adept_core:%s\",count:1,"
                         + "components:{\"minecraft:custom_data\":{look:%d}}},item_display:\"none\",Rotation:[%df,0f],"
                         + "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],"
-                        + "scale:[%.2ff,%.2ff,%.2ff]},brightness:{sky:15,block:15},Tags:[\"gauss_show\"]}",
+                        + "scale:[%.2ff,%.2ff,%.2ff]},brightness:{sky:15,block:0},Tags:[\"gauss_show\"]}",
                 o.getX() + 22.5, o.getY() + dy, o.getZ() + 6.0, item, look, yaw, scale, scale, scale));
     }
 
