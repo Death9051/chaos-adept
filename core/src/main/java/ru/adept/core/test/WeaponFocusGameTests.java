@@ -149,6 +149,22 @@ public final class WeaponFocusGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void tableInstallsAndRemovesFoci(GameTestHelper helper) {
+        Player player = player(helper);
+        ItemStack blade = blade(player);
+        player.getInventory().setItem(20, focus(FocusCut.STUN));
+        var menu = new ru.adept.core.table.ArtifactTableMenu(0, player.getInventory());
+        menu.clickMenuButton(player, ru.adept.core.table.ArtifactTableMenu.BTN_BLADE_FOCUS_PUT + 20);
+        helper.assertTrue(BladeFoci.foci(EnergyBladeItem.data(blade), 0).size() == 1 && player.getInventory().getItem(20).isEmpty(), "Стол не поставил фокус");
+        menu.clickMenuButton(player, ru.adept.core.table.ArtifactTableMenu.BTN_BLADE_FOCUS_REMOVE + 1);
+        helper.assertTrue(BladeFoci.foci(EnergyBladeItem.data(blade), 0).size() == 1, "Снят фокус из пустого гнезда");
+        menu.clickMenuButton(player, ru.adept.core.table.ArtifactTableMenu.BTN_BLADE_FOCUS_REMOVE);
+        helper.assertTrue(BladeFoci.foci(EnergyBladeItem.data(blade), 0).isEmpty()
+                && player.getInventory().countItem(ModItems.FOCUS.get()) == 1, "Стол не снял фокус");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void focusSpendsManaWearsAndMarks(GameTestHelper helper) {
         Player player = player(helper);
         ItemStack blade = blade(player, FocusCut.MARK, FocusCut.STEAL);

@@ -121,16 +121,35 @@ public final class BladeFoci {
     /** Снять последний фокус работающей цепочки. */
     public static boolean remove(Player player, ItemStack blade) {
         CompoundTag tag = EnergyBladeItem.data(blade);
+        return remove(player, blade, foci(tag, chain(tag)).size() - 1);
+    }
+
+    /** Снять фокус из гнезда {@code slot} работающей цепочки. */
+    public static boolean remove(Player player, ItemStack blade, int slot) {
+        CompoundTag tag = EnergyBladeItem.data(blade);
         int chain = chain(tag);
         List<ItemStack> foci = foci(tag, chain);
-        if (foci.isEmpty()) {
+        if (slot < 0 || slot >= foci.size()) {
             return false;
         }
-        ItemStack focus = foci.remove(foci.size() - 1);
+        ItemStack focus = foci.remove(slot);
         put(tag, chain, foci);
         EnergyBladeItem.save(blade, tag);
         give(player, focus);
         return true;
+    }
+
+    /** Клинок игрока для стола: в руке, иначе первый в инвентаре. */
+    public static ItemStack find(Player player) {
+        if (player.getMainHandItem().getItem() instanceof EnergyBladeItem) {
+            return player.getMainHandItem();
+        }
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i).getItem() instanceof EnergyBladeItem) {
+                return player.getInventory().getItem(i);
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     /** Переключить цепочку («Слоты» III): новая заработает через пару секунд. */

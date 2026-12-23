@@ -884,5 +884,9 @@
   "adept_core.blade.hint.foci": "Focus in the off hand and right-click: insert. Shift+right-click looking down with an empty off hand: remove.",
   "adept_core.blade.hint.foci_two": "Focus in the off hand and right-click: insert. Shift+right-click looking down with an empty off hand: remove, looking up: other chain.",
   "adept_core.blade.hud.chain": "Chain %s: %s s",
+  "adept_core.blade_table.sockets": "Focus sockets",
+  "adept_core.blade_table.sockets.none": "No blade in the inventory",
+  "adept_core.blade_table.sockets.empty": "No weapon focuses in the inventory",
+  "adept_core.blade_table.sockets.chain": "Chain %s",
   "adept_core.machine.mode_hint": "Click: next. Shift+click: previous."
 }

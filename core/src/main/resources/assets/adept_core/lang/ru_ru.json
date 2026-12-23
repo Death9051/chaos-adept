@@ -884,5 +884,9 @@
   "adept_core.blade.hint.foci": "Фокус во второй руке и ПКМ: поставить. Shift+ПКМ взглядом вниз с пустой второй рукой: снять.",
   "adept_core.blade.hint.foci_two": "Фокус во второй руке и ПКМ: поставить. Shift+ПКМ взглядом вниз с пустой второй рукой: снять, взглядом вверх: другая цепочка.",
   "adept_core.blade.hud.chain": "Цепочка %s: %s с",
+  "adept_core.blade_table.sockets": "Гнёзда фокусов",
+  "adept_core.blade_table.sockets.none": "Клинка в инвентаре нет",
+  "adept_core.blade_table.sockets.empty": "Фокусов оружия в инвентаре нет",
+  "adept_core.blade_table.sockets.chain": "Цепочка %s",
   "adept_core.machine.mode_hint": "Щелчок: дальше по списку. Shift+щелчок: назад."
 }

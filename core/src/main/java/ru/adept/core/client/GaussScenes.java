@@ -57,8 +57,16 @@ final class GaussScenes {
                 run(server, "item replace entity @p armor.legs with adept_core:heavy_leggings");
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
             }
-            case "blade_table" -> mc.setScreen(new GaussUpgradeScreen(GaussUpgradeScreen.Subject.BLADE, null, () -> PARTIAL, id -> {
-            }).select(Segment.BLADE_DRIVE, 1, 3).tryOn());
+            case "blade_table" -> {
+                // Два фокуса в гнёздах (один треснул) и два в инвентаре — чтобы была видна полоса гнёзд.
+                String focus = "{cut:\"%s\",crystal:\"%s\",durability:%d,max:200%s}";
+                run(server, "item replace entity @p hotbar.0 with adept_core:energy_blade[minecraft:custom_data={charge:200,mana:80,foci0:["
+                        + focus.formatted("mark", "emerald", 150, "") + "," + focus.formatted("execute", "diamond", 0, ",cracked:1b") + "]}]");
+                run(server, "give @p adept_core:focus[minecraft:custom_data=" + focus.formatted("steal", "node", 200, "") + "]");
+                run(server, "give @p adept_core:focus[minecraft:custom_data=" + focus.formatted("stun", "amethyst", 60, "") + "]");
+                mc.setScreen(new GaussUpgradeScreen(GaussUpgradeScreen.Subject.BLADE, null, () -> PARTIAL, id -> {
+                }).select(Segment.BLADE_DRIVE, 1, 3).tryOn());
+            }
             case "armor_table" -> mc.setScreen(new GaussUpgradeScreen(GaussUpgradeScreen.Subject.HEAVY, null, () -> PARTIAL, id -> {
             }).select(Segment.HEAVY_CHEST, 0, 2).tryOn());
             case "armor_table_whole" -> mc.setScreen(new GaussUpgradeScreen(GaussUpgradeScreen.Subject.HEAVY, null, () -> FINAL, id -> {
