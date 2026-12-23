@@ -121,12 +121,7 @@ public class ArtifactItemRenderer<T extends Item & GeoAnimatable> extends GeoIte
             }
         }
         super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick,
-                packedLight, packedOverlay, tint(bone, tint, isReRender));
-    }
-
-    /** Цвет кости поверх затемнения; {@code glow} — проход свечения. Своим деталям артефакта есть что подкрасить. */
-    protected int tint(GeoBone bone, int colour, boolean glow) {
-        return colour;
+                packedLight, packedOverlay, tint);
     }
 
     /** Слой свечения: та же модель с маской свечения, полная яркость. */

@@ -14,6 +14,8 @@
   или glowmask GeckoLib; не через полную яркость основного слоя.
 - `RenderType.eyes` прибавляет цвет к основе. Цвет светящегося текселя делится между слоями: 25% в текстуре, 75% в glowmask
   (`GLOW_BASE` в `tools/models/GaussModel.java`). Полный цвет в обоих слоях удваивается, и голубой выходит белым.
+- Цвет свечения — только в текстуре маски. Цвет вершин (подкраска в `renderRecursively`) в слое `eyes` шейдерпаки не учитывают:
+  MakeUp берёт чистый цвет текстуры, и подкрашенная серая деталь светится серым. Варианты цвета — отдельные кости.
 - Базовый слой под `eyes` — без сдвига по глубине: `entityCutoutNoCull`, не `armorCutoutNoCull`, иначе свечение не видно.
 - Частицы — ванильные типы (`DustParticleOptions`, `ELECTRIC_SPARK` и т. п.) или свои с
   `ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT` / `OPAQUE`. Своих `ParticleRenderType` с особым состоянием рендера не заводим.

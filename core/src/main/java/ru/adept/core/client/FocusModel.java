@@ -27,8 +27,6 @@ import java.util.List;
 public final class FocusModel {
     static final List<String> CRYSTALS = List.of(FocusCrystal.QUARTZ, FocusCrystal.LAPIS, FocusCrystal.AMETHYST,
             FocusCrystal.EMERALD, FocusCrystal.DIAMOND, FocusCrystal.NODE);
-    /** Оттенок кристалла в гнезде клинка — светлые тона тех же палитр, что у спрайтов. */
-    private static final int[] TINTS = {0xFFF4E8E2, 0xFF5B78E6, 0xFFC48AF2, 0xFF4FDC84, 0xFF86EAE4, 0xFFA9D8FF};
 
     private FocusModel() {
     }
@@ -54,7 +52,8 @@ public final class FocusModel {
         return Math.max(0, CRYSTALS.indexOf(id));
     }
 
-    static int tint(String crystal) {
-        return TINTS[crystal(crystal)];
+    /** Id кристалла, для которого есть модель и спрайт: незнакомый — кварц. */
+    static String known(String crystal) {
+        return CRYSTALS.get(crystal(crystal));
     }
 }

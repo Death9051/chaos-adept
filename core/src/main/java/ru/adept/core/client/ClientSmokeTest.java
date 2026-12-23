@@ -67,6 +67,7 @@ public final class ClientSmokeTest {
             new Scene("blade_proto", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("blade_final", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("blade_foci", 22.5, 1.2, 3.6, 0, 0, true),
+            new Scene("blade_crystals", 22.0, 1.2, 3.6, 0, 0, false),
             new Scene("armor_proto", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("armor_partial", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("armor_final", 22.5, 1.2, 2.5, 0, 0, false),

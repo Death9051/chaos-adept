@@ -195,25 +195,41 @@ public class BladeModel extends GaussModel {
         }
     }
 
+    /** Кристаллы фокусов и их палитры — те же, что в tools/sprites/FocusSprites.java. Id — как в FocusCrystal. */
+    static final java.util.Map<String, int[]> CRYSTALS = new java.util.LinkedHashMap<>();
+
+    static {
+        CRYSTALS.put("quartz", new int[]{0xFFFFFF, 0xF4E8E2, 0xDFCAC2, 0xB99F99, 0x8A7074, 0x3E3038});
+        CRYSTALS.put("lapis", new int[]{0x9DB2FF, 0x5B78E6, 0x3450C4, 0x21348F, 0x152262, 0x0B1238});
+        CRYSTALS.put("amethyst", new int[]{0xF5DAFF, 0xD3A0F4, 0xAA6FDA, 0x7B49AE, 0x52307E, 0x2E1A4D});
+        CRYSTALS.put("emerald", new int[]{0xD2FFDF, 0x76EB9D, 0x2FBF66, 0x1C8447, 0x125732, 0x0A331F});
+        CRYSTALS.put("diamond", new int[]{0xF2FFFF, 0xAAF5F0, 0x62DCDA, 0x32AAB4, 0x1F7284, 0x123F52});
+        CRYSTALS.put("node", new int[]{0xFFFFFF, 0xE6F6FF, 0xA9D8FF, 0x2F8CFF, 0x153F9E, 0x0A1F5C});
+    }
+
     /**
-     * Кристалл фокуса в гнезде: целый камень или два осколка со сдвигом. Кости focus_crystalN_ok и _cracked,
-     * видны, когда в гнезде стоит фокус (client/EnergyBladeRenderer).
+     * Кристаллы гнезда: на каждый камень кость focus_crystalN_id (целый) и focus_crystalN_id_cracked (два осколка
+     * со сдвигом). Видна одна — по фокусу в гнезде (client/EnergyBladeRenderer). Цвет лежит в текстуре, а не
+     * накладывается рендером: шейдерпак в слое свечения цвет вершин не учитывает.
      */
     static void crystal(int dir) {
         boolean x = dir >= 2;
         double near = dir == 0 || dir == 3 ? -2.1 : 1.1;
         double out = dir == 0 || dir == 3 ? -0.5 : 0.5;
         int w = x ? 1 : 2, d = x ? 2 : 1;
-        part("focus", "crystal" + dir + "_ok");
-        box(Mat.FOCUS, x ? near : -1, 25, x ? -1 : near, w, 3, d);
-        part("focus", "crystal" + dir + "_cracked");
-        box(Mat.FOCUS_DULL, x ? near : -1, 25, x ? -1 : near, w, 1, d);
-        Cube shard = box(Mat.FOCUS_DULL, x ? near + out : -0.6, 26.3, x ? -0.6 : near + out, w, 2, d);
-        if (x) {
-            shard.rotX(24);
-        } else {
-            shard.rotZ(24);
-        }
+        CRYSTALS.forEach((id, pal) -> {
+            part("focus", "crystal" + dir + "_" + id);
+            box(Mat.FOCUS, x ? near : -1, 25, x ? -1 : near, w, 3, d).pal = pal;
+            part("focus", "crystal" + dir + "_" + id + "_cracked");
+            box(Mat.FOCUS_DULL, x ? near : -1, 25, x ? -1 : near, w, 1, d).pal = pal;
+            Cube shard = box(Mat.FOCUS_DULL, x ? near + out : -0.6, 26.3, x ? -0.6 : near + out, w, 2, d);
+            shard.pal = pal;
+            if (x) {
+                shard.rotX(24);
+            } else {
+                shard.rotZ(24);
+            }
+        });
     }
 
     static void focus() {
