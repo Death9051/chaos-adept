@@ -23,6 +23,7 @@ import ru.adept.core.api.event.BaseEvent;
 import ru.adept.core.api.event.BiomeAbsorbedEvent;
 import ru.adept.core.api.event.NodeEvent;
 import ru.adept.core.api.event.RaidEvent;
+import ru.adept.core.api.event.ResonanceEvent;
 import ru.adept.core.api.event.RuneEvent;
 import ru.adept.core.api.event.ShieldEvent;
 import ru.adept.core.api.event.SoulEvent;
@@ -177,6 +178,12 @@ public final class StoryTriggers {
     public static void onFocusCracked(FocusEvent.Cracked event) {
         Journal.fire(event.getServer(), "focus_cracked", Map.of("cut", nz(event.getCut()), "crystal", nz(event.getCrystal()),
                 "segment", nz(event.getSegment())));
+    }
+
+    /** Срез 4: в цепочке фокусов оружия сложился резонанс (первый — своя запись). */
+    @SubscribeEvent
+    public static void onResonance(ResonanceEvent event) {
+        Journal.fire(event.getServer(), "focus_resonance", Map.of("resonance", nz(event.getResonance())));
     }
 
     @SubscribeEvent

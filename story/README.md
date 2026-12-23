@@ -53,6 +53,7 @@
 | `rune_erased` | `RuneEvent.Erased` | `material`, `item` |
 | `focus_cut` | `FocusEvent.Cut` | `cut`, `crystal` |
 | `focus_cracked` | `FocusEvent.Cracked` | `cut`, `crystal`, `segment` |
+| `focus_resonance` | `ResonanceEvent`, в цепочке фокусов оружия сложился резонанс | `resonance` (`verdict`, `leech` и др.) |
 | `shield_broken` | `ShieldEvent.Broken` | — |
 
 Котёл собран — `artifact_prototype_crafted` с `artifact` = `cauldron`.
