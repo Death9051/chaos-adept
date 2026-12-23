@@ -11,10 +11,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import ru.adept.core.api.event.AdeptEvents;
 import ru.adept.core.api.event.ArtifactEvent;
+import ru.adept.core.artifact.BladeFoci;
 import ru.adept.core.artifact.BladeStats;
 import ru.adept.core.artifact.EnergyBladeItem;
 import ru.adept.core.artifact.GaussLook;
 import ru.adept.core.data.ArtifactProgress;
+import ru.adept.core.focus.FocusCrystal;
+import ru.adept.core.focus.FocusItem;
+import ru.adept.core.focus.Resonance;
 import ru.adept.core.registry.ModRegistries;
 import ru.adept.core.table.TableActions;
 
@@ -23,7 +27,8 @@ import java.util.Locale;
 /**
  * Отладочные команды энергоклинка (срез 4): {@code /adept blade} — свойства по прокачке;
  * {@code /adept blade step <сегмент> <base|add|apex> <0–3>} — ступень или вершина (с событиями, как со стола);
- * {@code /adept blade power <электричество> <мана>} — запасы клинка в руке.
+ * {@code /adept blade power <электричество> <мана>} — запасы клинка в руке;
+ * {@code /adept blade foci <резонанс>} — фокусы резонанса в гнёзда клинка в руке.
  */
 final class BladeCommands {
     private BladeCommands() {
@@ -40,7 +45,27 @@ final class BladeCommands {
             }
             step.then(seg);
         }
+        LiteralArgumentBuilder<CommandSourceStack> foci = Commands.literal("foci");
+        for (Resonance r : Resonance.values()) {
+            // Собрать резонанс целиком: фокусы из кварца сразу в гнёздах, без учёта их числа.
+            foci.then(Commands.literal(r.id()).executes(ctx -> {
+                ServerPlayer player = ctx.getSource().getPlayerOrException();
+                ItemStack blade = player.getMainHandItem();
+                if (!(blade.getItem() instanceof EnergyBladeItem)) {
+                    return reply(ctx, "Энергоклинка в руке нет");
+                }
+                var crystal = FocusCrystal.byId(FocusCrystal.QUARTZ);
+                if (crystal.isEmpty()) {
+                    return reply(ctx, "Кварца нет в списке кристаллов конфига");
+                }
+                var tag = EnergyBladeItem.data(blade);
+                BladeFoci.put(tag, BladeFoci.chain(tag), r.cuts().stream().map(c -> FocusItem.create(c, crystal.get())).toList());
+                blade.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+                return reply(ctx, "В гнёздах резонанс " + r.id());
+            }));
+        }
         return Commands.literal("blade")
+                .then(foci)
                 .executes(BladeCommands::show)
                 .then(step)
                 .then(Commands.literal("power").then(Commands.argument("charge", IntegerArgumentType.integer(0, 100000))

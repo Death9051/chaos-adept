@@ -26,6 +26,13 @@ import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import ru.adept.core.AdeptCore;
 import ru.adept.core.config.BladeConfig;
+import ru.adept.core.config.WeaponFocusConfig;
+import ru.adept.core.focus.FocusCrystal;
+import ru.adept.core.focus.FocusCut;
+import ru.adept.core.focus.FocusItem;
+import ru.adept.core.focus.Focuses;
+import ru.adept.core.focus.Resonance;
+import ru.adept.core.focus.WeaponFocuses;
 import ru.adept.core.mana.AccumulatorItem;
 import ru.adept.core.mana.ArtifactPower;
 import ru.adept.core.mana.SoulStrength;
@@ -148,7 +155,8 @@ public final class BladeCombat {
             event.addReductionModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> (float) (reduction * (1.0 - stats.armorIgnore())));
         }
         if (!extra) {
-            event.setAmount((float) (event.getAmount() * damageMultiplier(player, tag, stats, player.level().getGameTime())));
+            double harpoon = 1.0 + WeaponFocuses.takeHarpoon(event.getEntity());
+            event.setAmount((float) (event.getAmount() * harpoon * damageMultiplier(player, tag, stats, player.level().getGameTime())));
         }
     }
 
@@ -166,11 +174,11 @@ public final class BladeCombat {
         }
         Player player = (Player) event.getSource().getDirectEntity();
         Boolean full = SWINGS.remove(player);
-        afterHit(level, player, player.getMainHandItem(), event.getEntity(), full == null || full);
+        afterHit(level, player, player.getMainHandItem(), event.getEntity(), full == null || full, event.getNewDamage());
     }
 
     /** Последствия удара: цена, серия, возврат, кровотечение, взмах и волна. */
-    static void afterHit(ServerLevel level, Player player, ItemStack stack, LivingEntity target, boolean full) {
+    static void afterHit(ServerLevel level, Player player, ItemStack stack, LivingEntity target, boolean full, float dealt) {
         BladeStats stats = BladeStats.of(player);
         CompoundTag tag = EnergyBladeItem.data(stack);
         long now = level.getGameTime();
@@ -194,6 +202,8 @@ public final class BladeCombat {
         tag.putDouble("mana", Math.min(stats.manaCapacity(), tag.getDouble("mana") + stats.absorb(series, tier(target))));
         // Сохранить до дополнительных ударов: убийство взмахом или волной само дописывает возврат в данные клинка.
         EnergyBladeItem.save(stack, tag);
+        // Фокусы питает мана: без электричества удар слабый, но эффекты работают.
+        focus(level, player, stack, stats, target, series, dealt);
         if (!powered) {
             return;
         }
@@ -206,6 +216,86 @@ public final class BladeCombat {
         if (stats.wave() && series % BladeConfig.SERIES_LENGTH.get() == 0) {
             wave(level, player, target, damage * BladeConfig.WAVE_DAMAGE.get());
         }
+    }
+
+    /**
+     * Фокусы работающей цепочки по очереди: каждому своя мана и износ. Резонансы — по огранкам целых фокусов;
+     * «Перехлёст» в серии передаёт эффекты соседям цели.
+     */
+    private static void focus(ServerLevel level, Player player, ItemStack stack, BladeStats stats, LivingEntity target, int series, float dealt) {
+        CompoundTag tag = EnergyBladeItem.data(stack);
+        long now = level.getGameTime();
+        int chain = BladeFoci.chain(tag);
+        List<ItemStack> foci = BladeFoci.foci(tag, chain);
+        if (foci.isEmpty() || tag.getLong("chain_ready") > now) {
+            return;
+        }
+        Set<Resonance> resonances = Set.copyOf(Resonance.of(BladeFoci.cuts(foci)));
+        boolean node = foci.stream().anyMatch(f -> Focuses.active(f) && FocusCrystal.NODE.equals(FocusItem.crystalId(f)));
+        double resonance = node ? 1.0 + WeaponFocusConfig.NODE_BONUS.get() : 1.0;
+        boolean wasMarked = WeaponFocuses.marked(target);
+        List<LivingEntity> near = stats.spill() && series >= 2
+                ? enemies(level, player, target.getBoundingBox().inflate(WeaponFocusConfig.SPILL_RADIUS.get())).stream().filter(e -> e != target && WeaponFocuses.hostile(e, player)).toList()
+                : List.of();
+        boolean fired = false;
+        for (int i = 0; i < foci.size(); i++) {
+            ItemStack focus = foci.get(i);
+            if (!Focuses.active(focus)) {
+                continue;
+            }
+            boolean spared = stats.sparesFoci(tag.getDouble("mana"));
+            if (!payMana(player, tag, stats, WeaponFocusConfig.MANA.get() * stats.focusMana() * Focuses.manaFactor(focus))) {
+                break;
+            }
+            fired = true;
+            FocusCut cut = FocusItem.cut(focus);
+            double power = FocusItem.power(focus);
+            if (target.isAlive() || cut == FocusCut.STEAL || cut == FocusCut.PULL) {
+                WeaponFocuses.apply(level, player, target, cut, power, dealt, resonances, resonance);
+            }
+            if (cut != FocusCut.STEAL && cut != FocusCut.PULL) {
+                for (LivingEntity e : near) {
+                    WeaponFocuses.apply(level, player, e, cut, power * WeaponFocusConfig.SPILL_POWER.get(), 0, resonances, resonance);
+                }
+            }
+            if (!spared && player.getRandom().nextDouble() < stats.focusWear()
+                    && Focuses.wear(player, focus, player.getRandom(), stats.focusCrack()) == Focuses.Wear.BROKEN) {
+                foci.set(i, ItemStack.EMPTY);
+            }
+        }
+        if (!fired) {
+            return;
+        }
+        if (resonances.contains(Resonance.HUNT)) {
+            WeaponFocuses.hunt(level, player, target, resonances.contains(Resonance.HARPOON), resonance);
+        }
+        if (wasMarked && !target.isAlive() && resonances.contains(Resonance.PREDATOR)) {
+            WeaponFocuses.predator(player, resonance);
+        }
+        BladeFoci.put(tag, chain, foci);
+        EnergyBladeItem.save(stack, tag);
+    }
+
+    /** Мана клинка на фокус; кончилась — с «Переливом» электричество с потерями. */
+    private static boolean payMana(Player player, CompoundTag tag, BladeStats stats, double cost) {
+        if (player.isCreative()) {
+            return true;
+        }
+        if (tag.getDouble("mana") >= cost) {
+            tag.putDouble("mana", tag.getDouble("mana") - cost);
+            return true;
+        }
+        double other = cost / (1.0 - BladeConfig.OVERFLOW_LOSS.get());
+        if (stats.overflow() && tag.getDouble("charge") >= other) {
+            tag.putDouble("charge", tag.getDouble("charge") - other);
+            return true;
+        }
+        return false;
+    }
+
+    /** Казнь: смертельный удар клинка мимо серии. Вызывать не внутри обработки урона той же цели. */
+    public static void execute(ServerLevel level, Player player, LivingEntity target) {
+        strike(level, player, target, target.getMaxHealth() * 20 + 100);
     }
 
     /** Сила цели для «Впитывания» III: 0 — обычная, 1 — герой или элита, 2 — страж. */
@@ -232,7 +322,7 @@ public final class BladeCombat {
 
     // ---- дополнительные удары ----
 
-    private static List<LivingEntity> enemies(ServerLevel level, Player player, AABB box) {
+    public static List<LivingEntity> enemies(ServerLevel level, Player player, AABB box) {
         return level.getEntitiesOfClass(LivingEntity.class, box, e -> e != player && e.isAlive() && !(e instanceof Player)
                 && !(e instanceof ArmorStand) && !(e instanceof TamableAnimal t && t.isTame()) && !e.isAlliedTo(player));
     }

@@ -153,7 +153,10 @@ public class FocusItem extends Item {
         tooltip.add(Component.translatable("adept_core.focus.crystal",
                 Component.translatable("adept_core.focus.crystal." + crystal), StepTexts.format(power(stack))).withStyle(ChatFormatting.AQUA));
         wrapped(tooltip, Component.translatable("adept_core.focus.effect." + cut.id(), effectArgs(cut, power(stack))), ChatFormatting.GRAY);
-        wrapped(tooltip, Component.translatable("adept_core.focus.trigger",
+        boolean weapon = cut.segment().startsWith("blade/");
+        wrapped(tooltip, weapon ? Component.translatable("adept_core.focus.trigger.weapon",
+                StepTexts.format(Math.round(ru.adept.core.config.WeaponFocusConfig.MANA.get() * Focuses.manaFactor(stack))))
+                : Component.translatable("adept_core.focus.trigger",
                 StepTexts.format(FocusConfig.RESPONSE_COOLDOWN.get() / 20.0),
                 StepTexts.format(Math.round(FocusConfig.RESPONSE_MANA.get() * Focuses.manaFactor(stack)))), ChatFormatting.GRAY);
         wrapped(tooltip, Component.translatable("adept_core.focus.modifier." + crystal,
@@ -183,6 +186,16 @@ public class FocusItem extends Item {
             case RECHARGE -> new Object[]{StepTexts.format(FocusConfig.RESPONSE_RECHARGE.get() * power)};
             case SLOW -> new Object[]{radius, StepTexts.format(FocusConfig.RESPONSE_SLOW_TICKS.get() * power / 20.0),
                     FocusConfig.RESPONSE_SLOW_LEVEL.get() + 1};
+            case STEAL -> new Object[]{StepTexts.format(100 * ru.adept.core.config.WeaponFocusConfig.STEAL_SHARE.get() * power)};
+            case EXECUTE -> new Object[]{StepTexts.format(100 * ru.adept.core.config.WeaponFocusConfig.EXECUTE_BELOW.get() * power)};
+            case DISARM -> new Object[]{StepTexts.format(ru.adept.core.config.WeaponFocusConfig.DISARM_TICKS.get() * power / 20.0)};
+            case FEAR -> new Object[]{StepTexts.format(ru.adept.core.config.WeaponFocusConfig.FEAR_TICKS.get() * power / 20.0),
+                    StepTexts.format(ru.adept.core.config.WeaponFocusConfig.FEAR_COOLDOWN.get() / 20.0)};
+            case MARK -> new Object[]{StepTexts.format(ru.adept.core.config.WeaponFocusConfig.MARK_TICKS.get() * power / 20.0),
+                    StepTexts.format(100 * ru.adept.core.config.WeaponFocusConfig.MARK_DAMAGE.get() * power)};
+            case STUN -> new Object[]{StepTexts.format(ru.adept.core.config.WeaponFocusConfig.STUN_TICKS.get() * power / 20.0),
+                    StepTexts.format(ru.adept.core.config.WeaponFocusConfig.STUN_COOLDOWN.get() / 20.0)};
+            case PULL -> new Object[]{StepTexts.format(ru.adept.core.config.WeaponFocusConfig.PULL_RADIUS.get())};
         };
     }
 

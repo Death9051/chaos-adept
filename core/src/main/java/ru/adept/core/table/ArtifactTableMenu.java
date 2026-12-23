@@ -44,6 +44,11 @@ public class ArtifactTableMenu extends AbstractContainerMenu {
     public static final int BTN_RAIL_PIERCE = 36;
     public static final int BTN_CARVER_PRECISION = 37;
 
+    // Срез 4: гнёзда фокусов клинка. Снять из гнезда 0–2, другая цепочка, поставить фокус из слота инвентаря 0–40.
+    public static final int BTN_BLADE_FOCUS_REMOVE = 40;
+    public static final int BTN_BLADE_CHAIN = 43;
+    public static final int BTN_BLADE_FOCUS_PUT = 50;
+
     /** 0 — пара не выбрана, 1 — клинок, 2 — молот. */
     public final DataSlot choice = DataSlot.standalone();
     public final DataSlot bladeBuilt = DataSlot.standalone();
@@ -153,6 +158,33 @@ public class ArtifactTableMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        boolean done = press(player, id);
+        // Слотов у меню нет, и сам инвентарь на клиент не приходит, пока стол открыт: отправляем его после каждого действия.
+        if (done && player instanceof net.minecraft.server.level.ServerPlayer server) {
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                server.connection.send(new net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket(
+                        net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket.PLAYER_INVENTORY, 0, i,
+                        player.getInventory().getItem(i).copy()));
+            }
+        }
+        return done;
+    }
+
+    /** Гнёзда фокусов клинка из инвентаря. */
+    private static TableActions.Result blade(Player player, int id) {
+        ItemStack blade = ru.adept.core.artifact.BladeFoci.find(player);
+        if (blade.isEmpty()) {
+            return TableActions.Result.NOT_AVAILABLE;
+        }
+        boolean done = id >= BTN_BLADE_FOCUS_PUT
+                ? ru.adept.core.artifact.BladeFoci.install(player, blade, player.getInventory().getItem(id - BTN_BLADE_FOCUS_PUT))
+                : id == BTN_BLADE_CHAIN
+                ? ru.adept.core.artifact.BladeFoci.switchChain(player, blade, player.level().getGameTime())
+                : ru.adept.core.artifact.BladeFoci.remove(player, blade, id - BTN_BLADE_FOCUS_REMOVE);
+        return done ? TableActions.Result.OK : TableActions.Result.NOT_AVAILABLE;
+    }
+
+    private boolean press(Player player, int id) {
         if (GaussUpgrades.isButton(id)) {
             lastResult.set(GaussUpgrades.unlock(player, GaussUpgrades.node(id)).ordinal() + 1);
             refresh();
@@ -207,6 +239,9 @@ public class ArtifactTableMenu extends AbstractContainerMenu {
             result = TableActions.craftRailPrototype(player);
         } else if (id == BTN_RAIL_PIERCE) {
             result = TableActions.upgradeRailPierce(player);
+        } else if (id >= BTN_BLADE_FOCUS_REMOVE && id <= BTN_BLADE_CHAIN
+                || id >= BTN_BLADE_FOCUS_PUT && id < BTN_BLADE_FOCUS_PUT + player.getInventory().getContainerSize()) {
+            result = blade(player, id);
         } else if (id == BTN_CARVER_PRECISION) {
             result = TableActions.upgradeCarverPrecision(player);
         } else {

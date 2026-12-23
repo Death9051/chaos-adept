@@ -46,9 +46,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             modeButton = addRenderableWidget(net.minecraft.client.gui.components.Button.builder(modeText(),
                     b -> {
                         if (minecraft != null && minecraft.gameMode != null) {
-                            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, (menu.data(6) + 1) % count);
+                            minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
+                                    // Огранок много: с Shift список листается назад.
+                                    Math.floorMod(menu.data(6) + (hasShiftDown() ? -1 : 1), count));
                         }
-                    }).bounds(leftPos + 40, topPos + 58, 96, 16).build());
+                    }).bounds(menu.kind == MachineMenu.Kind.CUTTER ? leftPos + 26 : leftPos + 40, topPos + 58,
+                            menu.kind == MachineMenu.Kind.CUTTER ? 124 : 96, 16)
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("adept_core.machine.mode_hint"))).build());
         }
     }
 

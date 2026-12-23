@@ -286,7 +286,7 @@ public class ArtifactTableScreen extends AbstractContainerScreen<ArtifactTableMe
                 tab = index;
                 pendingChoice = -1;
                 dirty = true;
-            }).bounds(leftPos + 96 + i * 46, topPos + 4, 44, 12).build();
+            }).bounds(leftPos + 96 + i * 44, topPos + 4, 42, 12).build();
             t.active = tab != i;
             addRenderableWidget(t);
         }

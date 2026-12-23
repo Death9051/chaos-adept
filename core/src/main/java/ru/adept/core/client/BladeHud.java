@@ -14,9 +14,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import ru.adept.core.AdeptCore;
+import ru.adept.core.artifact.BladeFoci;
 import ru.adept.core.artifact.BladeStats;
 import ru.adept.core.artifact.EnergyBladeItem;
+import ru.adept.core.focus.FocusItem;
 
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -36,7 +39,7 @@ public final class BladeHud {
     private static final int SYNC = 0xFF7CE0D0;
     private static final int GOLD = 0xFFF2C94C;
     private static final int W = 92;
-    private static final int H = 42;
+    private static final int H = 56;
 
     private BladeHud() {
     }
@@ -99,6 +102,32 @@ public final class BladeHud {
                     : Component.translatable("adept_core.blade.hud.dash"));
         }
         g.drawString(mc.font, line, x + 4, y + 32, TEXT, true);
+        foci(g, mc, x, y + 42, tag, stats, now);
+    }
+
+    /** Гнёзда работающей цепочки: первые буквы огранки и полоска прочности; треснувший фокус отмечен «!» и красным. */
+    private static void foci(GuiGraphics g, Minecraft mc, int x, int y, CompoundTag tag, BladeStats stats, long now) {
+        int chain = BladeFoci.chain(tag);
+        List<ItemStack> foci = BladeFoci.foci(tag, chain);
+        long wait = tag.getLong("chain_ready") - now;
+        if (wait > 0) {
+            g.drawString(mc.font, Component.translatable("adept_core.blade.hud.chain", chain + 1, seconds(wait)), x + 4, y, DIM, true);
+            return;
+        }
+        for (int i = 0; i < stats.sockets(); i++) {
+            int cx = x + 4 + i * 29;
+            if (i >= foci.size()) {
+                g.fill(cx, y + 9, cx + 25, y + 11, 0xFF2A2C34);
+                g.drawString(mc.font, "–", cx, y, DIM, true);
+                continue;
+            }
+            ItemStack focus = foci.get(i);
+            boolean broken = FocusItem.cracked(focus);
+            String name = Component.translatable("adept_core.focus.cut." + FocusItem.cut(focus).id()).getString();
+            g.drawString(mc.font, (broken ? "!" : "") + name.substring(0, Math.min(broken ? 2 : 3, name.length())), cx, y, broken ? WARN : TEXT, true);
+            g.fill(cx, y + 9, cx + 25, y + 11, 0xFF2A2C34);
+            g.fill(cx, y + 9, cx + Math.round(25f * FocusItem.durability(focus) / FocusItem.max(focus)), y + 11, broken ? WARN : SYNC);
+        }
     }
 
     private static String seconds(long ticks) {

@@ -634,6 +634,7 @@ public final class BalanceConfig {
         HeroConfig.define(b);
         GaussConfig.define(b);
         BladeConfig.define(b);
+        WeaponFocusConfig.define(b);
 
         SPEC = b.build();
     }

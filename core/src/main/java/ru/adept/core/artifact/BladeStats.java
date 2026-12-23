@@ -5,13 +5,15 @@ import ru.adept.core.artifact.GaussLook.Segment;
 import ru.adept.core.config.BalanceConfig;
 import ru.adept.core.config.BladeConfig;
 import ru.adept.core.config.GaussConfig;
+import ru.adept.core.config.WeaponFocusConfig;
 import ru.adept.core.table.TableActions;
 
 /**
  * Свойства энергоклинка по прокачке («Артефакты», «Прокачка: числа»). Как и {@link GaussStats}, считаются из облика:
  * он повторяет прогресс и лежит в предмете, поэтому одинаков у сервера и клиента.
  * Пути: эмиттер — «Форма» (основа) и «Кромка»; привод — «Танец» и «Рывок»; аккумулятор — «Ёмкость» и «Рекуперация»;
- * мана-контур — «Запас» и «Впитывание»; синхронизатор — «Порог» и «Отдача». Гнездо фокуса — вместе с фокусами оружия.
+ * мана-контур — «Запас» и «Впитывание»; синхронизатор — «Порог» и «Отдача»;
+ * гнездо фокуса — «Слоты» и «Экономия».
  */
 public record BladeStats(int look) {
     public static BladeStats of(Player player) {
@@ -128,7 +130,45 @@ public record BladeStats(int look) {
         return apex(Segment.BLADE_BATTERY);
     }
 
+    // ---- гнездо фокуса ----
+
+    /** Гнёзд в цепочке: 1, со «Слотами» I и II — 2 и 3. */
+    public int sockets() {
+        return 1 + Math.min(2, base(Segment.BLADE_FOCUS));
+    }
+
+    public boolean secondChain() {
+        return base(Segment.BLADE_FOCUS) >= 3;
+    }
+
+    /** Доля маны за срабатывание фокуса: «Экономия» I, вершина гнезда. */
+    public double focusMana() {
+        return (add(Segment.BLADE_FOCUS) >= 1 ? 1.0 - WeaponFocusConfig.ECONOMY_MANA.get() : 1.0)
+                * (apex(Segment.BLADE_FOCUS) ? 1.0 - BladeConfig.APEX_BONUS.get() : 1.0);
+    }
+
+    /** Доля износа фокуса: «Экономия» II, вершина гнезда. */
+    public double focusWear() {
+        return (add(Segment.BLADE_FOCUS) >= 2 ? 1.0 - WeaponFocusConfig.ECONOMY_WEAR.get() : 1.0)
+                * (apex(Segment.BLADE_FOCUS) ? 1.0 - BladeConfig.APEX_BONUS.get() : 1.0);
+    }
+
+    /** Шанс, что изношенный фокус треснет, а не сломается («Экономия» III). */
+    public double focusCrack() {
+        return add(Segment.BLADE_FOCUS) >= 3 ? WeaponFocusConfig.ECONOMY_CRACK.get() : ru.adept.core.config.FocusConfig.FOCUS_CRACK_CHANCE.get();
+    }
+
+    /** «Перехлёст»: в серии эффекты переходят на врагов рядом с целью. */
+    public boolean spill() {
+        return apex(Segment.BLADE_FOCUS);
+    }
+
     // ---- мана-контур ----
+
+    /** «Запас прочности» (вершина контура): от 90% маны фокусы не изнашиваются. */
+    public boolean sparesFoci(double mana) {
+        return apex(Segment.BLADE_CONTOUR) && mana >= manaCapacity() * 0.9;
+    }
 
     public int manaCapacity() {
         int c = GaussConfig.stepValue(BladeConfig.RESERVE_STEPS.get(), base(Segment.BLADE_CONTOUR), BladeConfig.MANA.get());

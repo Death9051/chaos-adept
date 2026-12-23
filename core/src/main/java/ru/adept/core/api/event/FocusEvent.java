@@ -3,9 +3,10 @@ package ru.adept.core.api.event;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * События фокусов (срез 3). Огранка — тип фокуса ({@code knockback}, {@code flash}, {@code recharge}, {@code slow}
- * у нагрудника лёгкой брони), кристалл — {@code quartz}, {@code lapis}, {@code amethyst}, {@code emerald},
- * {@code diamond}, {@code node}. Сегмент — где стоит фокус ({@code light/chest}).
+ * События фокусов. Огранка — тип фокуса ({@code knockback}, {@code flash}, {@code recharge}, {@code slow}
+ * у нагрудника лёгкой брони; {@code steal}, {@code execute}, {@code disarm}, {@code fear}, {@code mark}, {@code stun},
+ * {@code pull} у оружия), кристалл — {@code quartz}, {@code lapis}, {@code amethyst}, {@code emerald},
+ * {@code diamond}, {@code node}. Сегмент — где стоит фокус ({@code light/chest}, {@code blade/focus}).
  */
 public abstract class FocusEvent extends AdeptEvent {
     private final Player player;
@@ -41,6 +42,26 @@ public abstract class FocusEvent extends AdeptEvent {
         public Cut(Player player, String cut, String crystal, boolean first) {
             super(player, cut, crystal);
             this.first = first;
+        }
+
+        public boolean isFirst() {
+            return first;
+        }
+    }
+
+    /** Фокус поставлен в гнездо оружия. {@code first} — первый фокус оружия у этого игрока (запись журнала). */
+    public static final class Installed extends FocusEvent {
+        private final String segment;
+        private final boolean first;
+
+        public Installed(Player player, String cut, String crystal, String segment, boolean first) {
+            super(player, cut, crystal);
+            this.segment = segment;
+            this.first = first;
+        }
+
+        public String getSegment() {
+            return segment;
         }
 
         public boolean isFirst() {

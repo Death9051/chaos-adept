@@ -15,12 +15,17 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import ru.adept.core.artifact.BladeFoci;
+import ru.adept.core.artifact.BladeStats;
+import ru.adept.core.artifact.EnergyBladeItem;
 import ru.adept.core.artifact.GaussGunItem;
 import ru.adept.core.artifact.GaussLook;
 import ru.adept.core.artifact.GaussLook.Segment;
 import ru.adept.core.artifact.StepTexts;
 import ru.adept.core.config.BalanceConfig;
+import ru.adept.core.focus.FocusItem;
 import ru.adept.core.registry.ModItems;
+import ru.adept.core.table.ArtifactTableMenu;
 import ru.adept.core.table.GaussUpgrades;
 import ru.adept.core.table.GaussUpgrades.Node;
 import ru.adept.core.table.GaussUpgrades.State;
@@ -146,8 +151,9 @@ public class GaussUpgradeScreen extends Screen {
         this.yaw = subject.whole()[4];
     }
 
+    /** Полоса под вкладками: магазин гаусса или гнёзда фокусов клинка. */
     private boolean hasMagazine() {
-        return subject == Subject.GAUSS;
+        return subject == Subject.GAUSS || subject == Subject.BLADE;
     }
 
     /** Открыть сразу на сегменте и узле (для сцен автотеста). */
@@ -347,6 +353,9 @@ public class GaussUpgradeScreen extends Screen {
                 return true;
             }
         }
+        if (subject == Subject.BLADE && clickSockets(mouseX, mouseY)) {
+            return true;
+        }
         if (inside(previewRect(), mouseX, mouseY)) {
             dragging = true;
             return true;
@@ -394,7 +403,9 @@ public class GaussUpgradeScreen extends Screen {
         drawFrame(g, current, mouseX, mouseY);
         drawPreview(g, current);
         drawSegments(g, current, mouseX, mouseY);
-        if (hasMagazine()) {
+        if (subject == Subject.BLADE) {
+            drawSockets(g, current, mouseX, mouseY);
+        } else if (hasMagazine()) {
             drawMagazine(g);
         }
         drawPanel(g, current, mouseX, mouseY);
@@ -403,6 +414,12 @@ public class GaussUpgradeScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
+        if (subject == Subject.BLADE) {
+            ItemStack hovered = focusAt(mouseX, mouseY);
+            if (!hovered.isEmpty()) {
+                g.renderTooltip(font, hovered, mouseX, mouseY);
+            }
+        }
         if (node != null) {
             List<ItemStack> items = GaussUpgrades.cost(node).items();
             int[] c = cardRect();
@@ -632,6 +649,155 @@ public class GaussUpgradeScreen extends Screen {
         }
     }
 
+    // ---- гнёзда фокусов клинка ----
+
+    private int[] socketRect(int i) {
+        int[] r = magazineRect();
+        return new int[]{r[0] + 6 + i * 21, r[1] + 14, 18, 18};
+    }
+
+    private int[] bagRect(int i) {
+        int[] r = magazineRect();
+        return new int[]{r[0] + 6 + 3 * 21 + 8 + i * 19, r[1] + 14, 18, 18};
+    }
+
+    private int[] chainRect() {
+        int[] r = magazineRect();
+        return new int[]{r[0] + r[2] - 74, r[1] + 1, 72, 12};
+    }
+
+    private ItemStack bladeInBag() {
+        return minecraft == null || minecraft.player == null ? ItemStack.EMPTY : BladeFoci.find(minecraft.player);
+    }
+
+    /** Слоты инвентаря с фокусами оружия, сколько помещается в полосу. */
+    private List<Integer> bagFoci() {
+        List<Integer> out = new java.util.ArrayList<>();
+        if (minecraft != null && minecraft.player != null) {
+            int fit = Math.max(1, (lw - 6 - 3 * 21 - 8 - 4) / 19);
+            var inventory = minecraft.player.getInventory();
+            for (int i = 0; i < inventory.getContainerSize() && out.size() < fit; i++) {
+                ItemStack stack = inventory.getItem(i);
+                if (FocusItem.is(stack) && BladeFoci.SEGMENT.equals(FocusItem.cut(stack).segment())) {
+                    out.add(i);
+                }
+            }
+        }
+        return out;
+    }
+
+    private List<ItemStack> installed() {
+        var tag = EnergyBladeItem.data(bladeInBag());
+        return BladeFoci.foci(tag, BladeFoci.chain(tag));
+    }
+
+    private ItemStack focusAt(double mouseX, double mouseY) {
+        if (bladeInBag().isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        List<ItemStack> foci = installed();
+        for (int i = 0; i < foci.size(); i++) {
+            if (inside(socketRect(i), mouseX, mouseY)) {
+                return foci.get(i);
+            }
+        }
+        List<Integer> bag = bagFoci();
+        for (int i = 0; i < bag.size(); i++) {
+            if (inside(bagRect(i), mouseX, mouseY)) {
+                return minecraft.player.getInventory().getItem(bag.get(i));
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private boolean clickSockets(double mouseX, double mouseY) {
+        if (bladeInBag().isEmpty()) {
+            return false;
+        }
+        if (new BladeStats(look.getAsInt()).secondChain() && inside(chainRect(), mouseX, mouseY)) {
+            press.accept(ArtifactTableMenu.BTN_BLADE_CHAIN);
+            click();
+            return true;
+        }
+        for (int i = 0; i < installed().size(); i++) {
+            if (inside(socketRect(i), mouseX, mouseY)) {
+                press.accept(ArtifactTableMenu.BTN_BLADE_FOCUS_REMOVE + i);
+                click();
+                return true;
+            }
+        }
+        List<Integer> bag = bagFoci();
+        for (int i = 0; i < bag.size(); i++) {
+            if (inside(bagRect(i), mouseX, mouseY)) {
+                press.accept(ArtifactTableMenu.BTN_BLADE_FOCUS_PUT + bag.get(i));
+                click();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Гнёзда работающей цепочки слева, фокусы из инвентаря справа: щелчок по гнезду снимает, по фокусу — ставит. */
+    private void drawSockets(GuiGraphics g, int current, int mouseX, int mouseY) {
+        int[] r = magazineRect();
+        g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], PANEL);
+        g.renderOutline(r[0], r[1], r[2], r[3], BORDER);
+        g.drawString(font, upper(Component.translatable("adept_core.blade_table.sockets")), r[0] + 6, r[1] + 4, TITLE, false);
+        ItemStack blade = bladeInBag();
+        if (blade.isEmpty()) {
+            g.drawString(font, Component.translatable("adept_core.blade_table.sockets.none"), r[0] + 6, r[1] + 19, DIM, false);
+            return;
+        }
+        BladeStats stats = new BladeStats(current);
+        if (stats.secondChain()) {
+            int[] c = chainRect();
+            boolean hover = inside(c, mouseX, mouseY);
+            g.fill(c[0], c[1], c[0] + c[2], c[1] + c[3], hover ? ACCENT_BG : PANEL_DARK);
+            g.renderOutline(c[0], c[1], c[2], c[3], hover ? ACCENT : BORDER_LIGHT);
+            g.drawCenteredString(font, Component.translatable("adept_core.blade_table.sockets.chain", BladeFoci.chain(EnergyBladeItem.data(blade)) + 1),
+                    c[0] + c[2] / 2, c[1] + 2, hover ? TEXT : MUTED);
+        }
+        List<ItemStack> foci = installed();
+        for (int i = 0; i < 3; i++) {
+            int[] s = socketRect(i);
+            boolean open = i < stats.sockets();
+            g.fill(s[0], s[1], s[0] + s[2], s[1] + s[3], open ? PANEL_DARK : LOCK_BG);
+            if (i < foci.size()) {
+                drawFocus(g, foci.get(i), s, inside(s, mouseX, mouseY));
+            } else {
+                g.renderOutline(s[0], s[1], s[2], s[3], open ? BORDER_LIGHT : BORDER);
+                g.drawCenteredString(font, open ? "+" : "×", s[0] + 9, s[1] + 5, DIM);
+            }
+        }
+        g.fill(r[0] + 6 + 3 * 21 + 2, r[1] + 15, r[0] + 6 + 3 * 21 + 3, r[1] + 31, BORDER_LIGHT);
+        List<Integer> bag = bagFoci();
+        if (bag.isEmpty()) {
+            g.drawString(font, font.plainSubstrByWidth(Component.translatable("adept_core.blade_table.sockets.empty").getString(), r[2] - 86),
+                    bagRect(0)[0], r[1] + 19, DIM, false);
+        }
+        for (int i = 0; i < bag.size(); i++) {
+            int[] b = bagRect(i);
+            drawFocus(g, minecraft.player.getInventory().getItem(bag.get(i)), b, inside(b, mouseX, mouseY));
+        }
+    }
+
+    /** Фокус в ячейке с полоской прочности; треснувший — красная рамка и «!». */
+    private void drawFocus(GuiGraphics g, ItemStack focus, int[] r, boolean hover) {
+        boolean cracked = FocusItem.cracked(focus);
+        g.renderOutline(r[0], r[1], r[2], r[3], cracked ? BAD : hover ? TEXT : ACCENT);
+        g.renderItem(focus, r[0] + 1, r[1]);
+        int width = Math.round(14f * FocusItem.durability(focus) / Math.max(1, FocusItem.max(focus)));
+        g.fill(r[0] + 2, r[1] + 15, r[0] + 16, r[1] + 17, BORDER_LIGHT);
+        g.fill(r[0] + 2, r[1] + 15, r[0] + 2 + width, r[1] + 17, ACCENT);
+        // Две буквы огранки: значок у всех фокусов один, без подписи их не различить.
+        String name = Component.translatable("adept_core.focus.cut." + FocusItem.cut(focus).id()).getString();
+        String mark = name.substring(0, Math.min(2, name.length())) + (cracked ? "!" : "");
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        g.drawString(font, mark, r[0] + 9 - font.width(mark) / 2, r[1] + 5, cracked ? BAD : TEXT, true);
+        g.pose().popPose();
+    }
+
     private static int needleColor(String material) {
         return switch (material) {
             case "iron" -> 0xFFC9D6E3;
@@ -779,9 +945,8 @@ public class GaussUpgradeScreen extends Screen {
         State st = state(current);
         g.drawString(font, upper(Component.translatable("adept_core.gauss_table.card." + st.name().toLowerCase(Locale.ROOT))),
                 x, c[1] + 5, LORE, false);
-        // Гаусс-пушка действует целиком. У клинка без фокусов оружия ничего не делают гнездо фокуса и вершина контура, у брони — всё, кроме «Бастиона» I.
-        boolean works = subject == Subject.GAUSS
-                || subject == Subject.BLADE && node.segment() != Segment.BLADE_FOCUS && !node.key().equals(Segment.BLADE_CONTOUR.apexKey())
+        // Гаусс-пушка и клинок действуют целиком, у тяжёлой брони — пока только «Бастион» I.
+        boolean works = subject == Subject.GAUSS || subject == Subject.BLADE
                 || node.step() == 1 && TableActions.HEAVY_BASTION.equals(node.key());
         if (!works) {
             Component pending = Component.translatable("adept_core.gauss_table.pending");

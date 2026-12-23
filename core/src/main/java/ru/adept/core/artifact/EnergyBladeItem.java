@@ -49,6 +49,8 @@ import java.util.function.Consumer;
  * {@link BladeStats}, удары, серии и вершины — {@link BladeCombat}. Не ломается, не зачаровывается.
  *
  * Управление: удар — ЛКМ; ПКМ — рывок («Рывок» I); Shift+ПКМ — перегрузка (вершина аккумулятора, от 90% заряда).
+ * Фокусы ({@link BladeFoci}): фокус во второй руке и ПКМ — поставить; Shift+ПКМ взглядом вниз с пустой второй рукой — снять
+ * последний; Shift+ПКМ взглядом вверх — другая цепочка («Слоты» III).
  *
  * Данные предмета: {@code charge}, {@code mana}, {@code series}, {@code series_target}, {@code last_hit},
  * {@code sync_until}, {@code overload_until}, {@code dash_until}; {@code spd} и {@code over} — текущий множитель скорости
@@ -198,7 +200,26 @@ public class EnergyBladeItem extends Item implements GeoItem {
         BladeStats stats = stats(stack);
         CompoundTag tag = data(stack);
         long now = level.getGameTime();
+        ItemStack other = player.getOffhandItem();
+        if (FocusItem.is(other) && BladeFoci.SEGMENT.equals(FocusItem.cut(other).segment())) {
+            if (!level.isClientSide && BladeFoci.install(player, stack, other)) {
+                level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, player.getSoundSource(), 1.0f, 1.2f);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         if (player.isShiftKeyDown()) {
+            if (player.getXRot() > 60 && other.isEmpty() && !BladeFoci.foci(tag, BladeFoci.chain(tag)).isEmpty()) {
+                if (!level.isClientSide) {
+                    BladeFoci.remove(player, stack);
+                }
+                return InteractionResultHolder.consume(stack);
+            }
+            if (player.getXRot() < -60 && stats.secondChain()) {
+                if (!level.isClientSide) {
+                    BladeFoci.switchChain(player, stack, now);
+                }
+                return InteractionResultHolder.consume(stack);
+            }
             if (!stats.overload() || tag.getDouble("charge") < stats.capacity() * 0.9) {
                 return InteractionResultHolder.pass(stack);
             }
@@ -235,6 +256,9 @@ public class EnergyBladeItem extends Item implements GeoItem {
         boolean changed = false;
         if (stats.syncHold() > 0 && now % 10 == 0 && bothAbove(tag, stats) && series(tag, now) > 0) {
             tag.putLong("sync_until", now + stats.syncHold());
+            changed = true;
+        }
+        if (now % 20 == 0 && BladeFoci.grow(tag, 1)) {
             changed = true;
         }
         double speed = Math.round(currentSpeed(player, tag, stats, now) * 100) / 100.0;
@@ -284,6 +308,19 @@ public class EnergyBladeItem extends Item implements GeoItem {
         BladeStats stats = stats(stack);
         tooltip.add(Component.translatable("adept_core.blade.charge", charge(stack), stats.capacity()).withStyle(ChatFormatting.RED));
         tooltip.add(Component.translatable("adept_core.blade.mana", mana(stack), stats.manaCapacity()).withStyle(ChatFormatting.BLUE));
+        for (int chain = 0; chain < (stats.secondChain() ? 2 : 1); chain++) {
+            List<ItemStack> foci = BladeFoci.foci(data(stack), chain);
+            for (ItemStack focus : foci) {
+                Component name = Component.translatable("adept_core.focus.cut." + FocusItem.cut(focus).id());
+                tooltip.add(FocusItem.cracked(focus) ? Component.translatable("adept_core.blade.focus.cracked", chain + 1, name).withStyle(ChatFormatting.RED)
+                        : Component.translatable("adept_core.blade.focus.line", chain + 1, name, FocusItem.durability(focus), FocusItem.max(focus)).withStyle(ChatFormatting.AQUA));
+            }
+            for (ru.adept.core.focus.Resonance r : ru.adept.core.focus.Resonance.of(BladeFoci.cuts(foci))) {
+                tooltip.add(Component.translatable("adept_core.resonance." + r.id()).withStyle(ChatFormatting.LIGHT_PURPLE));
+                FocusItem.wrapped(tooltip, Component.translatable("adept_core.resonance." + r.id() + ".desc", r.descArgs()), ChatFormatting.GRAY);
+            }
+        }
+        FocusItem.wrapped(tooltip, Component.translatable(stats.secondChain() ? "adept_core.blade.hint.foci_two" : "adept_core.blade.hint.foci"), ChatFormatting.DARK_GRAY);
         if (stats.dash()) {
             FocusItem.wrapped(tooltip, Component.translatable("adept_core.blade.hint.dash"), ChatFormatting.DARK_GRAY);
         }
