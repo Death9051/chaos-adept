@@ -14,6 +14,8 @@
   "adept_core.table.hammer.later": "Прототип молота появится в следующих версиях.",
   "adept_core.table.choose.hint": "Выберите оружие ближнего боя. Второй вариант останется недоступен до конца прохождения.",
   "adept_core.table.choose.warning": "Выбор делается навсегда.",
+  "adept_core.table.choose.first": "Сначала выберите",
+  "adept_core.table.choose.preview": "Наведите на артефакт, чтобы прочитать о нём. Модель можно крутить мышью.",
   "adept_core.table.confirm": "Выбрать навсегда",
   "adept_core.table.components": "Грубые компоненты",
   "adept_core.table.blade.build": "Собрать прототип клинка",

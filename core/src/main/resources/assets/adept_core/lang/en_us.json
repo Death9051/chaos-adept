@@ -14,6 +14,8 @@
   "adept_core.table.hammer.later": "The hammer prototype comes in a later version.",
   "adept_core.table.choose.hint": "Choose your melee weapon. The other option stays locked for the whole playthrough.",
   "adept_core.table.choose.warning": "This choice is permanent.",
+  "adept_core.table.choose.first": "Pick one first",
+  "adept_core.table.choose.preview": "Hover over an artifact to read about it. Drag to rotate the model.",
   "adept_core.table.confirm": "Choose permanently",
   "adept_core.table.components": "Crude components",
   "adept_core.table.blade.build": "Build blade prototype",
