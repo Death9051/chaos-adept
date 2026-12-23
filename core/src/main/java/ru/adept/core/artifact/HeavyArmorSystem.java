@@ -202,6 +202,17 @@ public final class HeavyArmorSystem {
                     GaussGunItem.setCharge(stack, GaussGunItem.charge(stack) + need);
                 }
             }
+            if (stack.getItem() instanceof EnergyBladeItem) {
+                BladeStats stats = EnergyBladeItem.stats(stack);
+                int need = Math.min(rate, stats.capacity() - EnergyBladeItem.charge(stack));
+                if (need > 0 && base.useElectricity(need)) {
+                    EnergyBladeItem.setCharge(stack, EnergyBladeItem.charge(stack) + need);
+                }
+                int mana = Math.min(rate, stats.manaCapacity() - EnergyBladeItem.mana(stack));
+                if (mana > 0 && base.useMana(mana)) {
+                    EnergyBladeItem.setMana(stack, EnergyBladeItem.mana(stack) + mana);
+                }
+            }
             if (stack.getItem() instanceof RailGunItem) {
                 int need = Math.min(rate, RailGunItem.capacity() - RailGunItem.charge(stack));
                 if (need > 0 && base.useElectricity(need)) {
