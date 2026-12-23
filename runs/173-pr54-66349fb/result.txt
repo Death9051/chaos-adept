@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=claude/story-resonance pr=54 sha=66349fb599e9ad8c1bdc3cabe1e334d6826dc0f1 run=173
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
