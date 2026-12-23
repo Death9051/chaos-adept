@@ -354,7 +354,7 @@ public class ArmorModel extends GaussModel {
         });
         // Переход I: рукав, наклонный наплечник, по две полосы на плече и предплечье, рунное кольцо.
         sides("arms_base1", "Arm", () -> {
-            box(Mat.GUNMETAL, 8, 24, -4, 8, 24, 8).inflate(0.26);
+            box(Mat.GUNMETAL, 8, 24, -4, 8, 24, 8).inflate(0.58);
             box(Mat.STEEL, 9, 42.4, -5, 8, 4, 10).rotZ(20);
             octY(Mat.GUNMETAL, 12, 5, 12, 36, 0, 5);
             octY(Mat.GUNMETAL, 12, 5, 12, 26.4, 0, 5);
@@ -362,7 +362,7 @@ public class ArmorModel extends GaussModel {
         });
         // Переход II: наклонный наплечник с боковой плитой, наплечье и наруч цельные, локоть и запястье открыты, диск локтя.
         sides("arms_base2", "Arm", () -> {
-            box(Mat.GUNMETAL, 8, 24, -4, 8, 24, 8).inflate(0.26);
+            box(Mat.GUNMETAL, 8, 24, -4, 8, 24, 8).inflate(0.58);
             box(Mat.STEEL, 9, 42.4, -5.5, 8, 4, 11).rotZ(20);
             box(Mat.GUNMETAL, 16.4, 37.4, -4.5, 2, 6, 9).rotZ(-12);
             octY(Mat.GUNMETAL, 12, 5, 12, 35.6, 0, 6);
@@ -372,7 +372,7 @@ public class ArmorModel extends GaussModel {
         // Финал: толстый наклонный наплечник в два слоя, боковая плита с латунной кромкой, наплечье, наруч с раструбом к локтю,
         // диск локтя, щиток кисти.
         sides("arms_base3", "Arm", () -> {
-            box(Mat.GUNMETAL, 8, 24, -4, 8, 24, 8).inflate(0.26);
+            box(Mat.GUNMETAL, 8, 24, -4, 8, 24, 8).inflate(0.58);
             box(Mat.STEEL, 8.6, 42.2, -6, 9, 5, 12).rotZ(20);
             box(Mat.GUNMETAL, 10, 46.8, -4, 6, 2, 8).rotZ(20);
             box(Mat.STEEL, 16.8, 37, -5, 2, 7, 10).rotZ(-12);
@@ -404,14 +404,14 @@ public class ArmorModel extends GaussModel {
         });
         // Переход I: штанина, по две полосы на бедре и голени, руна на колене.
         sides("legs_base1", "Leg", () -> {
-            box(Mat.GUNMETAL, 0, 0, -4, 8, 24, 8).inflate(0.3);
+            box(Mat.GUNMETAL, 0, 0, -4, 8, 24, 8).inflate(0.62);
             octY(Mat.GUNMETAL, 12, 5, 4.6, 14.6, 0, 7);
             octY(Mat.GUNMETAL, 12, 5, 4.6, 4, 0, 5);
             oct(Mat.RUNE, 5, 2, 4, 11.5, -4.8, 1);
         });
         // Переход II: набедренник и понож цельные, колено и щиколотка открыты, диск колена, носок.
         sides("legs_base2", "Leg", () -> {
-            box(Mat.GUNMETAL, 0, 0, -4, 8, 24, 8).inflate(0.3);
+            box(Mat.GUNMETAL, 0, 0, -4, 8, 24, 8).inflate(0.62);
             octY(Mat.GUNMETAL, 12, 5, 4.6, 14, 0, 8);
             octY(Mat.GUNMETAL, 12, 5, 4.6, 3.6, 0, 6);
             oct(Mat.STEEL, 8, 3, 4.3, 11.5, -6.2, 2);
@@ -420,7 +420,7 @@ public class ArmorModel extends GaussModel {
         // Финал: набедренник с передней плитой, диск колена со ступицей, понож с ребром и объёмной икрой,
         // полоса на щиколотке, ботинок со скошенным носком и пяткой.
         sides("legs_base3", "Leg", () -> {
-            box(Mat.GUNMETAL, 0, 0, -4, 8, 24, 8).inflate(0.3);
+            box(Mat.GUNMETAL, 0, 0, -4, 8, 24, 8).inflate(0.62);
             octY(Mat.GUNMETAL, 12, 5, 4.6, 14, 0, 8);
             box(Mat.STEEL, 1.6, 15, -7.2, 6, 6, 1).rotX(-6);
             oct(Mat.STEEL, 8, 3, 4.3, 11.5, -6.2, 2);

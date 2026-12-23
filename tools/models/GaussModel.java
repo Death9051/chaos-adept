@@ -85,6 +85,8 @@ public class GaussModel {
         PCB,
         /** Силовое поле лезвия: светится целиком, середина ярче. */
         FIELD,
+        /** Кромка поля: глубже по цвету, чем само поле. */
+        FIELD_EDGE,
         /** Сырое поле: неровное, с тёмными провалами. */
         FIELD_RAW,
         /** Манекен для предпросмотра брони, в модель не попадает. */
@@ -661,11 +663,11 @@ public class GaussModel {
                 return MANA[f == Face.UP ? 0 : f == Face.DOWN ? 2 : 1];
             case ARC:
                 glow[0] = true;
-                return ARC[f == Face.UP ? 0 : f == Face.DOWN ? 3 : 1];
+                return ARC[f == Face.UP ? 1 : f == Face.DOWN ? 3 : 2];
             case PULSE:
                 if (side && midB) {
                     glow[0] = true;
-                    return ARC[1];
+                    return ARC[2];
                 }
                 return tone(BRASS, t);
             case LAMP:
@@ -710,14 +712,21 @@ public class GaussModel {
             case GLASS:
                 if (side && b == 0) {
                     glow[0] = true;
-                    return ARC[1];
+                    return ARC[2];
                 }
                 return a + b == B || a + b == B + 1 ? 0x4F7C96 : b >= B / 2 ? 0x24384A : 0x182634;
             case DUMMY:
                 return f == Face.UP ? 0x6A6E7C : f == Face.DOWN ? 0x3A3D48 : side && (f == Face.EAST || f == Face.WEST) ? 0x555966 : 0x4A4E5A;
             case FIELD:
                 glow[0] = true;
-                return ARC[(f == Face.NORTH || f == Face.SOUTH) && midA ? 0 : 1];
+                // Белая сердцевина, голубое поле со светлыми перетяжками, тёмный край по толщине лезвия.
+                if (f != Face.NORTH && f != Face.SOUTH) {
+                    return ARC[3];
+                }
+                return ARC[midA ? 0 : y % 7 == 3 ? 1 : 2];
+            case FIELD_EDGE:
+                glow[0] = true;
+                return ARC[3];
             case FIELD_RAW:
                 glow[0] = true;
                 return ARC[(y + x) % 3 == 0 ? 3 : (f == Face.NORTH || f == Face.SOUTH) && midA ? 1 : 2];
@@ -831,6 +840,13 @@ public class GaussModel {
 
     static BufferedImage texture, glowmask;
 
+    /**
+     * Доля цвета светящегося текселя в основной текстуре; остальное несёт glowmask. Слой свечения (RenderType.eyes)
+     * прибавляется к основе, а не заменяет её: полный цвет в обоих слоях удваивался, и голубой выходил белым.
+     * Сумма долей — 1, поэтому на свету видно ровно цвет палитры, в темноте тот же оттенок чуть тусклее.
+     */
+    static final double GLOW_BASE = 0.25;
+
     static void paintTextures() {
         texture = new BufferedImage(texW, texH, BufferedImage.TYPE_INT_ARGB);
         glowmask = new BufferedImage(texW, texH, BufferedImage.TYPE_INT_ARGB);
@@ -842,9 +858,9 @@ public class GaussModel {
                     for (int i = 0; i < r[2]; i++) {
                         int[] p = texel(q, f, i, j);
                         int rgb = paint(q, f, p[0], p[1], p[2], glow);
-                        texture.setRGB(r[0] + i, r[1] + j, 0xFF000000 | rgb);
+                        texture.setRGB(r[0] + i, r[1] + j, 0xFF000000 | (glow[0] ? mul(rgb, GLOW_BASE) : rgb));
                         if (glow[0]) {
-                            glowmask.setRGB(r[0] + i, r[1] + j, 0xFF000000 | rgb);
+                            glowmask.setRGB(r[0] + i, r[1] + j, 0xFF000000 | mul(rgb, 1 - GLOW_BASE));
                         }
                     }
                 }
@@ -1046,9 +1062,7 @@ public class GaussModel {
                     for (int i = 0; i < r[2]; i++) {
                         int[] p = texel(q, f, i, j);
                         int rgb = paint(q, f, p[0], p[1], p[2], glow);
-                        if (!glow[0]) {
-                            rgb = mul(rgb, light);
-                        }
+                        rgb = mul(rgb, glow[0] ? GLOW_BASE * light + 1 - GLOW_BASE : light);
                         // Четыре угла текселя в координатах куба (0..размер), затем в мире с учётом inflate.
                         double[][] corners = new double[4][];
                         for (int cnr = 0; cnr < 4; cnr++) {

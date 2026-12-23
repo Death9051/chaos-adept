@@ -407,7 +407,7 @@
   "adept_core.gauss_table.name": "Gauss Gun",
   "adept_core.gauss_table.subtitle": "Artifact · upgrades %s of %s",
   "adept_core.gauss_table.projection": "Artifact projection",
-  "adept_core.gauss_table.chip.whole": "Whole gun",
+  "adept_core.gauss_table.chip.whole": "Whole artifact",
   "adept_core.gauss_table.chip.focus": "Focus · %s · %s/%s",
   "adept_core.gauss_table.chip.try": "Try-on · %s",
   "adept_core.gauss_table.magazine": "Magazine",

@@ -43,15 +43,17 @@ final class GaussScenes {
             case "gauss_proto" -> show(server, o, "gauss_gun", 0, 0.8, 110, 1.8);
             case "gauss_partial" -> show(server, o, "gauss_gun", PARTIAL, 0.8, 110, 1.8);
             case "gauss_final" -> show(server, o, "gauss_gun", FINAL, 0.8, 110, 1.8);
-            case "blade_proto" -> show(server, o, "energy_blade", 0, 0.5, 20, 0.2);
-            case "blade_final" -> show(server, o, "energy_blade", FINAL, 0.5, 20, 0.2);
-            case "armor_proto" -> show(server, o, "heavy_armor_display", 0, 1.1, 25, 0.1);
-            case "armor_partial" -> show(server, o, "heavy_armor_display", PARTIAL, 1.1, 25, 0.1);
-            case "armor_final" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 25, 0.1);
-            case "armor_back" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 205, 0.1);
+            case "blade_proto" -> show(server, o, "energy_blade", 0, 0.65, 200, 0.3);
+            case "blade_final" -> show(server, o, "energy_blade", FINAL, 0.65, 200, 0.3);
+            case "armor_proto" -> show(server, o, "heavy_armor_display", 0, 1.1, 205, 0.1);
+            case "armor_partial" -> show(server, o, "heavy_armor_display", PARTIAL, 1.1, 205, 0.1);
+            case "armor_final" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 205, 0.1);
+            case "armor_back" -> show(server, o, "heavy_armor_display", FINAL, 1.1, 25, 0.1);
             case "armor_worn" -> {
                 run(server, "kill @e[tag=gauss_show]");
                 run(server, "adept artifact heavy @p 3 3 1");
+                // Клинок в руке — тоже финал: видно то же лезвие, что на витрине.
+                run(server, "adept artifact blade @p 3 3 1");
                 run(server, "item replace entity @p armor.head with adept_core:heavy_helmet");
                 run(server, "item replace entity @p armor.chest with adept_core:heavy_chestplate");
                 run(server, "item replace entity @p armor.legs with adept_core:heavy_leggings");
@@ -139,8 +141,9 @@ final class GaussScenes {
     }
 
     /**
-     * Модель на площадке: предмет-витрина, облик задан данными предмета. scale — размер, yaw — поворот витрины,
-     * dy — высота над полом.
+     * Модель на площадке: предмет-витрина, облик задан данными предмета. scale — размер, yaw — поворот витрины (сама витрина
+     * доворачивает предмет на 180°: лицом к камере модель стоит при yaw около 180),
+     * dy — высота над полом. Свет — только дневной: вместе с факельным шейдерпак пересвечивает металл.
      */
     private static void show(MinecraftServer server, BlockPos o, String item, int look, double scale, int yaw, double dy) {
         run(server, "kill @e[tag=gauss_show]");
@@ -148,7 +151,7 @@ final class GaussScenes {
                 "summon minecraft:item_display %.1f %.1f %.1f {item:{id:\"adept_core:%s\",count:1,"
                         + "components:{\"minecraft:custom_data\":{look:%d}}},item_display:\"none\",Rotation:[%df,0f],"
                         + "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],"
-                        + "scale:[%.2ff,%.2ff,%.2ff]},brightness:{sky:15,block:15},Tags:[\"gauss_show\"]}",
+                        + "scale:[%.2ff,%.2ff,%.2ff]},brightness:{sky:15,block:0},Tags:[\"gauss_show\"]}",
                 o.getX() + 22.5, o.getY() + dy, o.getZ() + 6.0, item, look, yaw, scale, scale, scale));
     }
 

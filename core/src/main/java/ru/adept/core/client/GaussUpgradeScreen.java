@@ -87,13 +87,13 @@ public class GaussUpgradeScreen extends Screen {
                         {0, 15, 19, 1.8f, 118}, {0, 10, -1.5f, 1.9f, 118}, {0, 26, 3, 1.8f, 118}},
                 new float[]{0, 18, -9, 1.0f, 118}, 0f, 5.4f, 2.6f);
         public static final Subject BLADE = new Subject("blade", GaussLook.BLADE, () -> new ItemStack(ModItems.ENERGY_BLADE.get()),
-                new float[][]{{0, 46, 0, 1.5f, 200}, {0, 21, 0, 2.6f, 200}, {0, 3, 0, 2.8f, 200},
-                        {0, 26, 0, 2.8f, 200}, {0, 11, 3, 2.8f, 20}, {0, 17.5f, 0, 2.8f, 200}},
-                new float[]{0, 34, 0, 1.0f, 200}, 90f, 5.4f, 1.6f);
+                new float[][]{{0, 46, 0, 1.5f, 20}, {0, 21, 0, 2.6f, 20}, {0, 3, 0, 2.8f, 20},
+                        {0, 26, 0, 2.8f, 20}, {0, 11, 3, 2.8f, 200}, {0, 17.5f, 0, 2.8f, 20}},
+                new float[]{0, 34, 0, 1.0f, 20}, 90f, 5.4f, 1.6f);
         public static final Subject HEAVY = new Subject("heavy", GaussLook.HEAVY, () -> new ItemStack(ModItems.HEAVY_ARMOR_DISPLAY.get()),
-                new float[][]{{0, 29, 0, 2.1f, 160}, {0, 20, -2, 1.9f, 160}, {0, 18, 0, 1.4f, 160},
-                        {0, 6, 0, 1.8f, 160}, {0, 19, 6, 1.9f, -20}, {0, 13.5f, -3, 2.3f, 160}},
-                new float[]{0, 17.5f, 0, 1.0f, 160}, 0f, 3.4f, 2.7f);
+                new float[][]{{0, 29, 0, 2.1f, -20}, {0, 20, -2, 1.9f, -20}, {0, 18, 0, 1.4f, -20},
+                        {0, 6, 0, 1.8f, -20}, {0, 19, 6, 1.9f, 160}, {0, 13.5f, -3, 2.3f, -20}},
+                new float[]{0, 17.5f, 0, 1.0f, -20}, 0f, 3.4f, 2.7f);
     }
 
     private final Screen parent;
