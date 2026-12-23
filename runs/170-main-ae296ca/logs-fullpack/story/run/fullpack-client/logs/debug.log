@@ -1,0 +1,721 @@
+[23Dec2026 17:36:44.128] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.264, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.264, --fml.neoFormVersion, 20240808.144430, --width, 1280, --height, 720]
+[23Dec2026 17:36:44.131] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[23Dec2026 17:36:44.132] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[23Dec2026 17:36:44.295] [main/INFO] [Sodium-GraphicsAdapterProbe/]: Searching for graphics cards...
+[23Dec2026 17:36:44.297] [main/WARN] [Sodium-GraphicsAdapterProbe/]: Could not find any graphics adapters! Probably the device is not on a bus we can probe, or there are no devices supporting 3D acceleration.
+[23Dec2026 17:36:44.299] [main/WARN] [Sodium-Workarounds/]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+[23Dec2026 17:36:44.300] [main/WARN] [Sodium-Workarounds/]: This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
+[23Dec2026 17:36:44.300] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[23Dec2026 17:36:44.513] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[23Dec2026 17:36:46.194] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[23Dec2026 17:36:46.276] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
+[23Dec2026 17:36:46.404] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa
+[23Dec2026 17:36:46.975] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: fabric_api_base. Using Mod File: 
+[23Dec2026 17:36:46.976] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: fabric_renderer_api_v1. Using Mod File: 
+[23Dec2026 17:36:46.976] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: fabric_block_view_api_v2. Using Mod File: 
+[23Dec2026 17:36:46.976] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: fabric_rendering_data_attachment_v1. Using Mod File: 
+[23Dec2026 17:36:46.976] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 23 dependencies adding them to mods collection
+[23Dec2026 17:36:46.980] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		AdoraBuild: Structures 2.11.0 (adorabuild_structures)
+		Apollib 1.2.0 (apollib)
+		AppleSkin 3.0.9+mc1.21 (appleskin)
+		Born in Chaos  1.7.6 (born_in_chaos_v1)
+		Bosses of Mass Destruction 1.3.3 (bosses_of_mass_destruction)
+		Cerbons API 1.3.0 (cerbons_api)
+		Cloth Config v15 API 15.0.140 (cloth_config)
+		Controlling 19.0.5 (controlling)
+		Curios API 9.5.1+1.21.1 (curios)
+		EMI 1.1.24+1.21.1+neoforge (emi)
+		EntityCulling 1.11.3 (entityculling)
+		Ferrite Core 7.0.3 (ferritecore)
+		Forgified Fabric API Base 0.4.42+d1308ded19 (fabric_api_base)
+		Forgified Fabric BlockView API (v2) 1.0.10+9afaaf8c19 (fabric_block_view_api_v2)
+		Forgified Fabric Renderer API (v1) 3.4.1+9125b6dc19 (fabric_renderer_api_v1)
+		Forgified Fabric Rendering Data Attachment (v1) 0.3.48+73761d2e19 (fabric_rendering_data_attachment_v1)
+		GeckoLib 4 4.9.3 (geckolib)
+		ImmediatelyFast 1.6.15+1.21.1 (immediatelyfast)
+		Improved Mobs Mod 1.21.1-1.16.0.b-neoforge (improvedmobs)
+		Inventory Profiles Next 2.2.5 (inventoryprofilesnext)
+		Iris 1.8.14-beta.1+mc1.21.1 (iris)
+		Jade 15.10.6+neoforge (jade)
+		Kotlin For Forge 5.12.0 (kotlinforforge)
+		libIPN 6.6.3 (libipn)
+		Lithium 0.15.4+mc1.21.1 (lithium)
+		Lithostitched 1.8.1 (lithostitched)
+		Minecraft 1.21.1 (minecraft)
+		ModernFix 5.27.27+mc1.21.1 (modernfix)
+		Mouse Tweaks 2.26.1 (mousetweaks)
+		Mowzie's Mobs 1.8.2 (mowziesmobs)
+		Naturalist 2.0.7 (naturalist)
+		NeoForge 21.1.264 (neoforge)
+		Player Animation Library 1.1.6+mc.1.21.1 (player_animation_library)
+		Searchables 1.0.2 (searchables)
+		Sodium 0.8.13+mc1.21.1 (sodium)
+		spark 1.10.124 (spark)
+		Tectonic 3.0.28 (tectonic)
+		TenshiLib 1.21.1-2.3.1-neoforge (tenshilib)
+		Terralith 2.6.2 (terralith)
+		TRansition 1.0.26 (transition)
+		TRender 1.0.17 (trender)
+		Xaero's Minimap 26.6.0 (xaerominimap)
+		Xaero's World Map 1.47.0 (xaeroworldmap)
+		XaeroLib 1.7.3 (xaerolib)
+		YUNG's API 1.21.1-NeoForge-5.1.9 (yungsapi)
+		YUNG's Better Desert Temples 1.21.1-NeoForge-4.1.5 (betterdeserttemples)
+		YUNG's Better Dungeons 1.21.1-NeoForge-5.1.4 (betterdungeons)
+		YUNG's Better Jungle Temples 1.21.1-NeoForge-3.1.2 (betterjungletemples)
+		YUNG's Better Mineshafts 1.21.1-NeoForge-5.1.1 (bettermineshafts)
+		YUNG's Better Nether Fortresses 1.21.1-NeoForge-3.1.5 (betterfortresses)
+		YUNG's Better Ocean Monuments 1.21.1-NeoForge-4.1.2 (betteroceanmonuments)
+		YUNG's Better Strongholds 1.21.1-NeoForge-5.1.3 (betterstrongholds)
+		YUNG's Better Witch Huts 1.21.1-NeoForge-4.1.1 (betterwitchhuts)
+		Сюжет 0.1.0 (adept_story)
+		Ядро 0.1.0 (adept_core)
+[23Dec2026 17:36:47.282] [main/INFO] [net.neoforged.fml.loading.FMLServiceProvider/CORE]: Loading coremod script-engine for [xaeroworldmap, xaerominimap]
+[23Dec2026 17:36:48.723] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[23Dec2026 17:36:48.734] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[23Dec2026 17:36:48.838] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.264, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --width, 1280, --height, 720]
+[23Dec2026 17:36:48.864] [main/WARN] [mixin/]: Reference map 'betterdungeons.refmap.json' for betterdungeons.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:48.866] [main/WARN] [mixin/]: Reference map 'mowziesmobs.refmap.json' for mowziesmobs.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:48.867] [main/WARN] [mixin/]: Reference map 'betterwitchhuts.refmap.json' for betterwitchhuts.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:48.869] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:48.917] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.suffocation' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.suffocation=false'.
+[23Dec2026 17:36:48.918] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_support' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_support=false'.
+[23Dec2026 17:36:48.920] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_touching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_touching=false'.
+[23Dec2026 17:36:48.920] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching=false'.
+[23Dec2026 17:36:48.922] [main/INFO] [Lithium/]: Loaded configuration file for Lithium: 148 options available, 0 override(s) found
+[23Dec2026 17:36:48.931] [main/WARN] [mixin/]: Reference map 'xaerolib.refmap.json' for xaerolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:48.932] [main/WARN] [mixin/]: Reference map 'betteroceanmonuments.refmap.json' for betteroceanmonuments.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:48.933] [main/WARN] [mixin/]: Reference map 'xaeroworldmap.refmap.json' for xaeroworldmap.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:48.935] [main/WARN] [mixin/]: Reference map 'controlling.refmap.json' for controlling.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:48.935] [main/WARN] [mixin/]: Reference map 'controlling.refmap.json' for controlling.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.053] [main/INFO] [ModernFix/]: Loaded configuration file for ModernFix 5.27.27+mc1.21.1: 89 options available, 0 override(s) found
+[23Dec2026 17:36:49.054] [main/INFO] [ModernFix/]: Applying Nashorn fix
+[23Dec2026 17:36:49.055] [main/INFO] [ModernFix/]: Configuring Minecraft's max.bg.threads option with 1 threads
+[23Dec2026 17:36:49.060] [main/WARN] [mixin/]: Reference map 'yungsapi.refmap.json' for yungsapi.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.063] [main/WARN] [mixin/]: Reference map 'iris.refmap.json' for mixins.iris.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.064] [main/WARN] [mixin/]: Reference map 'iris.refmap.json' for mixins.iris.fantastic.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.064] [main/WARN] [mixin/]: Reference map 'iris.refmap.json' for mixins.iris.vertexformat.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.065] [main/WARN] [mixin/]: Reference map 'iris.refmap.json' for iris-batched-entity-rendering.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.065] [main/WARN] [mixin/]: Reference map 'iris.refmap.json' for mixins.iris.compat.sodium.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.067] [main/WARN] [mixin/]: Reference map 'betterdeserttemples.refmap.json' for betterdeserttemples.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.075] [main/INFO] [Sodium/]: Loaded configuration file for Sodium: 45 options available, 1 override(s) found
+[23Dec2026 17:36:49.083] [main/WARN] [mixin/]: Reference map 'betterfortresses.refmap.json' for betterfortresses.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.087] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.087] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.088] [main/WARN] [mixin/]: Reference map 'xaerominimap.refmap.json' for xaerohud.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.088] [main/WARN] [mixin/]: Reference map 'xaerominimap.refmap.json' for xaerominimap.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.090] [main/WARN] [mixin/]: Reference map 'searchables.refmap.json' for searchables.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.090] [main/WARN] [mixin/]: Reference map 'searchables.refmap.json' for searchables.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.091] [main/WARN] [mixin/]: Reference map 'entityculling.refmap.mixins.json' for entityculling.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.091] [main/WARN] [mixin/]: Reference map 'betterstrongholds.refmap.json' for betterstrongholds.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.113] [main/WARN] [mixin/]: Reference map 'ipnext.refmap.json' for mixins.ipnext.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.160] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.162] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.fastmap.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.165] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.mrl.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.168] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupmultipart.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.170] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.blockstatecache.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.170] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupbakedquad.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.172] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.threaddetec.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.174] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.modelsides.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.175] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.datacomponents.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.175] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.accessors.mixin.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.178] [main/WARN] [mixin/]: Reference map 'bettermineshafts.refmap.json' for bettermineshafts.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.179] [main/WARN] [mixin/]: Reference map 'betterjungletemples.refmap.json' for betterjungletemples.mixins.json could not be read. If this is a development environment you can ignore this message
+[23Dec2026 17:36:49.675] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/util/EntryRenderHelper (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.util.EntryRenderHelper)
+[23Dec2026 17:36:49.675] [main/WARN] [mixin/]: @Mixin target com.evandev.fieldguide.client.gui.util.EntryRenderHelper was not found naturalist.fieldguide.mixins.json:EntryRenderHelperMixin from mod naturalist
+[23Dec2026 17:36:49.676] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/screens/FieldGuideEntryScreen (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.screens.FieldGuideEntryScreen)
+[23Dec2026 17:36:49.676] [main/WARN] [mixin/]: @Mixin target com.evandev.fieldguide.client.gui.screens.FieldGuideEntryScreen was not found naturalist.fieldguide.mixins.json:FieldGuideEntryScreenMixin from mod naturalist
+[23Dec2026 17:36:49.677] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/util/IconCacheManager (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.util.IconCacheManager)
+[23Dec2026 17:36:49.677] [main/WARN] [mixin/]: @Mixin target com.evandev.fieldguide.client.gui.util.IconCacheManager was not found naturalist.fieldguide.mixins.json:IconCacheManagerMixin from mod naturalist
+[23Dec2026 17:36:50.053] [main/WARN] [mixin/]: Error loading class: com/portingdeadmods/cable_facades/events/GameClientEvents$2 (java.lang.ClassNotFoundException: com.portingdeadmods.cable_facades.events.GameClientEvents$2)
+[23Dec2026 17:36:50.054] [main/WARN] [mixin/]: Error loading class: com/direwolf20/justdirethings/client/renderers/OurRenderTypes (java.lang.ClassNotFoundException: com.direwolf20.justdirethings.client.renderers.OurRenderTypes)
+[23Dec2026 17:36:50.054] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[23Dec2026 17:36:50.054] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[23Dec2026 17:36:50.055] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/lib/effect/BillboardingEffectRenderer (java.lang.ClassNotFoundException: mekanism.client.render.lib.effect.BillboardingEffectRenderer)
+[23Dec2026 17:36:50.057] [main/WARN] [mixin/]: Error loading class: blusunrize/immersiveengineering/client/utils/IEGLShaders (java.lang.ClassNotFoundException: blusunrize.immersiveengineering.client.utils.IEGLShaders)
+[23Dec2026 17:36:50.079] [main/WARN] [Sodium/]: Force-disabling mixin 'features.render.world.sky.ClientLevelMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children
+[23Dec2026 17:36:50.080] [main/WARN] [Sodium/]: Force-disabling mixin 'features.render.world.sky.FogRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children
+[23Dec2026 17:36:50.080] [main/WARN] [Sodium/]: Force-disabling mixin 'features.render.world.sky.LevelRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children
+[23Dec2026 17:36:50.155] [main/WARN] [mixin/]: Error loading class: mezz/jei/library/load/PluginCaller (java.lang.ClassNotFoundException: mezz.jei.library.load.PluginCaller)
+[23Dec2026 17:36:50.272] [main/WARN] [IMixinConfigPlugin/]: Inventory Profiles Next: Doing our own dependency resolving! Because Forge is being Forge....: https://github.com/MinecraftForge/MinecraftForge/issues/9088
+[23Dec2026 17:36:50.273] [main/WARN] [mixin/]: Error loading class: dev/isxander/controlify/virtualmouse/VirtualMouseHandler (java.lang.ClassNotFoundException: dev.isxander.controlify.virtualmouse.VirtualMouseHandler)
+[23Dec2026 17:36:50.274] [main/WARN] [mixin/]: @Mixin target dev.isxander.controlify.virtualmouse.VirtualMouseHandler was not found mixins.ipnext.json:MixinVirtualMouseHandler from mod inventoryprofilesnext
+[23Dec2026 17:36:50.279] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/easyvillagers/blocks/tileentity/TraderTileentityBase (java.lang.ClassNotFoundException: de.maxhenkel.easyvillagers.blocks.tileentity.TraderTileentityBase)
+[23Dec2026 17:36:50.280] [main/WARN] [mixin/]: @Mixin target de.maxhenkel.easyvillagers.blocks.tileentity.TraderTileentityBase was not found mixins.ipnext.json:MixinTraderTileEntityBase from mod inventoryprofilesnext
+[23Dec2026 17:36:50.417] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[23Dec2026 17:36:52.154] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 270 milliseconds
+[23Dec2026 17:36:52.392] [pool-7-thread-1/INFO] [net.minecraft.server.Bootstrap/]: ModernFix reached bootstrap stage (9.509 s after launch)
+[23Dec2026 17:36:53.332] [pool-7-thread-1/WARN] [mixin/]: Method overwrite conflict for getTemperature in modernfix-modernfix.mixins.json:perf.remove_biome_temperature_cache.BiomeMixin from mod modernfix, previously written by net.caffeinemc.mods.lithium.mixin.world.temperature_cache.BiomeMixin. Skipping method.
+[23Dec2026 17:36:55.581] [pool-7-thread-1/INFO] [net.minecraft.server.Bootstrap/]: Vanilla bootstrap took 3187 milliseconds
+[23Dec2026 17:36:56.656] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[23Dec2026 17:36:56.657] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[23Dec2026 17:36:56.660] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[23Dec2026 17:36:56.661] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[23Dec2026 17:36:56.662] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[23Dec2026 17:36:56.788] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/chaos-adept/chaos-adept/story/build/moddev/artifacts/neoforge-21.1.264.jar%23219!/assets/.mcassetsroot' uses unexpected schema
+[23Dec2026 17:36:56.788] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/chaos-adept/chaos-adept/story/build/moddev/artifacts/neoforge-21.1.264.jar%23219!/data/.mcassetsroot' uses unexpected schema
+[23Dec2026 17:36:56.803] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[23Dec2026 17:36:56.815] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[23Dec2026 17:36:56.976] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[23Dec2026 17:36:57.023] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Vendor: Mesa
+[23Dec2026 17:36:57.024] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+[23Dec2026 17:36:57.024] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[23Dec2026 17:36:57.061] [Render thread/INFO] [ImmediatelyFast/]: Initializing ImmediatelyFast 1.6.15+1.21.1 on llvmpipe (LLVM 22.1.2, 256 bits) (Mesa) with OpenGL 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[23Dec2026 17:36:57.062] [Render thread/INFO] [ImmediatelyFast/]: Found Iris 1.8.14-beta.1+mc1.21.1. Enabling compatibility.
+[23Dec2026 17:36:57.268] [ForkJoinPool.commonPool-worker-2/WARN] [Iris/]: [Iris Update Check] This version doesn't have an update index, skipping.
+[23Dec2026 17:36:57.379] [Render thread/INFO] [Iris/]: Debug functionality is disabled.
+[23Dec2026 17:36:57.381] [Render thread/INFO] [Iris/]: OpenGL 4.5 detected, enabling DSA.
+[23Dec2026 17:36:57.390] [Render thread/INFO] [Iris/]: Shaders are disabled because no valid shaderpack is selected
+[23Dec2026 17:36:57.604] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Registering common data for channel xaerolib:main!
+[23Dec2026 17:36:57.612] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Registering client data for channel xaerolib:main!
+[23Dec2026 17:36:57.627] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Loading primary common config for channel xaerolib:main!
+[23Dec2026 17:36:57.631] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Loading server config profiles for channel xaerolib:main!
+[23Dec2026 17:36:57.632] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Loading primary client config for channel xaerolib:main!
+[23Dec2026 17:36:57.632] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Loading client config profiles for channel xaerolib:main!
+[23Dec2026 17:36:57.670] [modloading-worker-0/INFO] [STDOUT/]: [dev.tr7zw.trender.gui.impl.client.LibGuiClient:onInitializeClient:37]: [TRender] Initializing Client...
+[23Dec2026 17:36:57.681] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Registering common data for channel xaeroworldmap:main!
+[23Dec2026 17:36:57.695] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Registering client data for channel xaeroworldmap:main!
+[23Dec2026 17:36:57.709] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Loading primary common config for channel xaeroworldmap:main!
+[23Dec2026 17:36:57.710] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Loading server config profiles for channel xaeroworldmap:main!
+[23Dec2026 17:36:57.713] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Loading primary client config for channel xaeroworldmap:main!
+[23Dec2026 17:36:57.713] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Loading client config profiles for channel xaeroworldmap:main!
+[23Dec2026 17:36:57.762] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.264, for MC 1.21.1
+[23Dec2026 17:36:57.851] [modloading-worker-0/INFO] [ru.adept.core.AdeptCore/]: Ядро загружено, версия 0.1.0
+[23Dec2026 17:36:57.992] [modloading-worker-0/INFO] [betterdeserttemples/]: Creating directory for additional Better Desert Temples configuration at /home/runner/work/chaos-adept/chaos-adept/story/run/fullpack-client/config/betterdeserttemples/neoforge-1_21
+[23Dec2026 17:36:58.025] [modloading-worker-0/INFO] [betterfortresses/]: Creating directory for additional Better Nether Fortresses configuration at /home/runner/work/chaos-adept/chaos-adept/story/run/fullpack-client/config/betterfortresses/neoforge-1_21
+[23Dec2026 17:36:58.039] [modloading-worker-0/INFO] [ru.adept.story.AdeptStory/]: Сюжет загружен, версия 0.1.0
+[23Dec2026 17:36:58.099] [modloading-worker-0/INFO] [STDOUT/]: [yalter.mousetweaks.Logger:Log:6]: [Mouse Tweaks] Main.initialize()
+[23Dec2026 17:36:58.116] [modloading-worker-0/INFO] [STDOUT/]: [yalter.mousetweaks.Logger:Log:6]: [Mouse Tweaks] Generating the config file at: /home/runner/work/chaos-adept/chaos-adept/story/run/fullpack-client/./config/MouseTweaks.cfg
+[23Dec2026 17:36:58.117] [modloading-worker-0/INFO] [STDOUT/]: [yalter.mousetweaks.Logger:Log:6]: [Mouse Tweaks] Created the config file.
+[23Dec2026 17:36:58.119] [modloading-worker-0/INFO] [STDOUT/]: [yalter.mousetweaks.Logger:Log:6]: [Mouse Tweaks] Initialized.
+[23Dec2026 17:36:58.186] [modloading-worker-0/INFO] [xaero.hud.minimap.MinimapLogs/]: Xaero's Minimap: World Map found!
+[23Dec2026 17:36:58.186] [modloading-worker-0/INFO] [xaero.hud.minimap.MinimapLogs/]: No Optifine!
+[23Dec2026 17:36:58.186] [modloading-worker-0/INFO] [xaero.hud.minimap.MinimapLogs/]: Xaero's Minimap: No Vivecraft!
+[23Dec2026 17:36:58.187] [modloading-worker-0/INFO] [xaero.hud.minimap.MinimapLogs/]: Xaero's Minimap: Iris found!
+[23Dec2026 17:36:58.195] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Registering common data for channel xaerominimap:main!
+[23Dec2026 17:36:58.209] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Registering client data for channel xaerominimap:main!
+[23Dec2026 17:36:58.218] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Loading primary common config for channel xaerominimap:main!
+[23Dec2026 17:36:58.219] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Loading server config profiles for channel xaerominimap:main!
+[23Dec2026 17:36:58.220] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Loading primary client config for channel xaerominimap:main!
+[23Dec2026 17:36:58.221] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Loading client config profiles for channel xaerominimap:main!
+[23Dec2026 17:36:58.236] [modloading-worker-0/INFO] [betterstrongholds/]: Creating directory for additional Better Strongholds configuration at /home/runner/work/chaos-adept/chaos-adept/story/run/fullpack-client/config/betterstrongholds/neoforge-1_21
+[23Dec2026 17:36:58.370] [modloading-worker-0/INFO] [thedarkcolour.kotlinforforge.neoforge.test.KotlinForForge/]: Kotlin For Forge Enabled!
+[23Dec2026 17:36:58.418] [modloading-worker-0/INFO] [Inventory Profiles Next/]: [Inventory Profiles Next] Inventory Profiles Next - init in Kotlin
+[23Dec2026 17:36:59.137] [modloading-sync-worker/WARN] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Configuration file /home/runner/work/chaos-adept/chaos-adept/story/run/fullpack-client/config/improvedmobs/client.toml is not correct. Correcting
+[23Dec2026 17:36:59.143] [modloading-sync-worker/WARN] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Configuration file /home/runner/work/chaos-adept/chaos-adept/story/run/fullpack-client/config/mowziesmobs-common.toml is not correct. Correcting
+[23Dec2026 17:36:59.176] [modloading-sync-worker/WARN] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Configuration file /home/runner/work/chaos-adept/chaos-adept/story/run/fullpack-client/config/improvedmobs/common.toml is not correct. Correcting
+[23Dec2026 17:36:59.552] [Render thread/INFO] [Iris/]: Hardware information:
+[23Dec2026 17:36:59.553] [Render thread/INFO] [Iris/]: CPU: 4x AMD EPYC 9V74 80-Core Processor
+[23Dec2026 17:36:59.553] [Render thread/INFO] [Iris/]: GPU: llvmpipe (LLVM 22.1.2, 256 bits) (Supports OpenGL 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1)
+[23Dec2026 17:36:59.553] [Render thread/INFO] [Iris/]: OS: Linux (7.0.0-1024-azure)
+[23Dec2026 17:36:59.704] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: []
+[23Dec2026 17:37:00.137] [Render thread/WARN] [ModernFix/]: Failed to initialize Linux Narrator. Make sure you have libflite installed!
+[23Dec2026 17:37:00.156] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/sodium, mod/betterdungeons, mod/mowziesmobs, mod/fabric_renderer_api_v1, mod/betterwitchhuts, mod/geckolib, mod/lithostitched, mod/naturalist, mod/lithium, mod/xaerolib, mod/betteroceanmonuments, mod/apollib, mod/trender, mod/xaeroworldmap, mod/controlling, mod/neoforge, mod/modernfix, mod/fabric_block_view_api_v2, mod/yungsapi, mod/iris, mod/adorabuild_structures, mod/betterdeserttemples, mod/bosses_of_mass_destruction, mod/terralith, mod/player_animation_library, mod/betterfortresses, mod/cloth_config, mod/tectonic, mod/tenshilib, mod/emi, mod/libipn, mod/fabric_api_base, mod/mousetweaks, mod/jade, mod/born_in_chaos_v1, mod/spark, mod/kotlinforforge, mod/curios, mod/xaerominimap, mod/cerbons_api, mod/searchables, mod/entityculling, mod/adept_core, mod/adept_story, mod/betterstrongholds, mod/immediatelyfast, mod/inventoryprofilesnext, mod/appleskin, mod/ferritecore, mod/transition, mod/fabric_rendering_data_attachment_v1, mod/improvedmobs, mod/bettermineshafts, mod/betterjungletemples
+[23Dec2026 17:37:00.177] [Worker-ResourceReload-2/INFO] [xaero.lib.XaeroLib/]: Loading XaeroLib common 1/2!
+[23Dec2026 17:37:00.255] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [controlling] Starting version check at https://updates.blamejared.com/get?n=controlling&gv=1.21.1&ml=neoforge
+[23Dec2026 17:37:00.286] [Render thread/INFO] [com.cerbon.bosses_of_mass_destruction.util.BMDConstants/]: NeoForge only mixins are working for Bosses of Mass Destruction!
+[23Dec2026 17:37:00.292] [Render thread/INFO] [com.cerbon.bosses_of_mass_destruction.util.BMDConstants/]: Common mixins are working for Bosses of Mass Destruction on NeoForge!
+[23Dec2026 17:37:00.331] [Worker-ResourceReload-2/ERROR] [GeckoLib/]: Unable to parse animation: idle
+	-> Failed to parse expression '-'
+		-> Unable to parse compiled symbols from expression: [Left[-]]
+[23Dec2026 17:37:00.332] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: Geckolib.CompoundException: Unable to parse animation: idle
+	-> Failed to parse expression '-'
+		-> Unable to parse compiled symbols from expression: [Left[-]]
+[23Dec2026 17:37:00.332] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseSymbols(MathParser.java:427)
+[23Dec2026 17:37:00.332] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileExpression(MathParser.java:234)
+[23Dec2026 17:37:00.332] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileMolang(MathParser.java:226)
+[23Dec2026 17:37:00.332] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseJson(MathParser.java:171)
+[23Dec2026 17:37:00.332] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.buildKeyframeStack(BakedAnimationsAdapter.java:203)
+[23Dec2026 17:37:00.332] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeBoneAnimations(BakedAnimationsAdapter.java:78)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeAnimation(BakedAnimationsAdapter.java:61)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:41)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:31)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.bind.TreeTypeAdapter.read(TreeTypeAdapter.java:76)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1227)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1329)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1271)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.FileLoader.loadAnimationsFile(FileLoader.java:36)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadAnimations$2(GeckoLibCache.java:79)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadResources$8(GeckoLibCache.java:121)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1760)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+[23Dec2026 17:37:00.333] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+[23Dec2026 17:37:00.334] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[23Dec2026 17:37:00.350] [Worker-ResourceReload-2/ERROR] [GeckoLib/]: Unable to parse animation: idle
+	-> Failed to parse expression '-'
+		-> Unable to parse compiled symbols from expression: [Left[-]]
+[23Dec2026 17:37:00.350] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: Geckolib.CompoundException: Unable to parse animation: idle
+	-> Failed to parse expression '-'
+		-> Unable to parse compiled symbols from expression: [Left[-]]
+[23Dec2026 17:37:00.350] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseSymbols(MathParser.java:427)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileExpression(MathParser.java:234)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileMolang(MathParser.java:226)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseJson(MathParser.java:171)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.buildKeyframeStack(BakedAnimationsAdapter.java:203)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeBoneAnimations(BakedAnimationsAdapter.java:78)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeAnimation(BakedAnimationsAdapter.java:61)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:41)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:31)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.bind.TreeTypeAdapter.read(TreeTypeAdapter.java:76)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1227)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1329)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1271)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.FileLoader.loadAnimationsFile(FileLoader.java:36)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadAnimations$2(GeckoLibCache.java:79)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadResources$8(GeckoLibCache.java:121)
+[23Dec2026 17:37:00.351] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+[23Dec2026 17:37:00.352] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1760)
+[23Dec2026 17:37:00.352] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[23Dec2026 17:37:00.352] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+[23Dec2026 17:37:00.352] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+[23Dec2026 17:37:00.352] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+[23Dec2026 17:37:00.352] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[23Dec2026 17:37:00.369] [Worker-ResourceReload-0/ERROR] [GeckoLib/]: Unable to parse animation: idle
+	-> Failed to parse expression '-'
+		-> Unable to parse compiled symbols from expression: [Left[-]]
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: Geckolib.CompoundException: Unable to parse animation: idle
+	-> Failed to parse expression '-'
+		-> Unable to parse compiled symbols from expression: [Left[-]]
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseSymbols(MathParser.java:427)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileExpression(MathParser.java:234)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileMolang(MathParser.java:226)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseJson(MathParser.java:171)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.buildKeyframeStack(BakedAnimationsAdapter.java:203)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeBoneAnimations(BakedAnimationsAdapter.java:78)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeAnimation(BakedAnimationsAdapter.java:61)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:41)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:31)
+[23Dec2026 17:37:00.374] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.bind.TreeTypeAdapter.read(TreeTypeAdapter.java:76)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1227)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1329)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1271)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.FileLoader.loadAnimationsFile(FileLoader.java:36)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadAnimations$2(GeckoLibCache.java:79)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadResources$8(GeckoLibCache.java:121)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1760)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+[23Dec2026 17:37:00.375] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+[23Dec2026 17:37:00.378] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+[23Dec2026 17:37:00.378] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[23Dec2026 17:37:00.574] [Worker-ResourceReload-2/ERROR] [GeckoLib/]: Unable to parse animation: attack
+	-> Failed to parse expression '-'
+		-> Unable to parse compiled symbols from expression: [Left[-]]
+[23Dec2026 17:37:00.575] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: Geckolib.CompoundException: Unable to parse animation: attack
+	-> Failed to parse expression '-'
+		-> Unable to parse compiled symbols from expression: [Left[-]]
+[23Dec2026 17:37:00.576] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseSymbols(MathParser.java:427)
+[23Dec2026 17:37:00.578] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileExpression(MathParser.java:234)
+[23Dec2026 17:37:00.578] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileMolang(MathParser.java:226)
+[23Dec2026 17:37:00.578] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseJson(MathParser.java:171)
+[23Dec2026 17:37:00.578] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.buildKeyframeStack(BakedAnimationsAdapter.java:202)
+[23Dec2026 17:37:00.578] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeBoneAnimations(BakedAnimationsAdapter.java:78)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeAnimation(BakedAnimationsAdapter.java:61)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:41)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:31)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.bind.TreeTypeAdapter.read(TreeTypeAdapter.java:76)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1227)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1329)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1271)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.FileLoader.loadAnimationsFile(FileLoader.java:36)
+[23Dec2026 17:37:00.579] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadAnimations$2(GeckoLibCache.java:79)
+[23Dec2026 17:37:00.580] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadResources$8(GeckoLibCache.java:121)
+[23Dec2026 17:37:00.580] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+[23Dec2026 17:37:00.582] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1760)
+[23Dec2026 17:37:00.582] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[23Dec2026 17:37:00.582] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+[23Dec2026 17:37:00.582] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+[23Dec2026 17:37:00.582] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+[23Dec2026 17:37:00.583] [Worker-ResourceReload-2/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[23Dec2026 17:37:00.606] [Worker-ResourceReload-0/ERROR] [GeckoLib/]: Unable to parse animation: attack_single
+	-> Failed to parse expression '27.5+math.cos((query.anim_time-0.5)*180)*-4-nan'
+		-> Unable to parse compiled symbols from expression: [Left[nan]]
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: Geckolib.CompoundException: Unable to parse animation: attack_single
+	-> Failed to parse expression '27.5+math.cos((query.anim_time-0.5)*180)*-4-nan'
+		-> Unable to parse compiled symbols from expression: [Left[nan]]
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseSymbols(MathParser.java:427)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileCalculation(MathParser.java:554)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileValue(MathParser.java:451)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseSymbols(MathParser.java:422)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileExpression(MathParser.java:234)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileMolang(MathParser.java:226)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseJson(MathParser.java:171)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.buildKeyframeStack(BakedAnimationsAdapter.java:202)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeBoneAnimations(BakedAnimationsAdapter.java:78)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeAnimation(BakedAnimationsAdapter.java:61)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:41)
+[23Dec2026 17:37:00.609] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:31)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.bind.TreeTypeAdapter.read(TreeTypeAdapter.java:76)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1227)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1329)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1271)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.FileLoader.loadAnimationsFile(FileLoader.java:36)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadAnimations$2(GeckoLibCache.java:79)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadResources$8(GeckoLibCache.java:121)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1760)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+[23Dec2026 17:37:00.610] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[23Dec2026 17:37:00.653] [Worker-ResourceReload-0/ERROR] [GeckoLib/]: Unable to parse animation: supernova
+	-> Failed to parse expression 'nan-(math.sin(query.anim_time*2800)*3)'
+		-> Unable to parse compiled symbols from expression: [Left[nan]]
+[23Dec2026 17:37:00.654] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: Geckolib.CompoundException: Unable to parse animation: supernova
+	-> Failed to parse expression 'nan-(math.sin(query.anim_time*2800)*3)'
+		-> Unable to parse compiled symbols from expression: [Left[nan]]
+[23Dec2026 17:37:00.654] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseSymbols(MathParser.java:427)
+[23Dec2026 17:37:00.654] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileCalculation(MathParser.java:546)
+[23Dec2026 17:37:00.654] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileValue(MathParser.java:451)
+[23Dec2026 17:37:00.654] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseSymbols(MathParser.java:422)
+[23Dec2026 17:37:00.654] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileExpression(MathParser.java:234)
+[23Dec2026 17:37:00.654] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.compileMolang(MathParser.java:226)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.math.MathParser.parseJson(MathParser.java:171)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.buildKeyframeStack(BakedAnimationsAdapter.java:203)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeBoneAnimations(BakedAnimationsAdapter.java:78)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.bakeAnimation(BakedAnimationsAdapter.java:61)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:41)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.json.typeadapter.BakedAnimationsAdapter.deserialize(BakedAnimationsAdapter.java:31)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.internal.bind.TreeTypeAdapter.read(TreeTypeAdapter.java:76)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1227)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1329)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at MC-BOOTSTRAP/com.google.gson@2.10.1/com.google.gson.Gson.fromJson(Gson.java:1271)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.loading.FileLoader.loadAnimationsFile(FileLoader.java:36)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadAnimations$2(GeckoLibCache.java:79)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at TRANSFORMER/geckolib@4.9.3/software.bernie.geckolib.cache.GeckoLibCache.lambda$loadResources$8(GeckoLibCache.java:121)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1760)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[23Dec2026 17:37:00.655] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+[23Dec2026 17:37:00.656] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+[23Dec2026 17:37:00.656] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+[23Dec2026 17:37:00.656] [Worker-ResourceReload-0/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:651]: 	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[23Dec2026 17:37:00.664] [Worker-ResourceReload-0/INFO] [xaero.lib.XaeroLib/]: Loading XaeroLib client 1/2!
+[23Dec2026 17:37:00.907] [Worker-ResourceReload-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[23Dec2026 17:37:01.004] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [controlling] Found status: BETA_OUTDATED Current: 19.0.5 Target: 19.0.7
+[23Dec2026 17:37:01.004] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [searchables] Starting version check at https://updates.blamejared.com/get?n=searchables&gv=1.21.1&ml=neoforge
+[23Dec2026 17:37:01.179] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [searchables] Found status: BETA Current: 1.0.2 Target: 1.0.2
+[23Dec2026 17:37:01.540] [Worker-ResourceReload-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[23Dec2026 17:37:02.151] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:grudbone' referenced from: born_in_chaos_v1:block/gnawed_bones: java.io.FileNotFoundException: minecraft:models/grudbone.json
+[23Dec2026 17:37:02.156] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:puddleofintoxication' referenced from: born_in_chaos_v1:block/puddleofintoxication: java.io.FileNotFoundException: minecraft:models/puddleofintoxication.json
+[23Dec2026 17:37:02.156] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:houndtrap' referenced from: born_in_chaos_v1:block/hound_trap: java.io.FileNotFoundException: minecraft:models/houndtrap.json
+[23Dec2026 17:37:02.156] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:houndtrapserried' referenced from: born_in_chaos_v1:block/closed_hound_trap: java.io.FileNotFoundException: minecraft:models/houndtrapserried.json
+[23Dec2026 17:37:02.157] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:shellspikes' referenced from: born_in_chaos_v1:block/spiny_shell_trap: java.io.FileNotFoundException: minecraft:models/shellspikes.json
+[23Dec2026 17:37:02.157] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:puddleofstimulation' referenced from: born_in_chaos_v1:block/puddleof_stimulation: java.io.FileNotFoundException: minecraft:models/puddleofstimulation.json
+[23Dec2026 17:37:02.157] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonedarktitan' referenced from: born_in_chaos_v1:block/tombstone_dark_titan_066: java.io.FileNotFoundException: minecraft:models/tombstonedarktitan.json
+[23Dec2026 17:37:02.157] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonepetasi' referenced from: born_in_chaos_v1:block/tombstone_petasi: java.io.FileNotFoundException: minecraft:models/tombstonepetasi.json
+[23Dec2026 17:37:02.158] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonewise' referenced from: born_in_chaos_v1:block/tombstone_2003wise: java.io.FileNotFoundException: minecraft:models/tombstonewise.json
+[23Dec2026 17:37:02.158] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstoneorion' referenced from: born_in_chaos_v1:block/tombstone_orion: java.io.FileNotFoundException: minecraft:models/tombstoneorion.json
+[23Dec2026 17:37:02.158] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:cobwebcover' referenced from: born_in_chaos_v1:block/cobweb_cover: java.io.FileNotFoundException: minecraft:models/cobwebcover.json
+[23Dec2026 17:37:02.158] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:lifestealerskull' referenced from: born_in_chaos_v1:block/lifestealer_skull: java.io.FileNotFoundException: minecraft:models/lifestealerskull.json
+[23Dec2026 17:37:02.160] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonederivas' referenced from: born_in_chaos_v1:block/tombstone_derivas: java.io.FileNotFoundException: minecraft:models/tombstonederivas.json
+[23Dec2026 17:37:02.160] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonefubukibanzai' referenced from: born_in_chaos_v1:block/tombstone_fubuki_banzai: java.io.FileNotFoundException: minecraft:models/tombstonefubukibanzai.json
+[23Dec2026 17:37:02.160] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:rotteninfernalpumpkin' referenced from: born_in_chaos_v1:block/rotten_infernal_pumpkin: java.io.FileNotFoundException: minecraft:models/rotteninfernalpumpkin.json
+[23Dec2026 17:37:02.160] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:creepysnowmanhead' referenced from: born_in_chaos_v1:block/spooky_snowman_head: java.io.FileNotFoundException: minecraft:models/creepysnowmanhead.json
+[23Dec2026 17:37:02.161] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:nutcracker' referenced from: born_in_chaos_v1:block/creepy_nutcracker: java.io.FileNotFoundException: minecraft:models/nutcracker.json
+[23Dec2026 17:37:02.161] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonesomfunambulist' referenced from: born_in_chaos_v1:block/tombstone_somfunambulist: java.io.FileNotFoundException: minecraft:models/tombstonesomfunambulist.json
+[23Dec2026 17:37:02.161] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonememesus' referenced from: born_in_chaos_v1:block/tombstone_memesus: java.io.FileNotFoundException: minecraft:models/tombstonememesus.json
+[23Dec2026 17:37:02.161] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonetem' referenced from: born_in_chaos_v1:block/tombstone_tem_187: java.io.FileNotFoundException: minecraft:models/tombstonetem.json
+[23Dec2026 17:37:02.162] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonecarrion' referenced from: born_in_chaos_v1:block/tombstone_carrion: java.io.FileNotFoundException: minecraft:models/tombstonecarrion.json
+[23Dec2026 17:37:02.162] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonedling' referenced from: born_in_chaos_v1:block/tombstone_2_dling: java.io.FileNotFoundException: minecraft:models/tombstonedling.json
+[23Dec2026 17:37:02.162] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstoneeuthymia' referenced from: born_in_chaos_v1:block/tombstone_euthymia: java.io.FileNotFoundException: minecraft:models/tombstoneeuthymia.json
+[23Dec2026 17:37:02.162] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstoneferal' referenced from: born_in_chaos_v1:block/tombstone_feral: java.io.FileNotFoundException: minecraft:models/tombstoneferal.json
+[23Dec2026 17:37:02.163] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonemikerory' referenced from: born_in_chaos_v1:block/tombstone_mike_rory: java.io.FileNotFoundException: minecraft:models/tombstonemikerory.json
+[23Dec2026 17:37:02.163] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstoned4rkdevilx' referenced from: born_in_chaos_v1:block/tombstone_d_4rkdevilx: java.io.FileNotFoundException: minecraft:models/tombstoned4rkdevilx.json
+[23Dec2026 17:37:02.163] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonerotborne' referenced from: born_in_chaos_v1:block/tombstone_rotborne: java.io.FileNotFoundException: minecraft:models/tombstonerotborne.json
+[23Dec2026 17:37:02.163] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonethegentlemanfrog' referenced from: born_in_chaos_v1:block/tombstone_the_gentleman_frog: java.io.FileNotFoundException: minecraft:models/tombstonethegentlemanfrog.json
+[23Dec2026 17:37:02.163] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstoneplug' referenced from: born_in_chaos_v1:block/tombstone_plug: java.io.FileNotFoundException: minecraft:models/tombstoneplug.json
+[23Dec2026 17:37:02.163] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:tombstonenino4416' referenced from: born_in_chaos_v1:block/tombstone_nino_4416: java.io.FileNotFoundException: minecraft:models/tombstonenino4416.json
+[23Dec2026 17:37:02.215] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:nightmarescythe' referenced from: born_in_chaos_v1:custom/nightmarescythe: java.io.FileNotFoundException: minecraft:models/nightmarescythe.json
+[23Dec2026 17:37:02.271] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:shellmace' referenced from: born_in_chaos_v1:custom/shellmace: java.io.FileNotFoundException: minecraft:models/shellmace.json
+[23Dec2026 17:37:02.274] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:frostbittenblade' referenced from: born_in_chaos_v1:custom/frostbittenblade: java.io.FileNotFoundException: minecraft:models/frostbittenblade.json
+[23Dec2026 17:37:02.271] [Worker-ResourceReload-0/WARN] [xaero.lib.XaeroLib/]: io exception while checking patreon: Online mod data expired! Date: Sun Dec 20 09:35:27 UTC 2026
+[23Dec2026 17:37:02.274] [Worker-ResourceReload-0/INFO] [xaero.map.WorldMap/]: Loading Xaero's World Map - Stage 1/2
+[23Dec2026 17:37:02.285] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:soulsaber' referenced from: born_in_chaos_v1:custom/soulsaber: java.io.FileNotFoundException: minecraft:models/soulsaber.json
+[23Dec2026 17:37:02.293] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:greatdarksword' referenced from: born_in_chaos_v1:custom/greatdarksword: java.io.FileNotFoundException: minecraft:models/greatdarksword.json
+[23Dec2026 17:37:02.302] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:skullbreaker' referenced from: born_in_chaos_v1:custom/skullbreaker: java.io.FileNotFoundException: minecraft:models/skullbreaker.json
+[23Dec2026 17:37:02.309] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:spiderbite' referenced from: born_in_chaos_v1:custom/spiderbite: java.io.FileNotFoundException: minecraft:models/spiderbite.json
+[23Dec2026 17:37:02.314] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:sweetness' referenced from: born_in_chaos_v1:custom/sweetness: java.io.FileNotFoundException: minecraft:models/sweetness.json
+[23Dec2026 17:37:02.314] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:nuthammer' referenced from: born_in_chaos_v1:custom/nuthammer: java.io.FileNotFoundException: minecraft:models/nuthammer.json
+[23Dec2026 17:37:02.320] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:pitchfork' referenced from: born_in_chaos_v1:custom/pitchfork: java.io.FileNotFoundException: minecraft:models/pitchfork.json
+[23Dec2026 17:37:02.333] [Worker-ResourceReload-2/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'minecraft:executionersgreatax' referenced from: born_in_chaos_v1:custom/executionersgreatax: java.io.FileNotFoundException: minecraft:models/executionersgreatax.json
+[23Dec2026 17:37:02.584] [Worker-ResourceReload-0/INFO] [org.anti_ad.mc.common.LogBase/]: [libIPN] Initializing client...
+[23Dec2026 17:37:02.685] [Worker-ResourceReload-0/INFO] [org.anti_ad.mc.common.LogBase/]: [libIPN] libIPN - init in Kotlin
+[23Dec2026 17:37:02.749] [Worker-ResourceReload-1/WARN] [net.minecraft.client.renderer.texture.SpriteContents/]: Invalid frame index on sprite born_in_chaos_v1:dimanim frame 1: 1
+[23Dec2026 17:37:02.752] [Worker-ResourceReload-1/WARN] [net.minecraft.client.renderer.texture.SpriteContents/]: Invalid frame index on sprite born_in_chaos_v1:dimanim frame 2: 2
+[23Dec2026 17:37:02.752] [Worker-ResourceReload-1/WARN] [net.minecraft.client.renderer.texture.SpriteContents/]: Invalid frame index on sprite born_in_chaos_v1:dimanim frame 3: 3
+[23Dec2026 17:37:02.752] [Worker-ResourceReload-1/WARN] [net.minecraft.client.renderer.texture.SpriteContents/]: Invalid frame index on sprite born_in_chaos_v1:dimanim frame 4: 4
+[23Dec2026 17:37:02.752] [Worker-ResourceReload-1/WARN] [net.minecraft.client.renderer.texture.SpriteContents/]: Invalid frame index on sprite born_in_chaos_v1:dimanim frame 5: 5
+[23Dec2026 17:37:02.752] [Worker-ResourceReload-1/WARN] [net.minecraft.client.renderer.texture.SpriteContents/]: Invalid frame index on sprite born_in_chaos_v1:dimanim frame 6: 6
+[23Dec2026 17:37:02.943] [Worker-ResourceReload-1/INFO] [xaero.minimap.XaeroMinimap/]: Loading Xaero's Minimap - Stage 1/2
+[23Dec2026 17:37:03.198] [Render thread/INFO] [xaero.lib.XaeroLib/]: Loading XaeroLib common 2/2!
+[23Dec2026 17:37:03.198] [Render thread/INFO] [xaero.lib.XaeroLib/]: Loading XaeroLib client 2/2!
+[23Dec2026 17:37:03.198] [Render thread/INFO] [xaero.map.WorldMap/]: Loading Xaero's World Map - Stage 2/2
+[23Dec2026 17:37:03.202] [Render thread/INFO] [xaero.map.WorldMap/]: New world map region cache hash code: -26740990
+[23Dec2026 17:37:04.336] [Render thread/ERROR] [xaero.map.WorldMap/]: io exception while checking versions: Online mod data expired! Date: Sun Dec 20 09:35:27 UTC 2026
+[23Dec2026 17:37:04.337] [Render thread/INFO] [xaero.map.WorldMap/]: Registered player tracker system: map_synced
+[23Dec2026 17:37:04.341] [Render thread/INFO] [xaero.map.WorldMap/]: Xaero's WorldMap Mod: Xaero's minimap found!
+[23Dec2026 17:37:04.345] [Render thread/INFO] [xaero.map.WorldMap/]: Registered player tracker system: minimap_synced
+[23Dec2026 17:37:04.346] [Render thread/INFO] [xaero.map.WorldMap/]: No Optifine!
+[23Dec2026 17:37:04.346] [Render thread/INFO] [xaero.map.WorldMap/]: Xaero's World Map: No Vivecraft!
+[23Dec2026 17:37:04.346] [Render thread/INFO] [xaero.map.WorldMap/]: Xaero's World Map: Iris found!
+[23Dec2026 17:37:04.374] [Render thread/WARN] [net.neoforged.fml.DeferredWorkQueue/LOADING]: Mod 'xaeroworldmap' took 1.175 s to run a deferred task.
+[23Dec2026 17:37:04.385] [Render thread/INFO] [xaero.minimap.XaeroMinimap/]: Loading Xaero's Minimap - Stage 2/2
+[23Dec2026 17:37:05.910] [Render thread/WARN] [xaero.hud.minimap.MinimapLogs/]: io exception while checking versions: Online mod data expired! Date: Sun Dec 20 09:35:27 UTC 2026
+[23Dec2026 17:37:05.911] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Registered player tracker system: minimap_synced
+[23Dec2026 17:37:05.912] [Render thread/WARN] [net.neoforged.fml.DeferredWorkQueue/LOADING]: Mod 'xaerominimap' took 1.527 s to run a deferred task.
+[23Dec2026 17:37:06.031] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Start loading plugin from snownee.jade.addon.vanilla.VanillaPlugin
+[23Dec2026 17:37:06.065] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Bootstrapped plugin from snownee.jade.addon.vanilla.VanillaPlugin in 31.68 ms
+[23Dec2026 17:37:06.071] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Loaded plugin from snownee.jade.addon.vanilla.VanillaPlugin in 38.18 ms
+[23Dec2026 17:37:06.071] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Start loading plugin from snownee.jade.addon.universal.UniversalPlugin
+[23Dec2026 17:37:06.076] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Bootstrapped plugin from snownee.jade.addon.universal.UniversalPlugin in 3.926 ms
+[23Dec2026 17:37:06.076] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Loaded plugin from snownee.jade.addon.universal.UniversalPlugin in 4.268 ms
+[23Dec2026 17:37:06.076] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Start loading plugin from snownee.jade.addon.debug.DebugPlugin
+[23Dec2026 17:37:06.078] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Bootstrapped plugin from snownee.jade.addon.debug.DebugPlugin in 1.369 ms
+[23Dec2026 17:37:06.078] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Loaded plugin from snownee.jade.addon.debug.DebugPlugin in 1.560 ms
+[23Dec2026 17:37:06.078] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Start loading plugin from snownee.jade.addon.core.CorePlugin
+[23Dec2026 17:37:06.084] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Bootstrapped plugin from snownee.jade.addon.core.CorePlugin in 5.225 ms
+[23Dec2026 17:37:06.084] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Loaded plugin from snownee.jade.addon.core.CorePlugin in 5.533 ms
+[23Dec2026 17:37:06.084] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Start loading plugin from snownee.jade.addon.access.AccessibilityPlugin
+[23Dec2026 17:37:06.087] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Bootstrapped plugin from snownee.jade.addon.access.AccessibilityPlugin in 2.314 ms
+[23Dec2026 17:37:06.089] [Worker-ResourceReload-0/INFO] [snownee.jade.Jade/]: Loaded plugin from snownee.jade.addon.access.AccessibilityPlugin in 4.633 ms
+[23Dec2026 17:37:06.267] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='subtitles.mowziesmobs.block.gong', args=[]} for sound event: mowziesmobs:block.gong
+[23Dec2026 17:37:06.267] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='subtitles.mowziesmobs.block.rakesand', args=[]} for sound event: mowziesmobs:block.rakesand
+[23Dec2026 17:37:06.268] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='subtitles.mowziesmobs.umvuthana.inhale', args=[]} for sound event: mowziesmobs:umvuthana.inhale
+[23Dec2026 17:37:06.268] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='subtitles.mowziesmobs.sculptor.test_start', args=[]} for sound event: mowziesmobs:sculptor.test_start
+[23Dec2026 17:37:06.269] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[23Dec2026 17:37:06.269] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[23Dec2026 17:37:06.290] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.264.jar%23219!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.264.jar%23219!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.264.jar%23219!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[23Dec2026 17:37:06.547] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[23Dec2026 17:37:06.573] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[23Dec2026 17:37:06.573] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[23Dec2026 17:37:06.574] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[23Dec2026 17:37:06.575] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[23Dec2026 17:37:06.579] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[23Dec2026 17:37:06.580] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[23Dec2026 17:37:06.580] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[23Dec2026 17:37:06.580] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[23Dec2026 17:37:06.750] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/particles.png-atlas
+[23Dec2026 17:37:06.755] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[23Dec2026 17:37:06.756] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/mob_effects.png-atlas
+[23Dec2026 17:37:06.756] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[23Dec2026 17:37:06.756] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[23Dec2026 17:37:06.972] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[23Dec2026 17:37:07.105] [Render thread/INFO] [xaero.lib.XaeroLib/]: Successfully reloaded the XaeroLib shaders!
+[23Dec2026 17:37:07.106] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[23Dec2026 17:37:07.161] [Render thread/INFO] [Iris/]: Creating pipeline for dimension minecraft:overworld
+[23Dec2026 17:37:07.228] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] главное меню открыто, создаю мир
+[23Dec2026 17:37:07.300] [Render thread/INFO] [net.minecraft.server.MinecraftServer/]: Found new data pack mod/yungsapi:locate_replacer, loading it automatically
+[23Dec2026 17:37:07.301] [Render thread/INFO] [net.minecraft.server.MinecraftServer/]: Found new data pack tectonic, loading it automatically
+[23Dec2026 17:37:08.848] [Worker-ResourceReload-0/ERROR] [improvedmobs/]: Error during default entity config for EntityType ResourceKey[minecraft:entity_type / bosses_of_mass_destruction:obsidilith], skipping this type. Cause: Cannot read field "eventScheduler" because "levelEventScheduler" is null
+[23Dec2026 17:37:08.857] [Worker-ResourceReload-0/ERROR] [improvedmobs/]: Error during default entity config for EntityType ResourceKey[minecraft:entity_type / bosses_of_mass_destruction:gauntlet], skipping this type. Cause: Cannot read field "eventScheduler" because "levelEventScheduler" is null
+[23Dec2026 17:37:08.958] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1587 recipes
+[23Dec2026 17:37:09.114] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1574 advancements
+[23Dec2026 17:37:09.117] [Render thread/INFO] [ru.adept.core.AdeptCore/]: Пулы имён: деревень 32, командиров 24
+[23Dec2026 17:37:09.118] [Render thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: 54 записей; ждут событий следующих срезов: [final_outcome, pillar_defeated, pillar_materials_collected, transport_built]
+[23Dec2026 17:37:09.123] [Render thread/INFO] [Curios API/]: Loaded 10 curio slots
+[23Dec2026 17:37:09.124] [Render thread/INFO] [Curios API/]: Loaded 1 curio entities
+[23Dec2026 17:37:09.283] [Render thread/INFO] [EMI/]: [EMI] Recipes synchronized, waiting for tags to reload EMI...
+[23Dec2026 17:37:09.290] [Render thread/INFO] [snownee.jade.Jade/]: LootTableMineableCollector took 6.336 ms
+[23Dec2026 17:37:09.291] [Render thread/WARN] [ModernFix/]: Initial datapack load took 2.004 s
+[23Dec2026 17:37:09.631] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[23Dec2026 17:37:09.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[23Dec2026 17:37:09.727] [Server thread/ERROR] [net.neoforged.neoforge.server.ServerLifecycleHooks/]: The following entities have not registered to the RegisterSpawnPlacementsEvent, but a spawn entry was found. This will mean that the entity doesn't have restrictions on its spawn location, please register a spawn placement for the entity, you can register with NO_RESTRICTIONS if you don't want any restrictions.
+	 - minecraft:camel
+[23Dec2026 17:37:09.733] [Server thread/INFO] [spark/]: Starting background profiler...
+[23Dec2026 17:37:12.019] [Server thread/WARN] [mixin/]: Method overwrite conflict for removeIf in modernfix-modernfix.mixins.json:bugfix.paper_chunk_patches.SortedArraySetMixin from mod modernfix, previously written by net.caffeinemc.mods.lithium.mixin.collections.chunk_tickets.SortedArraySetMixin. Skipping method.
+[23Dec2026 17:37:30.121] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[23Dec2026 17:37:30.307] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:30.755] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:31.259] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:31.727] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:32.203] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:32.800] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:33.323] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:33.808] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:34.152] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:34.815] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:35.223] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:35.757] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:36.321] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:36.676] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:37.237] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:37.795] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:38.247] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:38.651] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[23Dec2026 17:37:39.241] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 4%
+[23Dec2026 17:37:39.388] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[23Dec2026 17:37:39.392] [Server thread/WARN] [net.neoforged.neoforge.common.TagConventionLogWarning/]: 
+   Dev warning - Legacy Tags detected. Please migrate your 'forge' namespace tags to the 'c' namespace! See net.neoforged.neoforge.common.Tags.java for all tags.
+   NOTE: Many tags have been moved around or renamed. Some new ones were added so please review the new tags.
+    And make sure you follow tag conventions for new tags! The convention is `c` with nouns generally being plural and adjectives being singular.
+   You can disable this message in NeoForge's common config by setting `logLegacyTagWarnings` to "SILENCED" or see individual tags with "DEV_VERBOSE".
+
+[23Dec2026 17:37:39.395] [Server thread/INFO] [ru.adept.core.AdeptCore/]: Создание мира: «gamerule seasonalEvents false» (результат 0)
+[23Dec2026 17:37:39.399] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Ветка сюжета для этого мира: PUBLIC
+[23Dec2026 17:37:39.425] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 9285 ms
+[23Dec2026 17:37:39.444] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[23Dec2026 17:37:39.444] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[23Dec2026 17:37:39.645] [Render thread/WARN] [ModernFix/]: Game took 56.764 seconds to start
+[23Dec2026 17:37:40.097] [Render thread/INFO] [EMI/]: [EMI] Recipes synchronized, waiting for tags to reload EMI...
+[23Dec2026 17:37:40.264] [Server thread/INFO] [STDOUT/]: [net.caffeinemc.mods.lithium.common.block.TrackedBlockStatePredicate:<clinit>:13]: Lithium Cached BlockState Flags are disabled!
+[23Dec2026 17:37:40.290] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:98aecb6c] logged in with entity id 369 at (-37.5, 63.0, 56.5)
+[23Dec2026 17:37:40.401] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[23Dec2026 17:37:40.510] [Render thread/INFO] [xaero.map.WorldMap/]: Fullscreen map required item set to nothing.
+[23Dec2026 17:37:40.513] [Render thread/INFO] [xaero.map.WorldMap/]: New world map session initialized!
+[23Dec2026 17:37:40.556] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись prologue/seed
+[23Dec2026 17:37:40.559] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Minimap required item set to nothing.
+[23Dec2026 17:37:40.559] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: New Xaero hud session initialized!
+[23Dec2026 17:37:40.744] [Render thread/INFO] [Inventory Profiles Next/]: [Inventory Profiles Next] Loaded 0 external GUI hints
+[23Dec2026 17:37:40.744] [Render thread/INFO] [Inventory Profiles Next/]: [Inventory Profiles Next] Loaded 803 build-in GUI hints
+[23Dec2026 17:37:40.744] [Render thread/INFO] [Inventory Profiles Next/]: [Inventory Profiles Next] Effective GUI hints after merge: 803
+[23Dec2026 17:37:40.893] [Render thread/INFO] [Iris/]: Reloading pipeline on dimension change: minecraft:overworld => minecraft:overworld
+[23Dec2026 17:37:40.893] [Render thread/INFO] [Iris/]: Destroying pipeline minecraft:overworld
+[23Dec2026 17:37:40.893] [Render thread/INFO] [Iris/]: Creating pipeline for dimension minecraft:overworld
+[23Dec2026 17:37:40.987] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[23Dec2026 17:37:41.119] [Render thread/INFO] [EMI/]: [EMI] Tags synchronized, reloading EMI
+[23Dec2026 17:37:41.119] [Render thread/INFO] [EMI/]: [EMI] Starting Reload
+[23Dec2026 17:37:41.123] [Thread-23/INFO] [EMI/]: [EMI] Starting EMI reload...
+[23Dec2026 17:37:41.123] [Thread-23/INFO] [EMI/]: [EMI] Clearing data
+[23Dec2026 17:37:41.150] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Minimap updated server level id: -2041445427 for world ResourceKey[minecraft:dimension / minecraft:overworld]
+[23Dec2026 17:37:41.164] [Render thread/INFO] [snownee.jade.Jade/]: Received config from the server: 
+[23Dec2026 17:37:41.206] [Thread-23/INFO] [EMI/]: [EMI] Initializing plugin from emi
+[23Dec2026 17:37:41.225] [Thread-23/INFO] [EMI/]: [EMI] Initialized plugin from emi in 13ms
+[23Dec2026 17:37:41.226] [Thread-23/INFO] [EMI/]: [EMI] Initializing plugin from curios
+[23Dec2026 17:37:41.228] [Thread-23/INFO] [EMI/]: [EMI] Initialized plugin from curios in 0ms
+[23Dec2026 17:37:41.229] [Thread-23/INFO] [EMI/]: [EMI] Processing tags
+[23Dec2026 17:37:41.245] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] игрок в мире
+[23Dec2026 17:37:41.252] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #born_in_chaos_v1:easter_eggs
+[23Dec2026 17:37:41.253] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #born_in_chaos_v1:rareloot
+[23Dec2026 17:37:41.253] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #born_in_chaos_v1:sweets
+[23Dec2026 17:37:41.253] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #born_in_chaos_v1:unusualloot
+[23Dec2026 17:37:41.254] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #forge:permafrost_shard
+[23Dec2026 17:37:41.254] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #minecraft:d_dub
+[23Dec2026 17:37:41.254] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #minecraft:logss
+[23Dec2026 17:37:41.254] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #minecraft:moseek
+[23Dec2026 17:37:41.254] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #minecraft:woodkr
+[23Dec2026 17:37:41.254] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #mowziesmobs:hand_weapons
+[23Dec2026 17:37:41.254] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #terralith:spire/common_tools
+[23Dec2026 17:37:41.254] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #terralith:spire/diamond
+[23Dec2026 17:37:41.255] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #terralith:spire/junk_tools
+[23Dec2026 17:37:41.255] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #terralith:spire/leather_armor
+[23Dec2026 17:37:41.255] [Thread-23/ERROR] [EMI/]: [EMI] Untranslated tag #terralith:spire/rare_tools
+[23Dec2026 17:37:41.255] [Thread-23/INFO] [EMI/]: [EMI]  Tag warning can be disabled in the config, EMI docs describe how to add a translation or exclude tags.
+[23Dec2026 17:37:41.279] [Thread-23/INFO] [EMI/]: [EMI] Constructing index
+[23Dec2026 17:37:41.290] [Thread-23/INFO] [EMI/]: [EMI] Reloading item groups on client thread...
+[23Dec2026 17:37:41.743] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Reloading radar icon resources...
+[23Dec2026 17:37:41.770] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Reloaded radar icon resources!
+[23Dec2026 17:37:42.290] [Thread-23/INFO] [EMI/]: [EMI] Reloading item groups on client thread took 1000ms
+[23Dec2026 17:37:42.294] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 76 advancements
+[23Dec2026 17:37:42.319] [Thread-23/INFO] [EMI/]: [EMI] Loading plugin from emi
+[23Dec2026 17:37:42.360] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Hello, thank you for downloading Terralith!\n\n- Warning: you CANNOT cleanly uninstall Terralith - things will break!\n- Terralith Discord (Stardust Labs)\n- Disable this message using the config menu\n 
+[23Dec2026 17:37:42.672] [Thread-23/INFO] [EMI/]: [EMI] Reloaded plugin from emi in 352ms
+[23Dec2026 17:37:42.675] [Thread-23/INFO] [EMI/]: [EMI] Loading plugin from curios
+[23Dec2026 17:37:42.675] [Thread-23/INFO] [EMI/]: [EMI] Reloaded plugin from curios in 0ms
+[23Dec2026 17:37:42.675] [Thread-23/INFO] [EMI/]: [EMI] Baking index
+[23Dec2026 17:37:42.729] [Thread-23/INFO] [EMI/]: [EMI] Registering late recipes
+[23Dec2026 17:37:42.730] [Thread-23/INFO] [EMI/]: [EMI] Baking recipes
+[23Dec2026 17:37:42.926] [Thread-23/INFO] [EMI/]: [EMI] Baked 4501 recipes in 191ms
+[23Dec2026 17:37:42.934] [Thread-23/INFO] [EMI/]: [EMI] Baking search
+[23Dec2026 17:37:43.097] [Thread-24/INFO] [EMI/]: [EMI] Baked recipes after reload in 175ms
+[23Dec2026 17:37:43.834] [Thread-23/INFO] [EMI/]: [EMI] Finishing up
+[23Dec2026 17:37:43.863] [Thread-23/INFO] [EMI/]: [EMI] Reloaded EMI in 2739ms
+[23Dec2026 17:37:46.817] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 37.5264 seconds
+[23Dec2026 17:37:46.819] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 94.290405 seconds
+[23Dec2026 17:37:46.860] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE table
+[23Dec2026 17:37:51.106] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE gauss_proto
+[23Dec2026 17:37:55.545] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE gauss_partial
+[23Dec2026 17:38:00.012] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE gauss_final
+[23Dec2026 17:38:04.617] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE gauss_hand
+[23Dec2026 17:38:07.632] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.VertexMultiConsumer$Double does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[23Dec2026 17:38:09.101] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE gauss_third
+[23Dec2026 17:38:13.585] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE gauss_table
+[23Dec2026 17:38:18.039] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE gauss_table_apex
+[23Dec2026 17:38:22.530] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE pair_choice
+[23Dec2026 17:38:27.033] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE blade_proto
+[23Dec2026 17:38:31.527] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE blade_final
+[23Dec2026 17:38:36.019] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE armor_proto
+[23Dec2026 17:38:40.513] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE armor_partial
+[23Dec2026 17:38:45.015] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE armor_final
+[23Dec2026 17:38:49.537] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE armor_back
+[23Dec2026 17:38:54.015] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE armor_worn
+[23Dec2026 17:38:58.545] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE blade_table
+[23Dec2026 17:39:03.015] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE armor_table
+[23Dec2026 17:39:07.521] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE armor_table_whole
+[23Dec2026 17:39:12.042] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE node_camp
+[23Dec2026 17:39:16.515] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE machines
+[23Dec2026 17:39:21.015] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE mobs
+[23Dec2026 17:39:25.529] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE heroes
+[23Dec2026 17:39:30.061] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE hero_ranks
+[23Dec2026 17:39:34.533] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE cutter_light_armor
+[23Dec2026 17:39:39.033] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE rune_carver_rail
+[23Dec2026 17:39:43.519] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_SCENE blade_hand
+[23Dec2026 17:40:16.543] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] измерение базы: ADEPT_BASE_DIM_OK
+[23Dec2026 17:40:16.543] [Render thread/INFO] [ru.adept.core.AdeptCore/]: [clienttest] ADEPT_CLIENTTEST_OK
+[23Dec2026 17:40:16.552] [CullThread/INFO] [STDOUT/]: [dev.tr7zw.entityculling.CullTask:run:81]: Shutting down culling task!
+[23Dec2026 17:40:16.581] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[23Dec2026 17:40:16.582] [Render thread/INFO] [xaero.map.WorldMap/]: Finalizing world map session...
+[23Dec2026 17:40:16.602] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[23Dec2026 17:40:16.602] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[23Dec2026 17:40:16.613] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[23Dec2026 17:40:16.623] [Thread-7/INFO] [xaero.map.WorldMap/]: World map cleaned normally!
+[23Dec2026 17:40:16.656] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[23Dec2026 17:40:16.656] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[23Dec2026 17:40:16.656] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[23Dec2026 17:40:16.683] [Render thread/INFO] [xaero.map.WorldMap/]: World map session finalized.
+[23Dec2026 17:40:16.683] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Xaero hud session finalized.
+[23Dec2026 17:40:16.750] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[clienttest-1798047427229]'/minecraft:overworld
+[23Dec2026 17:40:16.956] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[clienttest-1798047427229]'/minecraft:the_nether
+[23Dec2026 17:40:16.958] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[clienttest-1798047427229]'/minecraft:the_end
+[23Dec2026 17:40:16.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[clienttest-1798047427229]'/adept_core:base
+[23Dec2026 17:40:16.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (clienttest-1798047427229): All chunks are saved
+[23Dec2026 17:40:16.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[23Dec2026 17:40:16.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[23Dec2026 17:40:16.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (base): All chunks are saved
+[23Dec2026 17:40:16.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[23Dec2026 17:40:17.020] [Render thread/INFO] [ChunkBuilder/]: Stopping worker threads
