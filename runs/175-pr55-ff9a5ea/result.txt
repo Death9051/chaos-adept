@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=claude/focus-needle-sprites pr=55 sha=ff9a5ea2078ab073f83cf8ada2c67f32872c5c7b run=175
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
