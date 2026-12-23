@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=core/slice4-blade pr=47 sha=41c749a7b38123320189cc8aa1c0d2714553dc82 run=151
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
