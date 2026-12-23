@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -180,9 +181,14 @@ public final class WeaponFocuses {
 
     // ---- эффекты ----
 
+    /** Враг для эффектов, которые сами выбирают цель: монстр или моб, который сейчас нападает на игрока. Жители и скот — нет. */
+    public static boolean hostile(LivingEntity e, Player player) {
+        return e instanceof Enemy || e instanceof Mob mob && mob.getTarget() == player;
+    }
+
     private static List<LivingEntity> around(ServerLevel level, Player player, LivingEntity center, double radius) {
         return BladeCombat.enemies(level, player, center.getBoundingBox().inflate(radius)).stream()
-                .filter(e -> e != center && e.distanceToSqr(center) <= radius * radius).toList();
+                .filter(e -> e != center && hostile(e, player) && e.distanceToSqr(center) <= radius * radius).toList();
     }
 
     /** Оглушение не чаще перезарядки на одну цель: иначе быстрый клинок держал бы её вечно. */

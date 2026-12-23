@@ -235,7 +235,7 @@ public final class BladeCombat {
         double resonance = node ? 1.0 + WeaponFocusConfig.NODE_BONUS.get() : 1.0;
         boolean wasMarked = WeaponFocuses.marked(target);
         List<LivingEntity> near = stats.spill() && series >= 2
-                ? enemies(level, player, target.getBoundingBox().inflate(WeaponFocusConfig.SPILL_RADIUS.get())).stream().filter(e -> e != target).toList()
+                ? enemies(level, player, target.getBoundingBox().inflate(WeaponFocusConfig.SPILL_RADIUS.get())).stream().filter(e -> e != target && WeaponFocuses.hostile(e, player)).toList()
                 : List.of();
         boolean fired = false;
         for (int i = 0; i < foci.size(); i++) {

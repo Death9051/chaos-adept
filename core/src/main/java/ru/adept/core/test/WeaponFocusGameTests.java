@@ -211,12 +211,15 @@ public final class WeaponFocusGameTests {
         blade(player, FocusCut.STUN);
         Zombie target = zombie(helper, 1, 2);
         Zombie near = zombie(helper, 2, 3);
+        LivingEntity cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(1, 2, 3));
         hit(player, target, 1);
         helper.assertTrue(target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && !near.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Оглушение цели с первого удара");
         target.removeAllEffects();
         hit(player, target, 1);
         helper.assertTrue(!target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Оглушение без перезарядки");
         helper.assertTrue(near.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "«Перехлёст» не дошёл до соседа");
+        helper.assertTrue(!cow.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "«Перехлёст» задел мирного моба");
+        cow.discard();
         target.discard();
         near.discard();
         helper.succeed();
