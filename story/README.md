@@ -32,7 +32,7 @@
 | `biome_entered` | игрок в биоме с тегом | `biome_tag` |
 | `artifact_pair_chosen` | `ArtifactEvent.PairChosen` | `category`, `variant` |
 | `artifact_prototype_crafted` | `ArtifactEvent.PrototypeCrafted` | `artifact` |
-| `artifact_segment_apex` | `ArtifactEvent.StepUnlocked` с ключом `…/apex` | `key` |
+| `artifact_segment_apex` | `ArtifactEvent.ApexUnlocked` | `artifact`, `segment`, `first` = `game` / `artifact` / `none` |
 | `base_entered` | `BaseEvent.Entered` | — |
 | `node_wave_cleared` | `NodeEvent.WaveCleared` | `level` |
 | `node_player_died` | `NodeEvent.PlayerDied` | `level` |
@@ -65,6 +65,7 @@
 - Появление: первый ритуал — свои реплики по ветке; первый ритуал на новом уровне узлов — веха (реплика и запись на странице «Торговец»); иначе случайное приветствие.
 - Открытие счёта, особые продажи (`trophy`, `pillar_material`), прощание при уходе.
 - Ядра душ: первая сделка ядрами — реплика `soul_core` и условие на странице «Торговец» (`trader/soul_cores`). Первое появление после первой сожжённой души — реплика о котле `cauldron` вместо приветствия (отметка `trader:cauldron`).
+- Первая вершина сегмента: в первое появление после записи `firsts/first_apex` — реплика `apex` вместо приветствия (отметка `trader:apex`), в стримерской ветке ещё `apex.lord`. Если ждёт и котёл, сначала он, вершина — в следующий раз.
 
 ## Реплики героев и жителей
 
