@@ -39,6 +39,15 @@ public class HeavyArmorRenderer extends GeoArmorRenderer<HeavyArmorItem> {
         return ResourceLocation.fromNamespaceAndPath(AdeptCore.MOD_ID, path);
     }
 
+    /**
+     * Не {@code armorCutoutNoCull}: он сдвигает броню к камере, и слой свечения той же формы оказывается за ней —
+     * не проходит по глубине и не виден.
+     */
+    @Override
+    public RenderType getRenderType(HeavyArmorItem animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
+        return RenderType.entityCutoutNoCull(texture);
+    }
+
     private static final class Model extends GeoModel<HeavyArmorItem> {
         @Override
         public ResourceLocation getModelResource(HeavyArmorItem animatable) {

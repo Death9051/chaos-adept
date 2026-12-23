@@ -91,9 +91,9 @@ public class BladeModel extends GaussModel {
         part("emitter", "add1");
         both(Mat.BRASS, 1.6, 32, -0.5, 1, 2, 1);
         part("emitter", "add2");
-        both(Mat.ARC, 1.6, 34, -0.5, 1, 6, 1);
+        both(Mat.FIELD_EDGE, 1.6, 34, -0.5, 1, 6, 1);
         part("emitter", "add3");
-        both(Mat.ARC, 1.6, 40, -0.5, 1, 6, 1);
+        both(Mat.FIELD_EDGE, 1.6, 40, -0.5, 1, 6, 1);
         both(Mat.ARC, 2.6, 36, -0.5, 1, 1, 1);
         both(Mat.ARC, 2.6, 42, -0.5, 1, 1, 1);
         // Вершина «Волна поля»: рога-излучатели по бокам головки.
