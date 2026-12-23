@@ -3,9 +3,13 @@ package ru.adept.story.test;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import ru.adept.core.api.WorldProgress;
+import ru.adept.core.api.event.ArtifactEvent;
 import ru.adept.story.AdeptStory;
 import ru.adept.story.journal.Journal;
 import ru.adept.story.journal.JournalData;
@@ -31,6 +35,16 @@ public final class JournalGameTests {
         MinecraftServer server = helper.getLevel().getServer();
         JournalData.get(server).reset();
         return server;
+    }
+
+    private static com.google.gson.JsonObject lang(GameTestHelper helper) {
+        try (java.io.InputStream in = AdeptStory.class.getResourceAsStream("/assets/adept_story/lang/ru_ru.json")) {
+            helper.assertTrue(in != null, "Нет lang-файла сюжета");
+            return com.google.gson.JsonParser.parseReader(
+                    new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     @GameTest(template = "empty")
@@ -207,14 +221,7 @@ public final class JournalGameTests {
     /** У записей с рабочими триггерами все ключи текста и пометок есть в lang-файле. */
     @GameTest(template = "empty")
     public static void journalKeysInLang(GameTestHelper helper) {
-        com.google.gson.JsonObject lang;
-        try (java.io.InputStream in = AdeptStory.class.getResourceAsStream("/assets/adept_story/lang/ru_ru.json")) {
-            helper.assertTrue(in != null, "Нет lang-файла сюжета");
-            lang = com.google.gson.JsonParser.parseReader(
-                    new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
-        } catch (java.io.IOException e) {
-            throw new IllegalStateException(e);
-        }
+        com.google.gson.JsonObject lang = lang(helper);
         for (JournalDef def : JournalDefs.all()) {
             if (!JournalDefs.SUPPORTED.contains(def.type())) {
                 continue;
@@ -239,6 +246,50 @@ public final class JournalGameTests {
         helper.assertTrue(added.get(0).keys().equals(List.of("adept_story.journal.prologue.seed.public"))
                 && added.get(0).note().equals("adept_story.journal.prologue.seed.note.public"), "Текст зачатка: " + added.get(0));
         helper.assertTrue(Journal.fire(server, "item_obtained", Map.of("item", "adept_core:seed")).isEmpty(), "Запись о зачатке повторилась");
+        helper.succeed();
+    }
+
+    /**
+     * Первая вершина сегмента по настоящим событиям: ядро получает StepUnlocked и само шлёт ApexUnlocked,
+     * сюжет слушает второе. Обычная ступень записи не даёт, вторая вершина её не повторяет.
+     */
+    @GameTest(template = "empty")
+    public static void firstApexEntry(GameTestHelper helper) {
+        MinecraftServer server = reset(helper);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        NeoForge.EVENT_BUS.post(new ArtifactEvent.StepUnlocked(player, "gauss/barrel/0", 1));
+        helper.assertTrue(JournalData.get(server).entries.isEmpty(), "Обычная ступень дала запись");
+        NeoForge.EVENT_BUS.post(new ArtifactEvent.StepUnlocked(player, "gauss/barrel/apex", 1));
+        expectIds(helper, List.copyOf(JournalData.get(server).entries), TraderTalk.FIRST_APEX);
+        helper.assertTrue(JournalData.get(server).entries.get(0).keys()
+                .equals(List.of("adept_story.journal.firsts.first_apex.public")), "Текст первой вершины");
+        NeoForge.EVENT_BUS.post(new ArtifactEvent.StepUnlocked(player, "blade/field/apex", 1));
+        helper.assertTrue(JournalData.get(server).entries.size() == 1, "Запись о первой вершине повторилась");
+        helper.succeed();
+    }
+
+    /** Торговец говорит о первой вершине один раз, после реплики о котле; в стримерской ветке — ещё и о владыке. */
+    @GameTest(template = "empty")
+    public static void traderApexLine(GameTestHelper helper) {
+        MinecraftServer server = reset(helper);
+        WorldProgress progress = WorldProgress.get(server);
+        int oldTier = progress.nodeTier();
+        String key = AdeptStory.MOD_ID + ".trader.apex";
+        try {
+            progress.setNodeTier(server, 1);
+            Journal.fire(server, "artifact_segment_apex", Map.of("artifact", "gauss", "segment", "barrel", "first", "game"));
+            Journal.fire(server, "soul_burned", Map.of("strength", "normal"));
+            helper.assertTrue(TraderTalk.arrivalLines(server, false).equals(List.of(AdeptStory.MOD_ID + ".trader.cauldron")),
+                    "Сначала реплика о котле");
+            List<String> lines = TraderTalk.arrivalLines(server, false);
+            helper.assertTrue(lines.equals(List.of(key)), "Реплика о вершине: " + lines);
+            helper.assertTrue(TraderTalk.arrivalLines(server, false).get(0).contains(".greet."), "Реплика о вершине повторилась");
+        } finally {
+            progress.setNodeTier(server, oldTier);
+        }
+        helper.assertTrue(TraderTalk.apexLines("streamer").equals(List.of(key, key + ".lord")), "Стримерская ветка");
+        com.google.gson.JsonObject lang = lang(helper);
+        helper.assertTrue(lang.has(key) && lang.has(key + ".lord"), "Нет строк торговца о вершине в lang");
         helper.succeed();
     }
 
