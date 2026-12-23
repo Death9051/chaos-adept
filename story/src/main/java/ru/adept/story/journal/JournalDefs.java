@@ -28,7 +28,7 @@ public final class JournalDefs extends SimpleJsonResourceReloadListener {
             "trader_account_opened", "ritual_done", "node_level_reached",
             "threat_raised", "node_tier_changed", "raid_won", "village_ruins_entered", "npc_met",
             "soul_burned", "soul_core_obtained", "trader_deal",
-            "rune_engraved", "rune_erased", "focus_cut", "focus_cracked", "shield_broken");
+            "rune_engraved", "rune_erased", "focus_cut", "focus_cracked", "focus_resonance", "shield_broken");
 
     private static volatile Map<String, JournalDef> defs = Map.of();
 

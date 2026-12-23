@@ -10,6 +10,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import ru.adept.core.api.WorldProgress;
 import ru.adept.core.api.event.ArtifactEvent;
+import ru.adept.core.api.event.ResonanceEvent;
 import ru.adept.story.AdeptStory;
 import ru.adept.story.journal.Journal;
 import ru.adept.story.journal.JournalData;
@@ -290,6 +291,25 @@ public final class JournalGameTests {
         helper.assertTrue(TraderTalk.apexLines("streamer").equals(List.of(key, key + ".lord")), "Стримерская ветка");
         com.google.gson.JsonObject lang = lang(helper);
         helper.assertTrue(lang.has(key) && lang.has(key + ".lord"), "Нет строк торговца о вершине в lang");
+        helper.succeed();
+    }
+
+    /** Первый резонанс по событию ядра: одна запись с пометкой, второй резонанс и второй игрок её не повторяют. */
+    @GameTest(template = "empty")
+    public static void firstResonanceEntry(GameTestHelper helper) {
+        MinecraftServer server = reset(helper);
+        String key = "adept_story.journal.firsts.first_resonance.";
+        NeoForge.EVENT_BUS.post(new ResonanceEvent(helper.makeMockPlayer(GameType.SURVIVAL), "verdict", true));
+        List<EntryView> entries = List.copyOf(JournalData.get(server).entries);
+        expectIds(helper, entries, "firsts/first_resonance");
+        helper.assertTrue(entries.get(0).keys().equals(List.of(key + "public"))
+                && entries.get(0).note().equals(key + "note.public"), "Текст первого резонанса: " + entries.get(0));
+        NeoForge.EVENT_BUS.post(new ResonanceEvent(helper.makeMockPlayer(GameType.SURVIVAL), "leech", false));
+        NeoForge.EVENT_BUS.post(new ResonanceEvent(helper.makeMockPlayer(GameType.SURVIVAL), "verdict", true));
+        helper.assertTrue(JournalData.get(server).entries.size() == 1, "Запись о первом резонансе повторилась");
+        JournalDef def = JournalDefs.get("firsts/first_resonance");
+        helper.assertTrue(def.keysFor("streamer").equals(List.of(key + "streamer"))
+                && def.noteFor("streamer").equals(key + "note.streamer"), "Стримерская ветка первого резонанса");
         helper.succeed();
     }
 
