@@ -21,6 +21,7 @@ LOG="$RUN_DIR/logs/latest.log"
 DISPLAY_NUM=${DISPLAY_NUM:-:99}
 SHOT_EVERY=${SHOT_EVERY:-5}
 TICK_EVERY=15
+# Лимит служебных снимков (tick, world, world-enter); сцены ADEPT_SCENE снимаются всегда.
 MAX_SHOTS=${MAX_SHOTS:-30}
 TIMEOUT=${TIMEOUT:-20m}
 # Если меню не открылось за это время — игра застряла (экран ошибки модов и т. п.).
@@ -35,14 +36,19 @@ export DISPLAY=$DISPLAY_NUM
 sleep 2
 
 shot_count=0
+extra_count=0
 shot() {
   # $1 — имя снимка без номера. Снимаем только окно игры.
-  [ "$shot_count" -ge "$MAX_SHOTS" ] && return
+  case "$1" in
+    scene-*) ;;
+    *) [ "$extra_count" -ge "$MAX_SHOTS" ] && return ;;
+  esac
   local win
   win=$(xdotool search --name 'Minecraft' 2>/dev/null | head -n1 || true)
   # Окна игры ещё нет — снимать нечего (был бы чёрный кадр).
   [ -z "$win" ] && return
   shot_count=$((shot_count + 1))
+  case "$1" in scene-*) ;; *) extra_count=$((extra_count + 1)) ;; esac
   local file
   file=$(printf '%s/%02d-%s.jpg' "$SHOTS" "$shot_count" "$1")
   import -window "$win" -quality 85 "$file" 2>/dev/null || import -window root -quality 85 "$file" 2>/dev/null
