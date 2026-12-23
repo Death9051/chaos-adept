@@ -270,6 +270,7 @@ public class HeroEntity extends Monster implements RangedAttackMob {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (heroClass == HeroClass.WARRIOR && getOffhandItem().is(Items.SHIELD)
+                && !ru.adept.core.artifact.BladeCombat.ignoresShield(source)
                 && MobArcs.isFromFront(this, source, BalanceConfig.HERO_SHIELD_ARC.get())) {
             playSound(SoundEvents.SHIELD_BLOCK, 1.0f, 1.0f);
             return false;

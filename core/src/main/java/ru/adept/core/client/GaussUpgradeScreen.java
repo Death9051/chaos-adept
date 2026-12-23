@@ -779,9 +779,10 @@ public class GaussUpgradeScreen extends Screen {
         State st = state(current);
         g.drawString(font, upper(Component.translatable("adept_core.gauss_table.card." + st.name().toLowerCase(Locale.ROOT))),
                 x, c[1] + 5, LORE, false);
-        // У гаусс-пушки действуют все ступени и вершины; у клинка и брони — пока только первые ступени «Кромки» и «Бастиона».
-        boolean works = subject == Subject.GAUSS || node.step() == 1
-                && (TableActions.BLADE_EDGE.equals(node.key()) || TableActions.HEAVY_BASTION.equals(node.key()));
+        // Гаусс-пушка действует целиком. У клинка без фокусов оружия ничего не делают гнездо фокуса и вершина контура, у брони — всё, кроме «Бастиона» I.
+        boolean works = subject == Subject.GAUSS
+                || subject == Subject.BLADE && node.segment() != Segment.BLADE_FOCUS && !node.key().equals(Segment.BLADE_CONTOUR.apexKey())
+                || node.step() == 1 && TableActions.HEAVY_BASTION.equals(node.key());
         if (!works) {
             Component pending = Component.translatable("adept_core.gauss_table.pending");
             if (font.width(pending) < inner - 110) {

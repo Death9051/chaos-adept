@@ -343,7 +343,9 @@ public final class TableActions {
             return Result.NOT_ENOUGH;
         }
         cost.pay(player);
-        give(player, new ItemStack(ModItems.ENERGY_BLADE.get()));
+        ItemStack blade = new ItemStack(ModItems.ENERGY_BLADE.get());
+        ru.adept.core.artifact.EnergyBladeItem.fill(blade);
+        give(player, blade);
         boolean first = p.step(BLADE_BUILT) == 0;
         if (first) {
             player.setData(ModRegistries.ARTIFACT_PROGRESS, p.withStep(BLADE_BUILT, 1));

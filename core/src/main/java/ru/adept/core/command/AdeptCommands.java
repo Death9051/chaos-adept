@@ -78,7 +78,8 @@ public final class AdeptCommands {
                 .then(RuneCommands.rail())
                 .then(RuneCommands.carver())
                 .then(seed())
-                .then(GaussCommands.gauss()));
+                .then(GaussCommands.gauss())
+                .then(BladeCommands.blade()));
     }
 
     // /adept flag get|set|remove <key> [value]

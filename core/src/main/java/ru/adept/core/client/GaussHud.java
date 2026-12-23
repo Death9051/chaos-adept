@@ -100,7 +100,7 @@ public final class GaussHud {
     }
 
     /** Шкала 0–1 высотой 6; {@code mark} — отметка предела (доля ширины) или -1. */
-    private static void bar(GuiGraphics g, int x, int y, int width, double value, int color, double mark) {
+    static void bar(GuiGraphics g, int x, int y, int width, double value, int color, double mark) {
         g.fill(x, y, x + width, y + 6, EMPTY);
         int filled = (int) Math.round(width * Math.max(0.0, Math.min(1.0, value)));
         g.fill(x, y, x + filled, y + 6, color);
@@ -111,7 +111,7 @@ public final class GaussHud {
         }
     }
 
-    private static void bolt(GuiGraphics g, int x, int y, int color) {
+    static void bolt(GuiGraphics g, int x, int y, int color) {
         g.fill(x + 3, y, x + 5, y + 1, color);
         g.fill(x + 2, y + 1, x + 4, y + 2, color);
         g.fill(x + 1, y + 2, x + 5, y + 3, color);

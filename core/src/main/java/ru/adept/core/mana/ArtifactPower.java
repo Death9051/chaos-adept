@@ -58,6 +58,14 @@ public final class ArtifactPower {
                 out.add(new Consumer(stack, Resource.ELECTRICITY, () -> GaussGunItem.charge(stack),
                         v -> GaussGunItem.setCharge(stack, v), GaussGunItem.capacity(stack)));
             }
+            if (stack.getItem() instanceof ru.adept.core.artifact.EnergyBladeItem) {
+                // Клинок гибридный: берёт из накопителя оба ресурса.
+                ru.adept.core.artifact.BladeStats stats = ru.adept.core.artifact.EnergyBladeItem.stats(stack);
+                out.add(new Consumer(stack, Resource.ELECTRICITY, () -> ru.adept.core.artifact.EnergyBladeItem.charge(stack),
+                        v -> ru.adept.core.artifact.EnergyBladeItem.setCharge(stack, v), stats.capacity()));
+                out.add(new Consumer(stack, Resource.MANA, () -> ru.adept.core.artifact.EnergyBladeItem.mana(stack),
+                        v -> ru.adept.core.artifact.EnergyBladeItem.setMana(stack, v), stats.manaCapacity()));
+            }
             if (stack.getItem() instanceof ru.adept.core.artifact.RailGunItem) {
                 out.add(new Consumer(stack, Resource.ELECTRICITY, () -> ru.adept.core.artifact.RailGunItem.charge(stack),
                         v -> ru.adept.core.artifact.RailGunItem.setCharge(stack, v), ru.adept.core.artifact.RailGunItem.capacity()));

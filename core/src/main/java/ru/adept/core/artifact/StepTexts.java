@@ -33,10 +33,7 @@ public final class StepTexts {
         }
     }
 
-    private static final List<Step> STEPS = concat(GaussTexts.steps(), List.of(
-            new Step(TableActions.BLADE_EDGE, 1, () -> new Object[]{
-                    format(BalanceConfig.BLADE_EDGE_DAMAGE_PER_STEP.get()),
-                    format(BalanceConfig.BLADE_BASE_DAMAGE.get() + BalanceConfig.BLADE_EDGE_DAMAGE_PER_STEP.get())}),
+    private static final List<Step> STEPS = concat(concat(GaussTexts.steps(), BladeTexts.steps()), List.of(
             new Step(TableActions.HEAVY_BASTION, 1, () -> new Object[]{
                     format(100 * (BalanceConfig.HEAVY_PLATE_ABSORB.get() + BalanceConfig.HEAVY_BASTION_PER_STEP.get())),
                     format(100 * BalanceConfig.HEAVY_PLATE_ABSORB.get())}),
