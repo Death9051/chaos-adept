@@ -10,7 +10,7 @@
 
 ## Текущая работа
 
-Срез 5 «рельса и молот» (вторые половины пар оружия целиком), [docs/slice-5.md](docs/slice-5.md): состав согласован, работа не начата. Срезы 1–4 закрыты, в игре не проверены: [docs/slice-1.md](docs/slice-1.md), [docs/slice-2.md](docs/slice-2.md), [docs/slice-3.md](docs/slice-3.md), [docs/slice-4.md](docs/slice-4.md).
+Срез 5 «рельса и молот» (вторые половины пар оружия целиком), [docs/slice-5.md](docs/slice-5.md): в работе, первой идёт рельса. Срезы 1–4 закрыты, в игре не проверены: [docs/slice-1.md](docs/slice-1.md), [docs/slice-2.md](docs/slice-2.md), [docs/slice-3.md](docs/slice-3.md), [docs/slice-4.md](docs/slice-4.md).
 
 ## Документы
 
