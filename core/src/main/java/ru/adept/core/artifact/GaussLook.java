@@ -115,6 +115,10 @@ public final class GaussLook {
     /** Сегменты по номеру артефакта. */
     public static final Segment[][] TREES = {SEGMENTS, BLADE, HEAVY};
     public static final String TAG = "look";
+    /**
+     * Метка в имени костей подкладки прототипа тяжёлой брони: на игроке части держит тело, а у предмета в слоте — подкладка.
+     */
+    public static final String LINING = "_item";
 
     private GaussLook() {
     }

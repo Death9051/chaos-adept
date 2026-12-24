@@ -1257,6 +1257,10 @@ public class GaussModel {
 
     /** Могут ли две кости быть видны одновременно: разные варианты основы одного сегмента — нет. */
     static boolean together(String a, String b) {
+        // Подкладка прототипа брони видна только вместе с основой 0.
+        if (a.contains("_item") && b.matches(".*_base[123].*") || b.contains("_item") && a.matches(".*_base[123].*")) {
+            return false;
+        }
         if (a.contains("_crystal") && b.contains("_crystal") && !a.equals(b) && a.charAt(13) == b.charAt(13)) {
             return false;
         }

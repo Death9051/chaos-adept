@@ -72,7 +72,7 @@ public class HeavyArmorRenderer extends GeoArmorRenderer<HeavyArmorItem> {
                                   int packedLight, int packedOverlay, int colour) {
         ItemStack stack = getCurrentStack();
         int look = stack == null ? 0 : stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).getUnsafe().getInt(GaussLook.TAG);
-        if (!GaussLook.visible(GaussLook.HEAVY, look, bone.getName())) {
+        if (!GaussLook.visible(GaussLook.HEAVY, look, bone.getName()) || bone.getName().contains(GaussLook.LINING)) {
             return;
         }
         super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick,

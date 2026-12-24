@@ -39,6 +39,13 @@ public class ArtifactItemRenderer<T extends Item & GeoAnimatable> extends GeoIte
     private final Segment[] segments;
     /** Сегмент в фокусе текущей отрисовки: -1 — нет. */
     private int focus = -1;
+    /** Облик текущей отрисовки. */
+    private int look;
+    /**
+     * Модель общая с надетой бронёй: кости у неё одни на все рендеры. Прятать их здесь нельзя — пропали бы и на игроке,
+     * поэтому лишние пропускаются при обходе, а поза, оставшаяся от игрока, сбрасывается.
+     */
+    private final boolean shared;
 
     /**
      * @param geo        путь модели внутри {@code geo/}, например {@code item/gauss_gun}
@@ -49,6 +56,7 @@ public class ArtifactItemRenderer<T extends Item & GeoAnimatable> extends GeoIte
         super(new Model<>(id("geo/" + geo + ".geo.json"), id("textures/artifact/" + texture + ".png"),
                 id("animations/item/" + animation + ".animation.json")));
         this.segments = segments;
+        this.shared = geo.startsWith("armor/");
         addRenderLayer(new GlowLayer<>(this, id("textures/artifact/" + texture + "_glowmask.png")));
     }
 
@@ -92,17 +100,22 @@ public class ArtifactItemRenderer<T extends Item & GeoAnimatable> extends GeoIte
         }
         ItemStack stack = getCurrentItemStack();
         CompoundTag tag = stack == null ? new CompoundTag() : stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).getUnsafe();
-        int look = tag.getInt(GaussLook.TAG);
+        look = tag.getInt(GaussLook.TAG);
         focus = tag.getInt(FOCUS_TAG) - 1;
         for (GeoBone bone : model.topLevelBones()) {
-            applyLook(bone, look);
+            applyLook(bone);
         }
     }
 
-    private void applyLook(GeoBone bone, int look) {
-        bone.setHidden(!GaussLook.visible(segments, look, bone.getName()));
+    /** Видна ли кость при облике предмета; подкладка брони (см. {@link GaussLook#LINING}) — только у частей в слоте. */
+    protected boolean visible(int look, String bone) {
+        return GaussLook.visible(segments, look, bone) && !bone.contains(GaussLook.LINING);
+    }
+
+    private void applyLook(GeoBone bone) {
+        bone.setHidden(!shared && !visible(look, bone.getName()));
         for (GeoBone child : bone.getChildBones()) {
-            applyLook(child, look);
+            applyLook(child);
         }
     }
 
@@ -110,6 +123,15 @@ public class ArtifactItemRenderer<T extends Item & GeoAnimatable> extends GeoIte
     public void renderRecursively(PoseStack poseStack, T animatable, GeoBone bone, RenderType renderType,
                                   MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick,
                                   int packedLight, int packedOverlay, int colour) {
+        if (shared) {
+            if (!visible(look, bone.getName())) {
+                return;
+            }
+            if (bone.getParent() == null) {
+                bone.updateRotation(0, 0, 0);
+                bone.updatePosition(0, 0, 0);
+            }
+        }
         int tint = colour;
         if (focus >= 0) {
             Segment segment = GaussLook.segmentOf(segments, bone.getName());

@@ -51,7 +51,7 @@ public class ComponentSprites {
             new Family("actuator", "both", BR_ST_TI), new Family("spring", "both", BR_ST_TI),
             new Family("lens", "both", GEMS), new Family("sensor", "both", BR_DU_TI),
             new Family("emitter", "both", CU_AG_EL), new Family("mana_circuit", "magic", CU_AG_EL),
-            new Family("matrix", "magic", GEMS), new Family("control_board", "both", CU_AG_EL));
+            new Family("matrix", "magic", GEMS), new Family("control_board", "both", CU_AG_EL), new Family("armor_panel", "tech", BR_ST_TI));
 
     // Материалы: тона 1–5 и контур
     static final Map<String, int[]> MATERIALS = Map.of(
