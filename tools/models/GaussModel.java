@@ -42,6 +42,8 @@ public class GaussModel {
     static final int[] MANA = {0xE6F6FF, 0x7CC4FF, 0x2F8CFF, 0x153F9E};
     static final int[] ARC = {0xF2FFFF, 0xAAF5F0, 0x62DCDA, 0x32AAB4};
     static final int[] RED = {0xFF9A86, 0xF03A2C, 0x8E1418};
+    static final int[] CREAM = {0xFFF8E2, 0xF4E6C2, 0xDCC898, 0xB09A6E, 0x7C6A4A};
+    static final int[] FLAME = {0xFFF6B8, 0xFFCF4A, 0xFF9420, 0xD8501A};
     static final int[] BOARD = {0x2F6B4C, 0x1F4A36};
 
     enum Face { UP, DOWN, EAST, NORTH, WEST, SOUTH }
@@ -96,7 +98,13 @@ public class GaussModel {
         /** Манекен для предпросмотра брони, в модель не попадает. */
         DUMMY,
         /** Тёмное стекло забрала: блик наискось, светится только нижняя кромка. */
-        GLASS
+        GLASS,
+        /** Светлая эмаль циферблата. */
+        ENAMEL,
+        /** Пламя: светится целиком, к верху краснее. */
+        FLAME,
+        /** Колбы с маной и с электролитом: жидкость светится, над ней пустое стекло. */
+        FLASK_MANA, FLASK_RED
     }
 
     static final class Cube {
@@ -179,6 +187,11 @@ public class GaussModel {
      * заклёпки в углах крупных граней и редкая потёртость. Включает генератор брони.
      */
     static boolean PLATES = false;
+    /** Светлая раскраска малых артефактов: металл на тон светлее, обводка граней мягкая — в слоте она дробила форму. */
+    static boolean LIGHT = false;
+
+    /** Размер предмета в руке от первого лица, в пикселях: один у артефактов и частей брони, крупнее закрывает угол экрана. */
+    static final double FIRST_PERSON = 6.5;
 
     static String cur;
 
@@ -608,7 +621,7 @@ public class GaussModel {
                 case NORTH -> turn(q, 0, 0, -1, false);
                 case SOUTH -> turn(q, 0, 0, 1, false);
             };
-            base = n[1] > 0.9 ? 1 : n[1] > -0.3 ? 2 : n[1] > -0.9 ? 3 : 4;
+            base = LIGHT && Math.abs(n[2]) > 0.7 ? FRONT_TONE : n[1] > 0.9 ? 1 : n[1] > -0.3 ? 2 : n[1] > -0.9 ? 3 : 4;
         }
         // Место на грани: a — по горизонтали, b — по вертикали.
         int a, b, A, B;
@@ -625,6 +638,19 @@ public class GaussModel {
         boolean midA = A % 2 == 1 ? a == A / 2 : (a == A / 2 || a == A / 2 - 1);
         boolean midB = B % 2 == 1 ? b == B / 2 : (b == B / 2 || b == B / 2 - 1);
         glow[0] = false;
+        if (LIGHT) {
+            int[] metal = switch (q.mat) {
+                case GUNMETAL -> GUNMETAL;
+                case STEEL -> STEEL;
+                case BRASS -> BRASS;
+                case COPPER -> COPPER;
+                default -> null;
+            };
+            if (metal != null) {
+                int up = f == Face.UP || q.mat == Mat.GUNMETAL || q.mat == Mat.BRASS ? base - 1 : base;
+                return edge ? mix(tone(metal, up), tone(metal, up + 1), 0.45) : tone(metal, up);
+            }
+        }
         switch (q.mat) {
             case GUNMETAL:
                 return PLATES ? plate(q, GUNMETAL, base, side, a, b, A, B) : tone(GUNMETAL, t);
@@ -721,6 +747,19 @@ public class GaussModel {
                     return ARC[2];
                 }
                 return a + b == B || a + b == B + 1 ? 0x4F7C96 : b >= B / 2 ? 0x24384A : 0x182634;
+            case ENAMEL:
+                return tone(CREAM, base);
+            case FLAME:
+                glow[0] = true;
+                return FLAME[f == Face.UP ? 2 : b * 3 >= B * 2 ? 2 : b * 3 >= B ? 1 : 0];
+            case FLASK_MANA, FLASK_RED: {
+                if (f == Face.UP || b >= B * 4 / 5) {
+                    return b == B - 1 ? 0xE4F0F4 : 0xBCD2DC;
+                }
+                glow[0] = true;
+                int[] fluid = q.mat == Mat.FLASK_MANA ? new int[]{MANA[0], MANA[1], MANA[2]} : new int[]{0xFFC2B0, 0xFF6A54, RED[1]};
+                return fluid[b == B * 4 / 5 - 1 ? 0 : b >= B / 2 ? 1 : 2];
+            }
             case DUMMY:
                 return f == Face.UP ? 0x6A6E7C : f == Face.DOWN ? 0x3A3D48 : side && (f == Face.EAST || f == Face.WEST) ? 0x555966 : 0x4A4E5A;
             case FIELD:

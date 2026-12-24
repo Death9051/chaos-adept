@@ -16,7 +16,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Генератор спрайтов остальных предметов 16×16 и их моделей: литьё, грубые детали, узлы, души, артефакты, трофеи,
+ * Генератор спрайтов остальных предметов 16×16 и их моделей: литьё, грубые детали, узлы, души, трофеи,
  * значок лёгкой брони. Карты — items.txt, правила — docs/context/models.md, «Спрайты предметов».
  * Палитры общие: материалы из ComponentSprites, кристаллы и металлы из FocusSprites, недостающие — в EXTRA.
  *
@@ -28,7 +28,6 @@ import java.util.regex.Pattern;
  *   q s t u v x то же у палитры B;  d e f g h i — у палитры E
  *   остальное   как в ComponentSprites: K k j o — сталь, W M m n R — мана, C c D — красный, w — блик
  *   .           пусто
- * Карты «auto» (временные значки артефактов): A B E F G — области палитр, грани и контур считаются по форме.
  */
 public class ItemSprites {
     static final int N = 16;
@@ -55,12 +54,11 @@ public class ItemSprites {
         GROUPS.put("Грубые детали", List.of("crude_wiring", "crude_coil", "crude_emitter", "crude_mana_circuit"));
         GROUPS.put("Узлы", List.of("node_shard", "node_cluster_1", "node_cluster_2", "node_cluster_3", "node_cluster_4", "node_cluster_5"));
         GROUPS.put("Души", List.of("soul_core", "glass_soul_vessel", "quartz_soul_vessel"));
-        GROUPS.put("Артефакты", List.of("key", "resonator", "accumulator", "soul_cauldron", "camp"));
         GROUPS.put("Трофеи", List.of("commander_order", "hero_banner", "hero_emblem"));
         GROUPS.put("Броня", List.of("light_chestplate"));
     }
 
-    record Sprite(char[][] map, Map<Character, int[]> palettes, boolean auto) {
+    record Sprite(char[][] map, Map<Character, int[]> palettes) {
     }
 
     static List<String> metals(String suffix) {
@@ -95,17 +93,16 @@ public class ItemSprites {
                 if (rows.size() != N) {
                     throw new IllegalStateException(head + ": строк " + rows.size());
                 }
-                boolean auto = head.startsWith("auto ");
-                String[] t = (auto ? head.substring(5) : head).split("\\s+");
+                String[] t = head.split("\\s+");
                 char[][] map = FocusSprites.grid(rows.toArray(String[]::new));
                 Map<Character, int[]> palettes = new LinkedHashMap<>();
                 for (int i = 1; i < t.length; i++) {
                     palettes.put(t[i].charAt(0), palette(t[i].substring(2)));
                 }
                 if (t[0].startsWith("*")) {
-                    FocusSprites.METALS.forEach((metal, tones) -> out.put(metal + t[0].substring(1), new Sprite(map, Map.of('A', tones), false)));
+                    FocusSprites.METALS.forEach((metal, tones) -> out.put(metal + t[0].substring(1), new Sprite(map, Map.of('A', tones))));
                 } else {
-                    out.put(t[0], new Sprite(map, palettes, auto));
+                    out.put(t[0], new Sprite(map, palettes));
                 }
             }
             head = line.substring(2).strip();
@@ -114,23 +111,10 @@ public class ItemSprites {
         return out;
     }
 
-    static char at(char[][] c, int x, int y) {
-        return x >= 0 && y >= 0 && x < N && y < N ? c[y][x] : '.';
-    }
-
-    static boolean region(char ch) {
-        return "ABEFG".indexOf(ch) >= 0;
-    }
-
-    /** Палитра области или ручного тона; null — общий символ стали, маны, красного. */
-    static int[] tones(Sprite s, char ch) {
-        return region(ch) ? s.palettes.get(ch) : ch >= '1' && ch <= '5' ? s.palettes.get('A') : "qstuv".indexOf(ch) >= 0 ? s.palettes.get('B') : null;
-    }
-
     static final String TONES = "12345Oqstuvxdefghi", OWNERS = "ABE";
 
     /** Рисованная вручную карта: контур уже в ней, как у компонентов. */
-    static BufferedImage drawn(Sprite s) {
+    static BufferedImage render(Sprite s) {
         BufferedImage img = new BufferedImage(N, N, BufferedImage.TYPE_INT_ARGB);
         for (int y = 0; y < N; y++) {
             for (int x = 0; x < N; x++) {
@@ -142,77 +126,6 @@ public class ItemSprites {
             }
         }
         return img;
-    }
-
-    static BufferedImage render(Sprite s) {
-        if (!s.auto) {
-            return drawn(s);
-        }
-        char[][] c = s.map;
-        Map<Character, double[]> centers = new LinkedHashMap<>();
-        for (int y = 0; y < N; y++) {
-            for (int x = 0; x < N; x++) {
-                double[] m = centers.computeIfAbsent(c[y][x], k -> new double[3]);
-                m[0] += x;
-                m[1] += y;
-                m[2]++;
-            }
-        }
-        BufferedImage img = new BufferedImage(N, N, BufferedImage.TYPE_INT_ARGB);
-        for (int y = 0; y < N; y++) {
-            for (int x = 0; x < N; x++) {
-                char ch = c[y][x];
-                int rgb;
-                if (region(ch)) {
-                    int nx = 0, ny = 0;
-                    for (int dy = -1; dy <= 1; dy++) {
-                        for (int dx = -1; dx <= 1; dx++) {
-                            char o = at(c, x + dx, y + dy);
-                            // Ручные тона той же палитры — часть той же детали, кромки между ними нет.
-                            if (o != ch && !(ch == 'A' && o >= '1' && o <= '5') && !(ch == 'B' && "qstuv".indexOf(o) >= 0)) {
-                                nx += dx;
-                                ny += dy;
-                            }
-                        }
-                    }
-                    int dot = -(nx + ny), tone;
-                    if (nx == 0 && ny == 0) {
-                        double[] m = centers.get(ch);
-                        double diag = x - m[0] / m[2] + y - m[1] / m[2];
-                        tone = diag < -1.5 ? 1 : diag < 2.5 ? 2 : 3;
-                    } else {
-                        tone = dot >= 3 ? 0 : dot > 0 ? 1 : dot > -3 ? 3 : 4;
-                    }
-                    rgb = tones(s, ch)[tone];
-                } else if (ch >= '1' && ch <= '5') {
-                    rgb = tones(s, ch)[ch - '1'];
-                } else if ("qstuv".indexOf(ch) >= 0) {
-                    rgb = tones(s, ch)["qstuv".indexOf(ch)];
-                } else if (ch != '.') {
-                    rgb = ComponentSprites.color(ch, null, false);
-                } else {
-                    rgb = -1;
-                    for (int[] d : new int[][]{{0, -1}, {-1, 0}, {1, 0}, {0, 1}}) {
-                        char o = at(c, x + d[0], y + d[1]);
-                        if (o != '.') {
-                            int edge = edge(s, o);
-                            rgb = rgb == -1 || FocusSprites.luma(edge) < FocusSprites.luma(rgb) ? edge : rgb;
-                        }
-                    }
-                    if (rgb == -1) {
-                        continue;
-                    }
-                }
-                img.setRGB(x, y, 0xFF000000 | rgb);
-            }
-        }
-        return img;
-    }
-
-    static int edge(Sprite s, char ch) {
-        int[] own = tones(s, ch);
-        return own != null ? own[5] : "WMmnRr".indexOf(ch) >= 0 ? FocusSprites.CRYSTALS.get("node")[5]
-                : "CcD".indexOf(ch) >= 0 ? 0x4A0A0E : ComponentSprites.GUN[3];
     }
 
     public static void main(String[] args) throws IOException {

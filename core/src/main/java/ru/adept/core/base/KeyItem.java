@@ -4,15 +4,15 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import ru.adept.core.artifact.ArtifactModelItem;
 import ru.adept.core.config.BalanceConfig;
 
 /** Ключ к базе: из мира — на базу (запоминая место), с базы — обратно в точку последнего выхода. */
-public class KeyItem extends Item {
+public class KeyItem extends ArtifactModelItem {
     public KeyItem(Properties properties) {
-        super(properties);
+        super("key", properties);
     }
 
     @Override

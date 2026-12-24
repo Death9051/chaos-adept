@@ -35,6 +35,9 @@ final class GaussScenes {
     private static final String[] ARMOR = {"heavy_helmet", "heavy_chestplate", "heavy_leggings"};
     private static final String[] ARMOR_SLOTS = {"armor.head", "armor.chest", "armor.legs"};
 
+    private static final String[] ARTIFACTS = {"key", "resonator", "accumulator", "soul_cauldron", "camp"};
+    private static final String HAND = "artifact_hand_";
+
     private GaussScenes() {
     }
 
@@ -53,6 +56,10 @@ final class GaussScenes {
         MinecraftServer server = mc.getSingleplayerServer();
         if (scene.startsWith(ANIM)) {
             startAnimation(mc, server, scene, o);
+            return;
+        }
+        if (scene.startsWith("artifact_")) {
+            startArtifacts(mc, server, scene, o);
             return;
         }
         switch (scene) {
@@ -177,6 +184,34 @@ final class GaussScenes {
         return scene.substring(ANIM.length(), scene.lastIndexOf('_'));
     }
 
+    /** Одиночные артефакты: в слотах инвентаря, в руке от первого и третьего лица, на земле. */
+    private static void startArtifacts(Minecraft mc, MinecraftServer server, String scene, BlockPos o) {
+        run(server, "kill @e[tag=gauss_show]");
+        run(server, "clear @p");
+        if (mc.player != null) {
+            mc.player.getInventory().selected = 0;
+        }
+        if (scene.equals("artifact_slots")) {
+            run(server, "gamemode survival @p");
+            for (int i = 0; i < ARTIFACTS.length; i++) {
+                run(server, "item replace entity @p inventory." + (i + 9) + " with adept_core:" + ARTIFACTS[i]);
+                run(server, "item replace entity @p hotbar." + (i + 2) + " with adept_core:" + ARTIFACTS[i]);
+            }
+            return;
+        }
+        boolean third = scene.equals("artifact_third");
+        run(server, "item replace entity @p hotbar.0 with adept_core:" + (third ? "resonator" : scene.substring(HAND.length())));
+        if (third) {
+            run(server, "item replace entity @p weapon.offhand with adept_core:soul_cauldron");
+        }
+        for (int i = 0; i < ARTIFACTS.length; i++) {
+            run(server, String.format(Locale.ROOT, "summon minecraft:item %.1f %.1f %.1f {NoGravity:1b,PickupDelay:32767,Age:-32768,"
+                            + "Tags:[\"gauss_show\"],Item:{id:\"adept_core:%s\",count:1}}",
+                    o.getX() + 24.5 - i, o.getY() + 0.9, o.getZ() + (third ? 1.5 : 4.5), ARTIFACTS[i]));
+        }
+        mc.options.setCameraType(third ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
+    }
+
     private static void startAnimation(Minecraft mc, MinecraftServer server, String scene, BlockPos o) {
         run(server, "kill @e[tag=gauss_show]");
         // Без вершин у пятого удара нет волны — виден он сам.
@@ -197,7 +232,7 @@ final class GaussScenes {
      */
     static void tick(Minecraft mc, String scene, int ticks) {
         // Инвентарь открывается, когда клиент уже знает о режиме выживания: иначе откроется окно творческого.
-        if (scene.startsWith("armor_slots") && ticks == 15 && mc.player != null) {
+        if ((scene.startsWith("armor_slots") || scene.equals("artifact_slots")) && ticks == 15 && mc.player != null) {
             mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
         }
         if (!scene.startsWith(ANIM) || mc.player == null || mc.getSingleplayerServer() == null) {
@@ -242,6 +277,15 @@ final class GaussScenes {
             BladeAnimController.hold = -1;
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             run(server, "kill @e[tag=gauss_show]");
+            run(server, "item replace entity @p hotbar.0 with adept_core:energy_blade");
+            return;
+        }
+        if (scene.startsWith("artifact_")) {
+            mc.setScreen(null);
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            run(server, "kill @e[tag=gauss_show]");
+            run(server, "clear @p");
+            run(server, "gamemode creative @p");
             run(server, "item replace entity @p hotbar.0 with adept_core:energy_blade");
             return;
         }

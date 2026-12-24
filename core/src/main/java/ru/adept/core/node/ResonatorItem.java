@@ -8,9 +8,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import ru.adept.core.artifact.ArtifactModelItem;
 import ru.adept.core.config.BalanceConfig;
 
 import java.util.Optional;
@@ -19,11 +19,11 @@ import java.util.Optional;
  * Резонатор: ищет ближайший незачищенный узел и сообщает уровень, расстояние и направление.
  * В срезе 1 — без прокачки (антенна и анализ придут позже).
  */
-public class ResonatorItem extends Item {
+public class ResonatorItem extends ArtifactModelItem {
     private static final String[] DIRECTIONS = {"south", "southwest", "west", "northwest", "north", "northeast", "east", "southeast"};
 
     public ResonatorItem(Properties properties) {
-        super(properties);
+        super("resonator", properties);
     }
 
     @Override

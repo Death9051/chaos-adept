@@ -7,7 +7,7 @@
     "fixed": {"rotation": [0, 180, 0], "translation": [0.00, -32.14, 0.00], "scale": [1.132, 1.132, 1.132]},
     "thirdperson_righthand": {"rotation": [0, 180, 0], "translation": [0.00, -19.75, 1.00], "scale": [0.783, 0.783, 0.783]},
     "thirdperson_lefthand": {"rotation": [0, 180, 0], "translation": [0.00, -19.75, 1.00], "scale": [0.783, 0.783, 0.783]},
-    "firstperson_righthand": {"rotation": [0, 150, 0], "translation": [1.40, -19.42, 1.00], "scale": [0.789, 0.789, 0.789]},
-    "firstperson_lefthand": {"rotation": [0, 150, 0], "translation": [1.40, -19.42, 1.00], "scale": [0.789, 0.789, 0.789]}
+    "firstperson_righthand": {"rotation": [0, 150, 0], "translation": [0.76, -12.07, 0.00], "scale": [0.513, 0.513, 0.513]},
+    "firstperson_lefthand": {"rotation": [0, 150, 0], "translation": [0.76, -12.07, 0.00], "scale": [0.513, 0.513, 0.513]}
   }
 }
