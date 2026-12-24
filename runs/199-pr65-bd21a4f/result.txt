@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=claude/rail-gun-model pr=65 sha=bd21a4f8b2dfb432eb5ffebb531683b01ec06e46 run=199
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success

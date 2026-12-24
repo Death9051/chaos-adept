@@ -1,6 +1,0 @@
-build=success servertest=success clienttest=success fullpack=success
-branch=claude/story-humanizer pr=52 sha=49c9b35c19bab33f73688481ffd4adbf261f696e run=154
-fullpack: lock=ok
-fullpack: gametest=success
-fullpack: client=success
-fullpack: shaders=success
