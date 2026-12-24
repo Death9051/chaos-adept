@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=core/armor-panel pr=60 sha=50085a753385475f5f1d07cddda28a2a2567ad5d run=184
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success

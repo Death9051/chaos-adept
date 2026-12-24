@@ -1,2 +1,0 @@
-build=success servertest=cancelled clienttest=cancelled fullpack=cancelled
-branch=claude/model-glow-fixes pr=45 sha=e31a65d31f039f5ed35713affe856dadd594a4e3 run=140
