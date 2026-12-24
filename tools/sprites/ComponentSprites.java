@@ -53,9 +53,6 @@ public class ComponentSprites {
             new Family("emitter", "both", CU_AG_EL), new Family("mana_circuit", "magic", CU_AG_EL),
             new Family("matrix", "magic", GEMS), new Family("control_board", "both", CU_AG_EL), new Family("armor_panel", "tech", BR_ST_TI));
 
-    /** Предмет ещё заводит «Ядро»: пишем только текстуру, модель переключим после его PR. */
-    static final java.util.Set<String> TEXTURE_ONLY = java.util.Set.of("armor_panel");
-
     // Материалы: тона 1–5 и контур
     static final Map<String, int[]> MATERIALS = Map.of(
             "copper", new int[]{0xFBB08C, 0xE5825A, 0xBF5C3C, 0x91432E, 0x66302A, 0x3E1D1C},
@@ -183,8 +180,7 @@ public class ComponentSprites {
                     String id = f.nature.equals("both") ? f.id + "_" + rank + "_" + variant : f.id + "_" + rank;
                     BufferedImage img = render(canvas(f.id, variant), MATERIALS.get(f.mats[rank - 1]), variant.equals("magic"));
                     ImageIO.write(img, "png", tex.resolve(id + ".png").toFile());
-                    if (!TEXTURE_ONLY.contains(f.id)) {
-                        Files.writeString(models.resolve(id + ".json"), """
+                    Files.writeString(models.resolve(id + ".json"), """
                             {
                               "parent": "minecraft:item/generated",
                               "textures": {
@@ -192,7 +188,6 @@ public class ComponentSprites {
                               }
                             }
                             """.formatted(id), StandardCharsets.UTF_8);
-                    }
                     paste(sheet, img, (count % cols) * cell, (count / cols) * cell, cell, scale);
                     // нижняя полоса листа — в настоящем размере ×2, как в инвентаре
                     paste(sheet, img, (count % perRow) * small, 6 * cell + 4 + (count / perRow) * small, small, 2);

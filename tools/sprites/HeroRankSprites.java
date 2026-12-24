@@ -9,11 +9,10 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 /**
- * Знак ранга героя: повязка на правом плече и золотые кольца под ней. Развёртка брони 64×32, занята только правая
- * рука (UV 40,16), её рисует HeroRankLayer поверх скина.
- * Ранг читается по числу колец (1, 2, 3) и по форме повязки: у ученика голая ткань, у ветерана
- * золотая бляха, у мастера ткань с бляхой закрывает и плечо сверху. Под каждым кольцом тёмная линия: кольцо видно
- * и на золотых доспехах. Цвета — бордовая ткань из ItemSprites (как знамя отряда) и золото из FocusSprites.
+ * Знак ранга героя: стальной наплечник и тёмная пластина с золотыми заклёпками под ним, в языке компонентов. Развёртка брони
+ * 64×32, занята только правая рука (UV 40,16), её рисует HeroRankLayer поверх скина.
+ * Ранг читается по числу заклёпок (1, 2, 3) и по длине пластины; у мастера сверху на плече золотая накладка.
+ * Пластина тёмная: золото видно и на золотых доспехах. Сталь — GUN и steel из ComponentSprites, золото — FocusSprites.
  *
  * Запуск из корня репозитория (Java 22+):
  *   java tools/sprites/HeroRankSprites.java core/src/main/resources/assets/adept_core [лист.png]
@@ -21,9 +20,7 @@ import java.nio.file.Path;
 public class HeroRankSprites {
     static final String[] RANKS = {"apprentice", "veteran", "master"};
     static final String[] NAMES = {"Ученик", "Ветеран", "Мастер"};
-    static final int[] CLOTH = ItemSprites.EXTRA.get("burgundy"), GOLD = FocusSprites.METALS.get("gold");
-    /** Стороны руки по кругу развёртки: внешняя, перед, внутренняя, спина — сдвиг тона (свет сверху-спереди). */
-    static final int[] SIDE = {0, 0, 1, 1};
+    static final int[] STEEL = ComponentSprites.MATERIALS.get("steel"), GOLD = FocusSprites.METALS.get("gold"), GUN = ComponentSprites.GUN;
 
     static void px(BufferedImage t, int x, int y, int rgb) {
         t.setRGB(40 + x, 20 + y, 0xFF000000 | rgb);
@@ -32,33 +29,30 @@ public class HeroRankSprites {
     static BufferedImage texture(int rank) {
         BufferedImage t = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
         for (int x = 0; x < 16; x++) {
-            int s = SIDE[x / 4], edge = x % 4 == 0 ? 0 : 1;
-            // Повязка: строки 0–2, нижняя — тёмный подгиб. Золота по краю нет: оно читалось бы как лишнее кольцо.
-            for (int y = 0; y < 3; y++) {
-                px(t, x, y, y == 2 ? CLOTH[4] : CLOTH[Math.min(3, 1 + s + (x % 4 == 3 ? 1 : 0))]);
+            int col = x % 4;
+            // Стороны по кругу развёртки: внешняя, перед, внутренняя, спина. Пластина — на всех, кроме внутренней.
+            boolean inner = x / 4 == 2;
+            // Наплечник: строки 0–2, снизу тёмная кромка.
+            px(t, x, 0, STEEL[col == 3 ? 1 : 0]);
+            px(t, x, 1, STEEL[col == 3 ? 3 : 2]);
+            px(t, x, 2, STEEL[5]);
+            if (inner) {
+                continue;
             }
-            // Кольца: строка золота, тёмная линия под ней и просвет, в котором видна рука.
+            // Заклёпка: золотой квадрат 2×2 посередине тёмной пластины, между ними тёмная линия.
             for (int r = 0; r < rank; r++) {
-                px(t, x, 4 + r * 3, GOLD[(edge == 0 ? 0 : 1) + s]);
-                px(t, x, 5 + r * 3, GOLD[5]);
+                int y = 3 + r * 3;
+                boolean edge = col == 0 || col == 3;
+                px(t, x, y, edge ? GUN[col == 0 ? 1 : 2] : GOLD[col - 1]);
+                px(t, x, y + 1, edge ? GUN[col == 0 ? 1 : 2] : GOLD[col + 1]);
+                px(t, x, y + 2, GUN[3]);
             }
         }
-        if (rank >= 2) {
-            // Бляха 2×2 на внешней стороне и спереди.
-            for (int side = 0; side < 2; side++) {
-                px(t, side * 4 + 1, 0, GOLD[0]);
-                px(t, side * 4 + 2, 0, GOLD[1]);
-                px(t, side * 4 + 1, 1, GOLD[2]);
-                px(t, side * 4 + 2, 1, GOLD[3]);
-            }
-        }
-        if (rank == 3) {
-            // Плечо сверху закрыто тканью, посередине такая же бляха.
-            for (int y = 0; y < 4; y++) {
-                for (int x = 0; x < 4; x++) {
-                    boolean stud = x > 0 && x < 3 && y > 0 && y < 3;
-                    t.setRGB(44 + x, 16 + y, 0xFF000000 | (stud ? GOLD[x + y - 2] : CLOTH[1]));
-                }
+        // Плечо сверху: стальная крышка с контуром, у мастера с золотой накладкой.
+        for (int y = 0; y < 4; y++) {
+            for (int x = 0; x < 4; x++) {
+                boolean mid = x > 0 && x < 3 && y > 0 && y < 3;
+                t.setRGB(44 + x, 16 + y, 0xFF000000 | (mid ? rank == 3 ? GOLD[x] : STEEL[1] : STEEL[2]));
             }
         }
         return t;

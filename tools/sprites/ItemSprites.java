@@ -23,11 +23,12 @@ import java.util.regex.Pattern;
  * Запуск из корня репозитория (Java 22+, соседние генераторы подхватываются сами):
  *   java tools/sprites/ItemSprites.java core/src/main/resources/assets/adept_core [лист.png]
  *
- * Обозначения в картах:
- *   A B E F G   область своей палитры: грани и свет считаются по форме, как у фокусов
- *   1 2 3 4 5   тона палитры A вручную;  q s t u v — тона палитры B
+ * Стиль — как у компонентов: карта рисуется вручную вместе с контуром.
+ *   1–5 O       тона палитры A от блика к тени и её контур
+ *   q s t u v x то же у палитры B;  d e f g h i — у палитры E
  *   остальное   как в ComponentSprites: K k j o — сталь, W M m n R — мана, C c D — красный, w — блик
- *   .           пусто; контур добавляется сам, в тон соседа
+ *   .           пусто
+ * Карты «auto» (временные значки артефактов): A B E F G — области палитр, грани и контур считаются по форме.
  */
 public class ItemSprites {
     static final int N = 16;
@@ -46,6 +47,8 @@ public class ItemSprites {
     static final Map<String, List<String>> GROUPS = new LinkedHashMap<>();
 
     static {
+        GROUPS.put("Компоненты", List.of("wiring_1", "coil_1_tech", "emitter_1_magic", "mana_circuit_1", "capacitor_2_tech", "control_board_2_tech"));
+        GROUPS.put("Рамы и панели", List.of("frame_1", "armor_panel_1", "frame_2", "armor_panel_2", "frame_3", "armor_panel_3"));
         GROUPS.put("Пластины", metals("_plate"));
         GROUPS.put("Болты", metals("_bolt"));
         GROUPS.put("Пыль и слитки", List.of("iron_dust", "copper_dust", "gold_dust", "steel_ingot", "red_gold_ingot"));
@@ -55,13 +58,9 @@ public class ItemSprites {
         GROUPS.put("Артефакты", List.of("key", "resonator", "accumulator", "soul_cauldron", "camp"));
         GROUPS.put("Трофеи", List.of("commander_order", "hero_banner", "hero_emblem"));
         GROUPS.put("Броня", List.of("light_chestplate"));
-        GROUPS.put("Бронепанель", List.of("armor_panel_1", "armor_panel_2", "armor_panel_3"));
     }
 
-    static final Map<String, String> PANEL_NAMES = Map.of("armor_panel_1", "Ранг I: бронза", "armor_panel_2", "Ранг II: сталь",
-            "armor_panel_3", "Ранг III: титан");
-
-    record Sprite(char[][] map, Map<Character, int[]> palettes) {
+    record Sprite(char[][] map, Map<Character, int[]> palettes, boolean auto) {
     }
 
     static List<String> metals(String suffix) {
@@ -96,16 +95,17 @@ public class ItemSprites {
                 if (rows.size() != N) {
                     throw new IllegalStateException(head + ": строк " + rows.size());
                 }
-                String[] t = head.split("\\s+");
+                boolean auto = head.startsWith("auto ");
+                String[] t = (auto ? head.substring(5) : head).split("\\s+");
                 char[][] map = FocusSprites.grid(rows.toArray(String[]::new));
                 Map<Character, int[]> palettes = new LinkedHashMap<>();
                 for (int i = 1; i < t.length; i++) {
                     palettes.put(t[i].charAt(0), palette(t[i].substring(2)));
                 }
                 if (t[0].startsWith("*")) {
-                    FocusSprites.METALS.forEach((metal, tones) -> out.put(metal + t[0].substring(1), new Sprite(map, Map.of('A', tones))));
+                    FocusSprites.METALS.forEach((metal, tones) -> out.put(metal + t[0].substring(1), new Sprite(map, Map.of('A', tones), false)));
                 } else {
-                    out.put(t[0], new Sprite(map, palettes));
+                    out.put(t[0], new Sprite(map, palettes, auto));
                 }
             }
             head = line.substring(2).strip();
@@ -127,7 +127,27 @@ public class ItemSprites {
         return region(ch) ? s.palettes.get(ch) : ch >= '1' && ch <= '5' ? s.palettes.get('A') : "qstuv".indexOf(ch) >= 0 ? s.palettes.get('B') : null;
     }
 
+    static final String TONES = "12345Oqstuvxdefghi", OWNERS = "ABE";
+
+    /** Рисованная вручную карта: контур уже в ней, как у компонентов. */
+    static BufferedImage drawn(Sprite s) {
+        BufferedImage img = new BufferedImage(N, N, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < N; y++) {
+            for (int x = 0; x < N; x++) {
+                char ch = s.map[y][x];
+                int i = TONES.indexOf(ch);
+                if (ch != '.') {
+                    img.setRGB(x, y, 0xFF000000 | (i >= 0 ? s.palettes.get(OWNERS.charAt(i / 6))[i % 6] : ComponentSprites.color(ch, null, false)));
+                }
+            }
+        }
+        return img;
+    }
+
     static BufferedImage render(Sprite s) {
+        if (!s.auto) {
+            return drawn(s);
+        }
         char[][] c = s.map;
         Map<Character, double[]> centers = new LinkedHashMap<>();
         for (int y = 0; y < N; y++) {
@@ -202,8 +222,8 @@ public class ItemSprites {
         int written = 0;
         for (List<String> ids : GROUPS.values()) {
             for (String id : ids) {
-                if (PANEL_NAMES.containsKey(id)) {
-                    // Бронепанель — компонент, её пишет ComponentSprites; здесь только показ.
+                if (!sprites.containsKey(id)) {
+                    // Компоненты пишет ComponentSprites; здесь они только образец стиля для сравнения.
                     all.put(id, ImageIO.read(assets.resolve("textures/item/component/" + id + ".png").toFile()));
                     continue;
                 }
@@ -239,7 +259,7 @@ public class ItemSprites {
             for (String b : ids.subList(ids.indexOf(a) + 1, ids.size())) {
                 double same = FocusSprites.same(known.get(a), known.get(b));
                 boolean family = a.substring(a.lastIndexOf('_') + 1).equals(b.substring(b.lastIndexOf('_') + 1))
-                        && FocusSprites.METALS.keySet().stream().anyMatch(a::startsWith) || a.startsWith("armor_panel") && b.startsWith("armor_panel");
+                        && FocusSprites.METALS.keySet().stream().anyMatch(a::startsWith) || a.contains("_") && b.startsWith(a.replaceAll("_[1-3].*", "_"));
                 if (same > 0.9 && !family) {
                     System.out.printf("  похожие силуэты: %s и %s (%.2f)%n", a, b, same);
                 }
@@ -273,9 +293,14 @@ public class ItemSprites {
                 FocusSprites.slot(g, all.get(id), x, y, cell, 6);
                 g.setColor(new Color(0x26262B));
                 Matcher m = Pattern.compile("\"item\\.adept_core\\." + id + "\": \"([^\"]*)\"").matcher(lang);
-                String name = PANEL_NAMES.containsKey(id) ? PANEL_NAMES.get(id) : m.find() ? m.group(1) : id;
+                String name = m.find() ? m.group(1) : id;
                 name = name.replace("Пластина брони: ", "").replace("Лёгкий экзокостюм: ", "Экзо: ").replace(" для душ", "");
-                g.drawString(name, x, y + cell + 12);
+                // Длинное название — в две строки, чтобы не заходило на соседа.
+                int cut = g.getFontMetrics().stringWidth(name) > cell + 18 ? name.lastIndexOf(' ') : -1;
+                g.drawString(cut < 0 ? name : name.substring(0, cut), x, y + cell + 12);
+                if (cut > 0) {
+                    g.drawString(name.substring(cut + 1), x, y + cell + 25);
+                }
             }
             y += row;
         }
