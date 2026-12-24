@@ -1,6 +1,0 @@
-build=success servertest=success clienttest=success fullpack=success
-branch=claude/model-glow-fixes pr=45 sha=7aeeaf008f37a20195ce784ac22eded4fa521fb7 run=145
-fullpack: lock=ok
-fullpack: gametest=success
-fullpack: client=success
-fullpack: shaders=success
