@@ -1,6 +1,0 @@
-build=success servertest=success clienttest=success fullpack=success
-branch=build/slice4-geckolib pr=44 sha=de44613922434e2fae0aa52c6807d71b904a1e65 run=136
-fullpack: lock=ok
-fullpack: gametest=success
-fullpack: client=success
-fullpack: shaders=success
