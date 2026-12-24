@@ -92,8 +92,8 @@ public class ArmorIcons extends ArmorModel {
                     transform("fixed", own, 0, 180, 13, 0, 0, 0),
                     transform("thirdperson_righthand", own, 0, 180, 9, 0, 2.5, 1),
                     transform("thirdperson_lefthand", own, 0, 180, 9, 0, 2.5, 1),
-                    transform("firstperson_righthand", own, 0, 150, 10, 1, 3, 1),
-                    transform("firstperson_lefthand", own, 0, 150, 10, 1, 3, 1)) + "\n  }\n}\n";
+                    transform("firstperson_righthand", own, 0, 150, FIRST_PERSON, 0.5, 2.5, 0),
+                    transform("firstperson_lefthand", own, 0, 150, FIRST_PERSON, 0.5, 2.5, 0)) + "\n  }\n}\n";
             Files.writeString(Path.of(args[0], "models/item", icon.id + ".json"), json, StandardCharsets.UTF_8);
             // Предпросмотр слота: тот же кадр, что в игре (модель отражена по X).
             double[] e = extent(own, icon.pitch, icon.yaw);

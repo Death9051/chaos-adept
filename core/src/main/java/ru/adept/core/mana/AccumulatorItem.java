@@ -5,10 +5,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
+import ru.adept.core.artifact.ArtifactModelItem;
 import ru.adept.core.config.ManaConfig;
 import ru.adept.core.table.TableActions;
 
@@ -19,9 +19,9 @@ import java.util.List;
  * друг в друга не переводятся; приём и отдача без потерь. Ёмкость растёт «Ёмкостью» (прогресс игрока),
  * в данных предмета хранится последняя известная ёмкость — для подсказки.
  */
-public class AccumulatorItem extends Item {
+public class AccumulatorItem extends ArtifactModelItem {
     public AccumulatorItem(Properties properties) {
-        super(properties);
+        super("accumulator", properties);
     }
 
     private static CompoundTag data(ItemStack stack) {

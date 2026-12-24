@@ -11,11 +11,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
+import ru.adept.core.artifact.ArtifactModelItem;
 import ru.adept.core.api.event.AdeptEvents;
 import ru.adept.core.api.event.SoulEvent;
 import ru.adept.core.config.ManaConfig;
@@ -33,12 +33,12 @@ import java.util.List;
  * и уходит в накопитель с потерями. С небольшим шансом горнило выдаёт ядро души.
  * ПКМ — отправить души из сосуда в горнило; Shift + ПКМ — поменять сосуд с левой рукой.
  */
-public class SoulCauldronItem extends Item {
+public class SoulCauldronItem extends ArtifactModelItem {
     public static final String FIRST_SOUL = "cauldron/first_soul";
     public static final String FIRST_CORE = "cauldron/first_core";
 
     public SoulCauldronItem(Properties properties) {
-        super(properties);
+        super("soul_cauldron", properties);
     }
 
     // ---- данные ----
