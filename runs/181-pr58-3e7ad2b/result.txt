@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=claude/slice-4-close pr=58 sha=3e7ad2b6d455af65388064a34c3aa87e73eed6ed run=181
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
