@@ -64,7 +64,7 @@ public class ArtifactTableScreen extends AbstractContainerScreen<ArtifactTableMe
                     new Variant("light", ArtifactTableMenu.BTN_CHOOSE_LIGHT, new ItemStack(ru.adept.core.registry.ModItems.LIGHT_CHESTPLATE.get()), null)};
             case 2 -> new Variant[]{
                     new Variant("gauss", ArtifactTableMenu.BTN_CHOOSE_GAUSS, GaussUpgradeScreen.Subject.GAUSS.item().get(), GaussUpgradeScreen.Subject.GAUSS),
-                    new Variant("rail", ArtifactTableMenu.BTN_CHOOSE_RAIL, new ItemStack(ru.adept.core.registry.ModItems.RAIL_GUN.get()), null)};
+                    new Variant("rail", ArtifactTableMenu.BTN_CHOOSE_RAIL, GaussUpgradeScreen.Subject.RAIL.item().get(), GaussUpgradeScreen.Subject.RAIL)};
             default -> new Variant[]{
                     new Variant("blade", ArtifactTableMenu.BTN_CHOOSE_BLADE, GaussUpgradeScreen.Subject.BLADE.item().get(), GaussUpgradeScreen.Subject.BLADE),
                     // Молота в коде ещё нет: на его месте ванильная булава.
@@ -340,13 +340,14 @@ public class ArtifactTableScreen extends AbstractContainerScreen<ArtifactTableMe
                             .append(costText(CostList.parse(info.stepCost()))))).build();
             step.active = built() > 0 && stepDone() == 0;
             addRenderableWidget(step);
-            // Гаусс-пушка, энергоклинок и тяжёлая броня прокачиваются по сегментам в мастерской с 3D-проекцией.
-            boolean workshop = tab == 0 || (tab == 1 && menu.armorChoice.get() == 2) || (tab == 2 && menu.rangedChoice.get() != 2);
+            // Гаусс-пушка, рельса, энергоклинок и тяжёлая броня прокачиваются по сегментам в мастерской с 3D-проекцией.
+            boolean workshop = tab == 0 || (tab == 1 && menu.armorChoice.get() == 2) || tab == 2;
             if (workshop) {
                 step.visible = false;
-                GaussUpgradeScreen.Subject subject = tab == 2 ? GaussUpgradeScreen.Subject.GAUSS
+                boolean rail = tab == 2 && menu.rangedChoice.get() == 2;
+                GaussUpgradeScreen.Subject subject = rail ? GaussUpgradeScreen.Subject.RAIL : tab == 2 ? GaussUpgradeScreen.Subject.GAUSS
                         : tab == 0 ? GaussUpgradeScreen.Subject.BLADE : GaussUpgradeScreen.Subject.HEAVY;
-                java.util.function.IntSupplier look = tab == 2 ? menu::gaussLook : tab == 0 ? menu::bladeLook : menu::heavyLook;
+                java.util.function.IntSupplier look = rail ? menu::railLook : tab == 2 ? menu::gaussLook : tab == 0 ? menu::bladeLook : menu::heavyLook;
                 Button upgrades = Button.builder(Component.translatable("adept_core.gauss_table.open"),
                                 b -> minecraft.setScreen(new GaussUpgradeScreen(subject, this, look, this::press)))
                         .bounds(x, y + 120, 220, 20)

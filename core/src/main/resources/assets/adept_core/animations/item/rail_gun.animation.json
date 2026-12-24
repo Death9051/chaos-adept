@@ -1,0 +1,72 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "charge": {
+      "animation_length": 1.0,
+      "loop": "hold_on_last_frame",
+      "bones": {
+        "capacitor": {
+          "scale": {"0.0": [1, 1, 1], "1.0": [1.08, 1.08, 1]}
+        },
+        "barrel": {
+          "position": {"0.0": [0, 0, 0], "1.0": [0, 0, 1]}
+        }
+      }
+    },
+    "hold": {
+      "animation_length": 0.4,
+      "loop": true,
+      "bones": {
+        "capacitor": {
+          "scale": {"0.0": [1.08, 1.08, 1], "0.2": [1.12, 1.12, 1], "0.4": [1.08, 1.08, 1]}
+        },
+        "barrel": {
+          "position": {"0.0": [0, 0, 1], "0.4": [0, 0, 1]}
+        }
+      }
+    },
+    "fire": {
+      "animation_length": 0.35,
+      "bones": {
+        "gun": {
+          "rotation": {"0.0": [0, 0, 0], "0.05": [-6, 0, 0], "0.35": [0, 0, 0]},
+          "position": {"0.0": [0, 0, 0], "0.05": [0, 0.6, 5], "0.35": [0, 0, 0]}
+        },
+        "barrel": {
+          "position": {"0.0": [0, 0, 1], "0.05": [0, 0, 6], "0.35": [0, 0, 0]}
+        }
+      }
+    },
+    "feed": {
+      "animation_length": 0.4,
+      "bones": {
+        "breech": {
+          "position": {"0.0": [0, 0, 0], "0.15": [0, 0, 3], "0.4": [0, 0, 0]}
+        }
+      }
+    },
+    "bipod_open": {
+      "animation_length": 0.3,
+      "loop": "hold_on_last_frame",
+      "bones": {
+        "stabilizer_apex_l": {
+          "rotation": {"0.0": [0, 0, 0], "0.3": [80, 0, 0]}
+        },
+        "stabilizer_apex_r": {
+          "rotation": {"0.0": [0, 0, 0], "0.3": [80, 0, 0]}
+        }
+      }
+    },
+    "bipod_close": {
+      "animation_length": 0.3,
+      "bones": {
+        "stabilizer_apex_l": {
+          "rotation": {"0.0": [80, 0, 0], "0.3": [0, 0, 0]}
+        },
+        "stabilizer_apex_r": {
+          "rotation": {"0.0": [80, 0, 0], "0.3": [0, 0, 0]}
+        }
+      }
+    }
+  }
+}

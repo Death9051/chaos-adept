@@ -4,8 +4,8 @@ import ru.adept.core.component.ComponentFamily;
 import ru.adept.core.data.ArtifactProgress;
 
 /**
- * Облик артефакта по прокачке («Артефакты», «Прокачка по сегментам») — гаусс-пушки, энергоклинка, тяжёлой силовой
- * брони: у сегмента один путь меняет основу (ступень 0–3 выбирает вариант основы), второй добавляет навесные детали
+ * Облик артефакта по прокачке («Артефакты», «Прокачка по сегментам») — гаусс-пушки, рельсы, энергоклинка, тяжёлой
+ * силовой брони: у сегмента один путь меняет основу (ступень 0–3 выбирает вариант основы), второй добавляет навесные детали
  * (по одной на ступень), вершина — отдельная деталь.
  *
  * Облик упакован в одно число (по 5 бит на сегмент: 2 — основа, 2 — детали, 1 — вершина) и лежит в данных
@@ -40,6 +40,13 @@ public final class GaussLook {
         public static final Segment HEAVY_REACTOR = new Segment(2, 4, "reactor", "capacity", "recuperation", ComponentFamily.CAPACITOR, ComponentFamily.RADIATOR);
         public static final Segment HEAVY_RUNE = new Segment(2, 5, "rune", "absorb", "saturation", ComponentFamily.MANA_CIRCUIT, ComponentFamily.CONTROL_BOARD);
 
+        public static final Segment RAIL_BARREL = new Segment(3, 0, "barrel", "boost", "pierce", ComponentFamily.COIL, ComponentFamily.FRAME);
+        public static final Segment RAIL_CAPACITOR = new Segment(3, 1, "capacitor", "charge", "buffer", ComponentFamily.CAPACITOR, ComponentFamily.COIL);
+        public static final Segment RAIL_BATTERY = new Segment(3, 2, "battery", "capacity", "recuperation", ComponentFamily.CAPACITOR, ComponentFamily.WIRING);
+        public static final Segment RAIL_BREECH = new Segment(3, 3, "breech", "drum", "feed", ComponentFamily.ACTUATOR, ComponentFamily.FRAME);
+        public static final Segment RAIL_STABILIZER = new Segment(3, 4, "stabilizer", "brace", "mobility", ComponentFamily.SPRING, ComponentFamily.FRAME);
+        public static final Segment RAIL_SCOPE = new Segment(3, 5, "scope", "lens", "scanner", ComponentFamily.LENS, ComponentFamily.SENSOR);
+
         private final int tree;
         private final int index;
         private final String id;
@@ -58,7 +65,7 @@ public final class GaussLook {
             this.second = second;
         }
 
-        /** Номер артефакта: 0 — гаусс, 1 — клинок, 2 — тяжёлая броня ({@link GaussLook#ARTIFACTS}). */
+        /** Номер артефакта: 0 — гаусс, 1 — клинок, 2 — тяжёлая броня, 3 — рельса ({@link GaussLook#ARTIFACTS}). */
         public int tree() {
             return tree;
         }
@@ -106,14 +113,16 @@ public final class GaussLook {
         }
     }
 
-    public static final String[] ARTIFACTS = {"gauss", "blade", "heavy"};
+    public static final String[] ARTIFACTS = {"gauss", "blade", "heavy", "rail"};
     public static final Segment[] SEGMENTS = {Segment.BARREL, Segment.COILS, Segment.COOLER, Segment.BATTERY, Segment.MAGAZINE, Segment.SCOPE};
     public static final Segment[] BLADE = {Segment.BLADE_EMITTER, Segment.BLADE_DRIVE, Segment.BLADE_BATTERY, Segment.BLADE_FOCUS,
             Segment.BLADE_CONTOUR, Segment.BLADE_SYNC};
     public static final Segment[] HEAVY = {Segment.HEAVY_HELMET, Segment.HEAVY_CHEST, Segment.HEAVY_ARMS, Segment.HEAVY_LEGS,
             Segment.HEAVY_REACTOR, Segment.HEAVY_RUNE};
+    public static final Segment[] RAIL = {Segment.RAIL_BARREL, Segment.RAIL_CAPACITOR, Segment.RAIL_BATTERY, Segment.RAIL_BREECH,
+            Segment.RAIL_STABILIZER, Segment.RAIL_SCOPE};
     /** Сегменты по номеру артефакта. */
-    public static final Segment[][] TREES = {SEGMENTS, BLADE, HEAVY};
+    public static final Segment[][] TREES = {SEGMENTS, BLADE, HEAVY, RAIL};
     public static final String TAG = "look";
     /**
      * Метка в имени костей подкладки прототипа тяжёлой брони: на игроке части держит тело, а у предмета в слоте — подкладка.

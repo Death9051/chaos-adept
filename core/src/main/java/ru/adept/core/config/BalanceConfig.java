@@ -633,6 +633,7 @@ public final class BalanceConfig {
         RuneConfig.define(b);
         HeroConfig.define(b);
         GaussConfig.define(b);
+        RailConfig.define(b);
         BladeConfig.define(b);
         WeaponFocusConfig.define(b);
 

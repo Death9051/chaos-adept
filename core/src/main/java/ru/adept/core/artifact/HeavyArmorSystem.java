@@ -214,7 +214,7 @@ public final class HeavyArmorSystem {
                 }
             }
             if (stack.getItem() instanceof RailGunItem) {
-                int need = Math.min(rate, RailGunItem.capacity() - RailGunItem.charge(stack));
+                int need = Math.min(rate, RailGunItem.capacity(stack) - RailGunItem.charge(stack));
                 if (need > 0 && base.useElectricity(need)) {
                     RailGunItem.setCharge(stack, RailGunItem.charge(stack) + need);
                 }
