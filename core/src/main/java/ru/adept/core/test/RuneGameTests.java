@@ -145,10 +145,10 @@ public final class RuneGameTests {
     public static void railFiresBoltsAndPierceHurts(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         ItemStack gun = new ItemStack(ModItems.RAIL_GUN.get());
-        RailGunItem.setCharge(gun, RailGunItem.capacity());
+        RailGunItem.setCharge(gun, RailGunItem.capacity(gun));
         player.getInventory().add(new ItemStack(Molten.IRON.bolt(), 3));
         helper.assertTrue(RailGunItem.fire(helper.getLevel(), player, gun), "Выстрел не прошёл");
-        helper.assertTrue(RailGunItem.charge(gun) == RailGunItem.capacity() - RuneConfig.RAIL_SHOT_COST.get(), "Расход заряда");
+        helper.assertTrue(RailGunItem.charge(gun) == RailGunItem.capacity(gun) - RuneConfig.RAIL_SHOT_COST.get(), "Расход заряда");
         helper.assertTrue(player.getInventory().countItem(Molten.IRON.bolt()) == 2, "Болт не ушёл");
         RailGunItem.setCharge(gun, 0);
         helper.assertTrue(!RailGunItem.fire(helper.getLevel(), player, gun), "Выстрел без электричества");
@@ -173,8 +173,8 @@ public final class RuneGameTests {
         TableActions.choosePair(player, TableActions.RANGED, TableActions.RAIL);
         helper.assertTrue(TableActions.craftRailPrototype(player) == TableActions.Result.OK, "Прототип рельсы не собран");
         helper.assertTrue(TableActions.upgradeRailPierce(player) == TableActions.Result.OK, "«Пробой» I");
-        helper.assertTrue(RailGunItem.targets(player, Molten.IRON) == RuneConfig.RAIL_PIERCE.get() + RuneConfig.PIERCE_TARGETS.get(),
-                "Целей после «Пробоя» I");
+        helper.assertTrue(RailGunItem.damage(player, Molten.IRON) > RailGunItem.bolt(Molten.IRON).damage()
+                        && RailGunItem.targets(player, Molten.IRON) == RuneConfig.RAIL_PIERCE.get(), "«Пробой» I прибавляет только урон");
         BaseData base = BaseData.get(helper.getLevel().getServer());
         base.setMachineStep(CarverBlockEntity.PRECISION, 0);
         helper.assertTrue(TableActions.upgradeCarverPrecision(player) == TableActions.Result.OK, "«Точность» I");

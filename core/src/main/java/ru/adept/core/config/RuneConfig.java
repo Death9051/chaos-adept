@@ -156,9 +156,9 @@ public final class RuneConfig {
                         "медь бьёт сильнее по целям без брони и слабее по бронированным")
                 .defineListAllowEmpty("bolts", List.of("iron|16|0.3", "copper|13|0.6", "gold|13|0.6", "steel|19|0.15", "red_gold|16|0.35"),
                         () -> "", o -> o instanceof String s && s.split("\\|").length == 3);
-        PIERCE_DAMAGE = b.comment("«Пробой»: прибавка урона за ступень").defineInRange("pierceDamage", 0.15, 0.0, 10.0);
-        PIERCE_TARGETS = b.comment("«Пробой»: целей за ступень I").defineInRange("pierceTargets", 2, 0, 64);
-        PIERCE_ARMOR = b.comment("«Пробой»: доля урона, которая идёт мимо брони").defineInRange("pierceArmor", 0.4, 0.0, 1.0);
+        PIERCE_DAMAGE = b.comment("«Пробой» I: прибавка урона").defineInRange("pierceDamage", 0.15, 0.0, 10.0);
+        PIERCE_TARGETS = b.comment("«Пробой» II: на столько целей больше").defineInRange("pierceTargets", 2, 0, 64);
+        PIERCE_ARMOR = b.comment("«Пробой» III: доля урона, которая идёт мимо брони").defineInRange("pierceArmor", 0.4, 0.0, 1.0);
         CAST_BOLT_MB = b.comment("Литейная: расплава на один болт").defineInRange("castBoltMb", 200, 1, 10000);
         b.pop();
 

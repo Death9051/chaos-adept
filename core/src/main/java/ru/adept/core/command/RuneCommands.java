@@ -9,7 +9,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import ru.adept.core.artifact.RailGunItem;
 import ru.adept.core.base.BaseData;
 import ru.adept.core.base.CarverBlockEntity;
 import ru.adept.core.rune.Rune;
@@ -21,10 +20,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Отладочные команды рун и рельсы:
+ * Отладочные команды рун:
  * {@code /adept rune engrave <руна> [руна] [материал]} — гравировка предмета в руке без высекателя;
  * {@code /adept rune show}, {@code /adept rune erase} — бросок стирания, как при подборе;
- * {@code /adept rail}, {@code /adept rail charge <n>}; {@code /adept carver precision <0..1>} — ступень высекателя.
+ * {@code /adept carver precision <0..1>} — ступень высекателя.
  */
 final class RuneCommands {
     private RuneCommands() {
@@ -86,28 +85,6 @@ final class RuneCommands {
         }
         new RuneSet(runes, material).applyTo(held);
         return reply(ctx, "Гравировка нанесена: " + runes + " (" + material + ")");
-    }
-
-    static LiteralArgumentBuilder<CommandSourceStack> rail() {
-        return Commands.literal("rail")
-                .executes(ctx -> {
-                    ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    ItemStack gun = player.getMainHandItem();
-                    if (!(gun.getItem() instanceof RailGunItem)) {
-                        return reply(ctx, "Рельсы в руке нет");
-                    }
-                    return reply(ctx, "Рельса: заряд " + RailGunItem.charge(gun) + " из " + RailGunItem.capacity()
-                            + ", «Пробой» " + RailGunItem.pierceStep(player));
-                })
-                .then(Commands.literal("charge").then(Commands.argument("value", IntegerArgumentType.integer(0, 100000)).executes(ctx -> {
-                    ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    ItemStack gun = player.getMainHandItem();
-                    if (!(gun.getItem() instanceof RailGunItem)) {
-                        return reply(ctx, "Рельсы в руке нет");
-                    }
-                    RailGunItem.setCharge(gun, IntegerArgumentType.getInteger(ctx, "value"));
-                    return reply(ctx, "Заряд рельсы: " + RailGunItem.charge(gun));
-                })));
     }
 
     static LiteralArgumentBuilder<CommandSourceStack> carver() {

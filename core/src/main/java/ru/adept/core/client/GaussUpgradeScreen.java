@@ -86,6 +86,10 @@ public class GaussUpgradeScreen extends Screen {
                 new float[][]{{0, 19, -30, 1.55f, 118}, {0, 19, -14, 1.9f, 118}, {0, 12, -14, 1.9f, 118},
                         {0, 15, 19, 1.8f, 118}, {0, 10, -1.5f, 1.9f, 118}, {0, 26, 3, 1.8f, 118}},
                 new float[]{0, 18, -9, 1.0f, 118}, 0f, 5.4f, 2.6f);
+        public static final Subject RAIL = new Subject("rail", GaussLook.RAIL, () -> new ItemStack(ModItems.RAIL_GUN.get()),
+                new float[][]{{0, 19, -42, 1.5f, 118}, {0, 24, -9, 1.9f, 118}, {0, 12, 18, 1.9f, 118},
+                        {0, 18, 6, 1.9f, 118}, {0, 10, -30, 1.8f, 118}, {0, 29, 3, 1.9f, 118}},
+                new float[]{0, 18, -16, 1.0f, 118}, 0f, 6.4f, 2.6f);
         public static final Subject BLADE = new Subject("blade", GaussLook.BLADE, () -> new ItemStack(ModItems.ENERGY_BLADE.get()),
                 new float[][]{{0, 46, 0, 1.5f, 20}, {0, 21, 0, 2.6f, 20}, {0, 3, 0, 2.8f, 20},
                         {0, 26, 0, 2.8f, 20}, {0, 11, 3, 2.8f, 200}, {0, 17.5f, 0, 2.8f, 20}},
@@ -953,8 +957,8 @@ public class GaussUpgradeScreen extends Screen {
         State st = state(current);
         g.drawString(font, upper(Component.translatable("adept_core.gauss_table.card." + st.name().toLowerCase(Locale.ROOT))),
                 x, c[1] + 5, LORE, false);
-        // Гаусс-пушка и клинок действуют целиком, у тяжёлой брони — пока только «Бастион» I.
-        boolean works = subject == Subject.GAUSS || subject == Subject.BLADE
+        // Гаусс-пушка, рельса и клинок действуют целиком, у тяжёлой брони — пока только «Бастион» I.
+        boolean works = subject != Subject.HEAVY
                 || node.step() == 1 && TableActions.HEAVY_BASTION.equals(node.key());
         if (!works) {
             Component pending = Component.translatable("adept_core.gauss_table.pending");

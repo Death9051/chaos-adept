@@ -15,12 +15,13 @@ import ru.adept.core.artifact.BladeAnimController;
 import ru.adept.core.artifact.EnergyBladeItem;
 import ru.adept.core.artifact.GaussLook;
 import ru.adept.core.artifact.GaussLook.Segment;
+import ru.adept.core.artifact.RailAnimController;
 import ru.adept.core.table.GaussUpgrades;
 
 import java.util.Locale;
 
 /**
- * Сцены гаусс-пушки, энергоклинка и тяжёлой брони для клиентского автотеста ({@link ClientSmokeTest}): модель в трёх состояниях прокачки,
+ * Сцены гаусс-пушки, рельсы, энергоклинка и тяжёлой брони для клиентского автотеста ({@link ClientSmokeTest}): модель в трёх состояниях прокачки,
  * вид от первого и третьего лица со шкалами на экране игрока, экран прокачки на столе.
  * Своя площадка в стороне от остальных сцен, тёмная стена позади — чтобы модель читалась на снимке.
  */
@@ -29,6 +30,9 @@ final class GaussScenes {
     static final int PARTIAL = GaussLook.with(GaussLook.with(GaussLook.with(GaussLook.with(0,
             Segment.BARREL, 3, 1, true), Segment.COILS, 1, 3, false), Segment.SCOPE, 2, 2, false), Segment.MAGAZINE, 1, 0, false);
     static final int FINAL = GaussLook.uniform(3, 3, true);
+    /** Рельса в середине прокачки: ствол и сошки в финале, остальное в переходе. */
+    static final int RAIL_PARTIAL = GaussLook.with(GaussLook.with(GaussLook.with(GaussLook.with(0,
+            Segment.RAIL_BARREL, 3, 1, true), Segment.RAIL_CAPACITOR, 1, 3, false), Segment.RAIL_STABILIZER, 2, 0, true), Segment.RAIL_SCOPE, 2, 2, false);
     /** Почти всё открыто, вершины прицела нет: на экране стола она доступна. */
     static final int ALMOST = GaussLook.with(FINAL, Segment.SCOPE, 3, 2, false);
 
@@ -66,6 +70,30 @@ final class GaussScenes {
             case "gauss_proto" -> show(server, o, "gauss_gun", 0, 0.8, 110, 1.8);
             case "gauss_partial" -> show(server, o, "gauss_gun", PARTIAL, 0.8, 110, 1.8);
             case "gauss_final" -> show(server, o, "gauss_gun", FINAL, 0.8, 110, 1.8);
+            case "rail_proto" -> show(server, o, "rail_gun", 0, 0.7, 110, 1.6);
+            case "rail_partial" -> show(server, o, "rail_gun", RAIL_PARTIAL, 0.7, 110, 1.6);
+            case "rail_final" -> show(server, o, "rail_gun", FINAL, 0.7, 110, 1.6);
+            case "rail_third", "rail_bipod" -> {
+                holdRail(mc, server);
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            }
+            case "rail_charge", "rail_shot" -> {
+                holdRail(mc, server);
+                // Мишени в ряд на линии выстрела: видно рамки «Сканера», а после выстрела — «Ионный след».
+                for (int i = 0; i < 2; i++) {
+                    run(server, String.format(Locale.ROOT, "summon minecraft:cow %.1f %.1f %.1f {NoAI:1b,Silent:1b,Tags:[\"gauss_show\"],Health:1000f,"
+                            + "attributes:[{id:\"minecraft:generic.max_health\",base:1000}]}", o.getX() + 22.5 + i * 0.4, (double) o.getY(), o.getZ() + 5.5 + i * 1.5));
+                }
+            }
+            case "rail_table" -> {
+                run(server, "gamemode survival @p");
+                run(server, "give @p adept_core:coil_2_tech 2");
+                run(server, "give @p adept_core:frame_2 3");
+                mc.setScreen(new GaussUpgradeScreen(GaussUpgradeScreen.Subject.RAIL, null, () -> RAIL_PARTIAL, id -> {
+                }).select(Segment.RAIL_BARREL, 1, 2).tryOn());
+            }
+            case "rail_table_whole" -> mc.setScreen(new GaussUpgradeScreen(GaussUpgradeScreen.Subject.RAIL, null, () -> FINAL, id -> {
+            }));
             case "blade_proto" -> show(server, o, "energy_blade", 0, 0.65, 200, 0.3);
             case "blade_final" -> show(server, o, "energy_blade", FINAL, 0.65, 200, 0.3);
             case "blade_foci" -> showBladeFoci(server, o);
@@ -231,6 +259,7 @@ final class GaussScenes {
      * анимация доходит до середины и замирает, ванильный взмах руки держится на своей середине — видно, как они складываются.
      */
     static void tick(Minecraft mc, String scene, int ticks) {
+        tickRail(mc, scene, ticks);
         // Инвентарь открывается, когда клиент уже знает о режиме выживания: иначе откроется окно творческого.
         if ((scene.startsWith("armor_slots") || scene.equals("artifact_slots")) && ticks == 15 && mc.player != null) {
             mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
@@ -270,6 +299,22 @@ final class GaussScenes {
                 .stream().findFirst().ifPresent(player::attack);
     }
 
+    /** Рельса работает как в игре: клавиши зажаты по-настоящему, поэтому видны заряд, линия выстрела, сошки и отдача. */
+    private static void tickRail(Minecraft mc, String scene, int ticks) {
+        switch (scene) {
+            case "rail_charge" -> mc.options.keyUse.setDown(ticks > 5);
+            case "rail_shot" -> {
+                mc.options.keyUse.setDown(ticks > 5 && ticks < 32);
+                if (ticks == 32) {
+                    RailAnimController.hold = 1;
+                }
+            }
+            case "rail_bipod" -> mc.options.keyShift.setDown(ticks > 5);
+            default -> {
+            }
+        }
+    }
+
     /** Уборка после сцены. */
     static void end(Minecraft mc, String scene) {
         MinecraftServer server = mc.getSingleplayerServer();
@@ -283,6 +328,21 @@ final class GaussScenes {
         if (scene.startsWith("artifact_")) {
             mc.setScreen(null);
             mc.options.setCameraType(CameraType.FIRST_PERSON);
+            run(server, "kill @e[tag=gauss_show]");
+            run(server, "clear @p");
+            run(server, "gamemode creative @p");
+            run(server, "item replace entity @p hotbar.0 with adept_core:energy_blade");
+            return;
+        }
+        if (scene.startsWith("rail_")) {
+            mc.options.keyUse.setDown(false);
+            mc.options.keyShift.setDown(false);
+            RailAnimController.hold = -1;
+            mc.setScreen(null);
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            if (mc.player != null) {
+                mc.player.getInventory().selected = 0;
+            }
             run(server, "kill @e[tag=gauss_show]");
             run(server, "clear @p");
             run(server, "gamemode creative @p");
@@ -384,6 +444,18 @@ final class GaussScenes {
         }
         run(server, "item replace entity @p hotbar.7 with adept_core:steel_needle");
         run(server, "item replace entity @p hotbar.8 with adept_core:red_gold_needle");
+    }
+
+    /** Полностью прокачанная рельса в руке и болты двух типов. */
+    private static void holdRail(Minecraft mc, MinecraftServer server) {
+        run(server, "kill @e[tag=gauss_show]");
+        run(server, "adept artifact rail @p 3 3 1");
+        run(server, "item replace entity @p hotbar.1 with adept_core:rail_gun[minecraft:custom_data={charge:760,template:\"steel\",drum:[\"steel\",\"iron\"]}]");
+        run(server, "item replace entity @p hotbar.2 with adept_core:steel_bolt 12");
+        run(server, "item replace entity @p hotbar.3 with adept_core:iron_bolt 30");
+        if (mc.player != null) {
+            mc.player.getInventory().selected = 1;
+        }
     }
 
     /** Пушка в руке игрока: прогресс задаёт облик, заряд и нагрев — данные предмета (нагрев не остывает). */

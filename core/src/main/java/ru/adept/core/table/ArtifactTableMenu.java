@@ -68,6 +68,8 @@ public class ArtifactTableMenu extends AbstractContainerMenu {
     public final DataSlot bladeLookHigh = DataSlot.standalone();
     public final DataSlot heavyLookLow = DataSlot.standalone();
     public final DataSlot heavyLookHigh = DataSlot.standalone();
+    public final DataSlot railLookLow = DataSlot.standalone();
+    public final DataSlot railLookHigh = DataSlot.standalone();
     public final DataSlot accumulatorBuilt = DataSlot.standalone();
     public final DataSlot accumulatorCapacity = DataSlot.standalone();
     public final DataSlot cauldronBuilt = DataSlot.standalone();
@@ -107,6 +109,8 @@ public class ArtifactTableMenu extends AbstractContainerMenu {
         addDataSlot(bladeLookHigh);
         addDataSlot(heavyLookLow);
         addDataSlot(heavyLookHigh);
+        addDataSlot(railLookLow);
+        addDataSlot(railLookHigh);
         addDataSlot(accumulatorBuilt);
         addDataSlot(accumulatorCapacity);
         addDataSlot(cauldronBuilt);
@@ -145,6 +149,9 @@ public class ArtifactTableMenu extends AbstractContainerMenu {
         int heavyLook = ru.adept.core.artifact.GaussLook.pack(ru.adept.core.artifact.GaussLook.HEAVY, p);
         heavyLookLow.set(heavyLook & 0x7FFF);
         heavyLookHigh.set(heavyLook >> 15);
+        int railLook = ru.adept.core.artifact.GaussLook.pack(ru.adept.core.artifact.GaussLook.RAIL, p);
+        railLookLow.set(railLook & 0x7FFF);
+        railLookHigh.set(railLook >> 15);
         accumulatorBuilt.set(p.step(TableActions.ACCUMULATOR_BUILT));
         accumulatorCapacity.set(p.step(TableActions.ACCUMULATOR_CAPACITY));
         cauldronBuilt.set(p.step(TableActions.CAULDRON_BUILT));
@@ -271,6 +278,11 @@ public class ArtifactTableMenu extends AbstractContainerMenu {
     /** Облик тяжёлой силовой брони по прогрессу игрока. */
     public int heavyLook() {
         return heavyLookLow.get() | (heavyLookHigh.get() << 15);
+    }
+
+    /** Облик рельсы по прогрессу игрока, как его видит клиент. */
+    public int railLook() {
+        return railLookLow.get() | (railLookHigh.get() << 15);
     }
 
     @Override

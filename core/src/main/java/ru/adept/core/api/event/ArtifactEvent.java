@@ -76,7 +76,7 @@ public abstract class ArtifactEvent extends AdeptEvent {
     }
 
     /**
-     * Открыта вершина сегмента: артефакт ({@code gauss}, позже {@code blade}, {@code heavy}), сегмент ({@code barrel} и т. д.).
+     * Открыта вершина сегмента: артефакт ({@code gauss}, {@code blade}, {@code heavy}, {@code rail}), сегмент ({@code barrel} и т. д.).
      * {@code firstOfArtifact} — первая вершина этого артефакта у игрока, {@code first} — первая вершина вообще
      * (запись журнала «первая вершина»). Приходит сразу после {@link StepUnlocked} с ключом {@code …/apex}.
      */

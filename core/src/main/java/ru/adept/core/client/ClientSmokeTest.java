@@ -62,6 +62,16 @@ public final class ClientSmokeTest {
             new Scene("gauss_third", 22.5, 1.0, 2.5, 0, 0, false),
             new Scene("gauss_table", 22.5, 1.0, 2.5, 0, 0, true),
             new Scene("gauss_table_apex", 22.5, 1.0, 2.5, 0, 0, true),
+            // Рельса: три стадии, от третьего лица, на сошках, заряд с линией «Сканера», выстрел, мастерская.
+            new Scene("rail_proto", 22.5, 1.2, 2.5, 0, 0, false),
+            new Scene("rail_partial", 22.5, 1.2, 2.5, 0, 0, false),
+            new Scene("rail_final", 22.5, 1.2, 2.5, 0, 0, false),
+            new Scene("rail_third", 22.5, 0.0, 2.5, 0, 0, false),
+            new Scene("rail_bipod", 22.5, 0.0, 2.5, 0, 0, false),
+            new Scene("rail_charge", 22.5, 0.0, 1.0, 0, 5, true),
+            new Scene("rail_shot", 22.5, 0.0, 1.0, 0, 5, true),
+            new Scene("rail_table", 22.5, 1.0, 2.5, 0, 0, true),
+            new Scene("rail_table_whole", 22.5, 1.0, 2.5, 0, 0, true),
             new Scene("pair_choice", 22.5, 1.0, 2.5, 0, 0, true),
             // Энергоклинок и тяжёлая броня: модели на витрине, броня на игроке, мастерская (GaussScenes).
             new Scene("blade_proto", 22.5, 1.2, 2.5, 0, 0, false),

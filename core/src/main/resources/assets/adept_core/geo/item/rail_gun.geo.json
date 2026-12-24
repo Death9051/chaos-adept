@@ -1,0 +1,206 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.rail_gun",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 7,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+        {"name": "gun", "pivot": [0, 16, 4]},
+        {"name": "frame", "parent": "gun", "pivot": [0, 16, 4], "cubes": [
+          {"origin": [-3, 12, -16], "size": [6, 6, 40], "uv": [128, 0]},
+          {"origin": [-1.5, 2, 8], "size": [3, 10, 4], "uv": [128, 0]},
+          {"origin": [-2, 8, 24], "size": [4, 9, 8], "uv": [128, 0]}
+        ]},
+        {"name": "barrel", "parent": "gun", "pivot": [0, 19, -16]},
+        {"name": "capacitor", "parent": "gun", "pivot": [0, 20, -8]},
+        {"name": "battery", "parent": "gun", "pivot": [0, 9, 16]},
+        {"name": "breech", "parent": "gun", "pivot": [0, 16, 5]},
+        {"name": "stabilizer", "parent": "gun", "pivot": [0, 11, -26]},
+        {"name": "scope", "parent": "gun", "pivot": [0, 28, 2]},
+        {"name": "barrel_base0", "parent": "barrel", "pivot": [0, 19, -16], "cubes": [
+          {"origin": [-2, 16, -56], "size": [4, 4, 40], "uv": [0, 0]}
+        ]},
+        {"name": "capacitor_base0", "parent": "capacitor", "pivot": [0, 20, -8], "cubes": [
+          {"origin": [-2.5, 18, -14], "size": [5, 4, 12], "uv": [0, 128]},
+          {"origin": [-3, 18, -9], "size": [6, 5, 2], "uv": [128, 0]}
+        ]},
+        {"name": "battery_base0", "parent": "battery", "pivot": [0, 9, 16], "cubes": [
+          {"origin": [-2.5, 6, 13], "size": [5, 6, 8], "uv": [0, 0]}
+        ]},
+        {"name": "breech_base0", "parent": "breech", "pivot": [0, 16, 5], "cubes": [
+          {"origin": [-3.5, 13, 0], "size": [7, 7, 9], "uv": [0, 0]},
+          {"origin": [-3.5, 14, 2], "size": [7, 5, 5], "uv": [0, 128]}
+        ]},
+        {"name": "stabilizer_base0", "parent": "stabilizer", "pivot": [0, 11, -26], "cubes": [
+          {"origin": [-2, 10, -32], "size": [4, 3, 14], "uv": [128, 0]}
+        ]},
+        {"name": "scope_base0", "parent": "scope", "pivot": [0, 28, 2], "cubes": [
+          {"origin": [-1, 24, 0], "size": [2, 2, 3], "uv": [128, 0]},
+          {"origin": [-1.5, 26, -3], "size": [3, 3, 10], "uv": [0, 0]}
+        ]},
+        {"name": "barrel_base1", "parent": "barrel", "pivot": [0, 19, -16], "cubes": [
+          {"origin": [-2, 20, -60], "size": [4, 2, 44], "uv": [0, 0]},
+          {"origin": [-2, 14, -60], "size": [4, 2, 44], "uv": [0, 0]},
+          {"origin": [-0.5, 16, -60], "size": [1, 4, 44], "uv": [0, 128]}
+        ]},
+        {"name": "capacitor_base1", "parent": "capacitor", "pivot": [0, 20, -8], "cubes": [
+          {"origin": [-3, 18, -14], "size": [6, 5, 12], "uv": [0, 128]},
+          {"origin": [-3.5, 18, -9], "size": [7, 6, 2], "uv": [128, 0]}
+        ]},
+        {"name": "battery_base1", "parent": "battery", "pivot": [0, 9, 16], "cubes": [
+          {"origin": [-2.5, 5, 13], "size": [5, 7, 9], "uv": [0, 0]}
+        ]},
+        {"name": "breech_base1", "parent": "breech", "pivot": [0, 16, 5], "cubes": [
+          {"origin": [-3.5, 13, 0], "size": [7, 7, 10], "uv": [0, 0]},
+          {"origin": [-4, 14, 2], "size": [8, 5, 5], "uv": [0, 128]}
+        ]},
+        {"name": "stabilizer_base1", "parent": "stabilizer", "pivot": [0, 11, -26], "cubes": [
+          {"origin": [-2, 9.5, -32], "size": [4, 3.5, 15], "uv": [128, 0]}
+        ]},
+        {"name": "scope_base1", "parent": "scope", "pivot": [0, 28, 2], "cubes": [
+          {"origin": [-1, 24, 0], "size": [2, 2, 3], "uv": [128, 0]},
+          {"origin": [-1.75, 26, -4], "size": [3.5, 3.5, 12], "uv": [0, 0]}
+        ]},
+        {"name": "barrel_base2", "parent": "barrel", "pivot": [0, 19, -16], "cubes": [
+          {"origin": [-2.5, 20.5, -64], "size": [5, 2, 48], "uv": [0, 0]},
+          {"origin": [-2.5, 14, -64], "size": [5, 2, 48], "uv": [0, 0]},
+          {"origin": [-0.5, 16, -64], "size": [1, 4, 48], "uv": [0, 128]}
+        ]},
+        {"name": "capacitor_base2", "parent": "capacitor", "pivot": [0, 20, -8], "cubes": [
+          {"origin": [-3.5, 18, -14], "size": [7, 6, 12], "uv": [0, 128]},
+          {"origin": [-4, 18, -9], "size": [8, 7, 2], "uv": [128, 0]}
+        ]},
+        {"name": "battery_base2", "parent": "battery", "pivot": [0, 9, 16], "cubes": [
+          {"origin": [-2.5, 4, 13], "size": [5, 8, 10], "uv": [0, 0]}
+        ]},
+        {"name": "breech_base2", "parent": "breech", "pivot": [0, 16, 5], "cubes": [
+          {"origin": [-3.5, 13, 0], "size": [7, 7, 11], "uv": [0, 0]},
+          {"origin": [-4.5, 14, 2], "size": [9, 5, 5], "uv": [0, 128]}
+        ]},
+        {"name": "stabilizer_base2", "parent": "stabilizer", "pivot": [0, 11, -26], "cubes": [
+          {"origin": [-2, 9, -32], "size": [4, 4, 16], "uv": [128, 0]}
+        ]},
+        {"name": "scope_base2", "parent": "scope", "pivot": [0, 28, 2], "cubes": [
+          {"origin": [-1, 24, 0], "size": [2, 2, 3], "uv": [128, 0]},
+          {"origin": [-2, 26, -5], "size": [4, 4, 14], "uv": [0, 0]}
+        ]},
+        {"name": "barrel_base3", "parent": "barrel", "pivot": [0, 19, -16], "cubes": [
+          {"origin": [-3, 21, -64], "size": [6, 2, 48], "uv": [0, 0]},
+          {"origin": [-3, 14, -64], "size": [6, 2, 48], "uv": [0, 0]},
+          {"origin": [-0.5, 16, -64], "size": [1, 4, 48], "uv": [0, 128]}
+        ]},
+        {"name": "capacitor_base3", "parent": "capacitor", "pivot": [0, 20, -8], "cubes": [
+          {"origin": [-4, 18, -14], "size": [8, 7, 12], "uv": [0, 128]},
+          {"origin": [-4.5, 18, -9], "size": [9, 8, 2], "uv": [128, 0]}
+        ]},
+        {"name": "battery_base3", "parent": "battery", "pivot": [0, 9, 16], "cubes": [
+          {"origin": [-2.5, 3, 13], "size": [5, 9, 11], "uv": [0, 0]}
+        ]},
+        {"name": "breech_base3", "parent": "breech", "pivot": [0, 16, 5], "cubes": [
+          {"origin": [-3.5, 13, 0], "size": [7, 7, 12], "uv": [0, 0]},
+          {"origin": [-5, 14, 2], "size": [10, 5, 5], "uv": [0, 128]}
+        ]},
+        {"name": "stabilizer_base3", "parent": "stabilizer", "pivot": [0, 11, -26], "cubes": [
+          {"origin": [-2, 8.5, -32], "size": [4, 4.5, 17], "uv": [128, 0]}
+        ]},
+        {"name": "scope_base3", "parent": "scope", "pivot": [0, 28, 2], "cubes": [
+          {"origin": [-1, 24, 0], "size": [2, 2, 3], "uv": [128, 0]},
+          {"origin": [-2.25, 26, -6], "size": [4.5, 4.5, 16], "uv": [0, 0]}
+        ]},
+        {"name": "barrel_add1", "parent": "barrel", "pivot": [0, 19, -16], "cubes": [
+          {"origin": [-4, 13, -28], "size": [8, 11, 2], "uv": [128, 0]}
+        ]},
+        {"name": "capacitor_add1", "parent": "capacitor", "pivot": [0, 20, -8], "cubes": [
+          {"origin": [4, 17, -14], "size": [1.5, 5, 2], "uv": [0, 128]},
+          {"origin": [-5.5, 17, -14], "size": [1.5, 5, 2], "uv": [0, 128]}
+        ]},
+        {"name": "battery_add1", "parent": "battery", "pivot": [0, 9, 16], "cubes": [
+          {"origin": [2.5, 6, 14], "size": [1, 1, 6], "uv": [0, 128]},
+          {"origin": [-3.5, 6, 14], "size": [1, 1, 6], "uv": [0, 128]}
+        ]},
+        {"name": "breech_add1", "parent": "breech", "pivot": [0, 16, 5], "cubes": [
+          {"origin": [3, 13, 1], "size": [2.5, 1.5, 7], "uv": [128, 0]}
+        ]},
+        {"name": "stabilizer_add1", "parent": "stabilizer", "pivot": [0, 11, -26], "cubes": [
+          {"origin": [2, 9.5, -30], "size": [2, 3, 2], "uv": [0, 128]},
+          {"origin": [-4, 9.5, -30], "size": [2, 3, 2], "uv": [0, 128]}
+        ]},
+        {"name": "scope_add1", "parent": "scope", "pivot": [0, 28, 2], "cubes": [
+          {"origin": [1.5, 27, -1], "size": [2, 1, 2], "uv": [128, 0]}
+        ]},
+        {"name": "barrel_add2", "parent": "barrel", "pivot": [0, 19, -16], "cubes": [
+          {"origin": [-4, 13, -40], "size": [8, 11, 2], "uv": [128, 0]}
+        ]},
+        {"name": "capacitor_add2", "parent": "capacitor", "pivot": [0, 20, -8], "cubes": [
+          {"origin": [4, 17, -10], "size": [1.5, 5, 2], "uv": [0, 128]},
+          {"origin": [-5.5, 17, -10], "size": [1.5, 5, 2], "uv": [0, 128]}
+        ]},
+        {"name": "battery_add2", "parent": "battery", "pivot": [0, 9, 16], "cubes": [
+          {"origin": [2.5, 8, 14], "size": [1, 1, 6], "uv": [0, 128]},
+          {"origin": [-3.5, 8, 14], "size": [1, 1, 6], "uv": [0, 128]}
+        ]},
+        {"name": "breech_add2", "parent": "breech", "pivot": [0, 16, 5], "cubes": [
+          {"origin": [3, 15, 1], "size": [2.5, 1.5, 7], "uv": [128, 0]}
+        ]},
+        {"name": "stabilizer_add2", "parent": "stabilizer", "pivot": [0, 11, -26], "cubes": [
+          {"origin": [2, 9.5, -26], "size": [2, 3, 2], "uv": [0, 128]},
+          {"origin": [-4, 9.5, -26], "size": [2, 3, 2], "uv": [0, 128]}
+        ]},
+        {"name": "scope_add2", "parent": "scope", "pivot": [0, 28, 2], "cubes": [
+          {"origin": [1.5, 28, 1], "size": [2, 1, 2], "uv": [128, 0]}
+        ]},
+        {"name": "barrel_add3", "parent": "barrel", "pivot": [0, 19, -16], "cubes": [
+          {"origin": [-4, 13, -52], "size": [8, 11, 2], "uv": [128, 0]}
+        ]},
+        {"name": "capacitor_add3", "parent": "capacitor", "pivot": [0, 20, -8], "cubes": [
+          {"origin": [4, 17, -6], "size": [1.5, 5, 2], "uv": [0, 128]},
+          {"origin": [-5.5, 17, -6], "size": [1.5, 5, 2], "uv": [0, 128]}
+        ]},
+        {"name": "battery_add3", "parent": "battery", "pivot": [0, 9, 16], "cubes": [
+          {"origin": [2.5, 10, 14], "size": [1, 1, 6], "uv": [0, 128]},
+          {"origin": [-3.5, 10, 14], "size": [1, 1, 6], "uv": [0, 128]}
+        ]},
+        {"name": "breech_add3", "parent": "breech", "pivot": [0, 16, 5], "cubes": [
+          {"origin": [3, 17, 1], "size": [2.5, 1.5, 7], "uv": [128, 0]}
+        ]},
+        {"name": "stabilizer_add3", "parent": "stabilizer", "pivot": [0, 11, -26], "cubes": [
+          {"origin": [2, 9.5, -22], "size": [2, 3, 2], "uv": [0, 128]},
+          {"origin": [-4, 9.5, -22], "size": [2, 3, 2], "uv": [0, 128]}
+        ]},
+        {"name": "scope_add3", "parent": "scope", "pivot": [0, 28, 2], "cubes": [
+          {"origin": [1.5, 29, 3], "size": [2, 1, 2], "uv": [128, 0]}
+        ]},
+        {"name": "barrel_apex", "parent": "barrel", "pivot": [0, 19, -16], "cubes": [
+          {"origin": [-1, 17.5, -63], "size": [2, 1, 46], "uv": [128, 128]}
+        ]},
+        {"name": "capacitor_apex", "parent": "capacitor", "pivot": [0, 20, -8], "cubes": [
+          {"origin": [-1, 24, -13], "size": [2, 1.5, 10], "uv": [128, 128]}
+        ]},
+        {"name": "battery_apex", "parent": "battery", "pivot": [0, 9, 16], "cubes": [
+          {"origin": [-1.5, 7, 23], "size": [3, 3, 1], "uv": [128, 128]}
+        ]},
+        {"name": "breech_apex", "parent": "breech", "pivot": [0, 16, 5], "cubes": [
+          {"origin": [-4.5, 15, 2], "size": [1, 3, 5], "uv": [128, 128]}
+        ]},
+        {"name": "stabilizer_apex", "parent": "stabilizer", "pivot": [0, 11, -26], "cubes": [
+          {"origin": [-2.5, 8, -31], "size": [5, 1.5, 3], "uv": [128, 128]}
+        ]},
+        {"name": "stabilizer_apex_l", "parent": "stabilizer_apex", "pivot": [2.5, 9, -30], "cubes": [
+          {"origin": [2, 8.5, -30], "size": [1, 1, 9.5], "uv": [0, 0]}
+        ]},
+        {"name": "stabilizer_apex_r", "parent": "stabilizer_apex", "pivot": [-2.5, 9, -30], "cubes": [
+          {"origin": [-3, 8.5, -30], "size": [1, 1, 9.5], "uv": [0, 0]}
+        ]},
+        {"name": "scope_apex", "parent": "scope", "pivot": [0, 28, 2], "cubes": [
+          {"origin": [-1, 30.5, 0], "size": [2, 2, 4], "uv": [128, 128]}
+        ]}
+      ]
+    }
+  ]
+}

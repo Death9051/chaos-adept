@@ -33,7 +33,7 @@ public final class StepTexts {
         }
     }
 
-    private static final List<Step> STEPS = concat(concat(GaussTexts.steps(), BladeTexts.steps()), List.of(
+    private static final List<Step> STEPS = concat(concat(concat(GaussTexts.steps(), RailTexts.steps()), BladeTexts.steps()), List.of(
             new Step(TableActions.HEAVY_BASTION, 1, () -> new Object[]{
                     format(100 * (BalanceConfig.HEAVY_PLATE_ABSORB.get() + BalanceConfig.HEAVY_BASTION_PER_STEP.get())),
                     format(100 * BalanceConfig.HEAVY_PLATE_ABSORB.get())}),
@@ -45,11 +45,6 @@ public final class StepTexts {
                     format(Math.round(ru.adept.core.config.ManaConfig.SOUL_MANA_NORMAL.get() * (1 + ru.adept.core.config.ManaConfig.CAULDRON_YIELD_PER_STEP.get()))),
                     format(Math.round(ru.adept.core.config.ManaConfig.SOUL_MANA_STRONG.get() * (1 + ru.adept.core.config.ManaConfig.CAULDRON_YIELD_PER_STEP.get()))),
                     format(Math.round(ru.adept.core.config.ManaConfig.SOUL_MANA_GUARDIAN.get() * (1 + ru.adept.core.config.ManaConfig.CAULDRON_YIELD_PER_STEP.get())))}),
-            new Step(TableActions.RAIL_PIERCE, 1, () -> new Object[]{
-                    format(100 * ru.adept.core.config.RuneConfig.PIERCE_DAMAGE.get()),
-                    format(ru.adept.core.config.RuneConfig.RAIL_PIERCE.get()),
-                    format(ru.adept.core.config.RuneConfig.RAIL_PIERCE.get() + ru.adept.core.config.RuneConfig.PIERCE_TARGETS.get()),
-                    format(100 * ru.adept.core.config.RuneConfig.PIERCE_ARMOR.get())}),
             new Step(TableActions.CARVER_PRECISION, 1, () -> new Object[]{format(2)}),
             new Step(TableActions.LIGHT_CAPACITY, 1, () -> new Object[]{
                     format(ru.adept.core.config.FocusConfig.shieldCapacity(1)),
