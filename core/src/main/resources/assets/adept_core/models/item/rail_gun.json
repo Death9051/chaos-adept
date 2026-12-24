@@ -1,6 +1,13 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "adept_core:item/stub"
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "front",
+  "display": {
+    "gui": {"rotation": [-122.608, 47.584, 130.332], "translation": [3.733, -0.961, -1.802], "scale": [0.188, 0.188, 0.188]},
+    "fixed": {"rotation": [0, 90, 0], "translation": [2.755, -2.95, 0], "scale": [0.16, 0.16, 0.16]},
+    "ground": {"rotation": [0, 0, 0], "translation": [0, -1.2, 3.2], "scale": [0.2, 0.2, 0.2]},
+    "thirdperson_righthand": {"rotation": [90, 0, 0], "translation": [0, 3.32, -4.06], "scale": [0.34, 0.34, 0.34]},
+    "thirdperson_lefthand": {"rotation": [90, 0, 0], "translation": [0, 3.32, -4.06], "scale": [0.34, 0.34, 0.34]},
+    "firstperson_righthand": {"rotation": [0, 0, 0], "translation": [-1.2, -6.1, -3.4], "scale": [0.3, 0.3, 0.3]},
+    "firstperson_lefthand": {"rotation": [0, 0, 0], "translation": [-1.2, -6.1, -3.4], "scale": [0.3, 0.3, 0.3]}
   }
 }

@@ -45,6 +45,10 @@ public class GaussModel {
     static final int[] CREAM = {0xFFF8E2, 0xF4E6C2, 0xDCC898, 0xB09A6E, 0x7C6A4A};
     static final int[] FLAME = {0xFFF6B8, 0xFFCF4A, 0xFF9420, 0xD8501A};
     static final int[] BOARD = {0x2F6B4C, 0x1F4A36};
+    /** Светлая краска корпуса: холодный серо-белый, в тени — в сторону стали. */
+    static final int[] HULL = {0xE6EBEF, 0xCBD3DA, 0xAEB8C2, 0x858F9B, 0x606A76, 0x3F4751};
+    /** Дерево — палитра спрайтов предметов (ItemSprites, «wood»). */
+    static final int[] WOOD = {0xD9B27C, 0xB98A54, 0x946839, 0x6E4A28, 0x4C321C, 0x2C1C10};
 
     enum Face { UP, DOWN, EAST, NORTH, WEST, SOUTH }
 
@@ -104,7 +108,11 @@ public class GaussModel {
         /** Пламя: светится целиком, к верху краснее. */
         FLAME,
         /** Колбы с маной и с электролитом: жидкость светится, над ней пустое стекло. */
-        FLASK_MANA, FLASK_RED
+        FLASK_MANA, FLASK_RED,
+        /** Доска вдоль Z: волокна полосами. */
+        WOOD,
+        /** Светлый крашеный корпус и тёмный металл без осветления (рельса). */
+        HULL, DARK
     }
 
     static final class Cube {
@@ -189,6 +197,8 @@ public class GaussModel {
     static boolean PLATES = false;
     /** Светлая раскраска малых артефактов: металл на тон светлее, обводка граней мягкая — в слоте она дробила форму. */
     static boolean LIGHT = false;
+    /** Вместе с LIGHT: сталь ещё на тон светлее (рельса — светлый корпус против тёмного гаусса). */
+    static boolean STEEL_BRIGHT = false;
 
     /** Размер предмета в руке от первого лица, в пикселях: один у артефактов и частей брони, крупнее закрывает угол экрана. */
     static final double FIRST_PERSON = 6.5;
@@ -644,10 +654,12 @@ public class GaussModel {
                 case STEEL -> STEEL;
                 case BRASS -> BRASS;
                 case COPPER -> COPPER;
+                case HULL -> HULL;
+                case DARK -> GUNMETAL;
                 default -> null;
             };
             if (metal != null) {
-                int up = f == Face.UP || q.mat == Mat.GUNMETAL || q.mat == Mat.BRASS ? base - 1 : base;
+                int up = f == Face.UP || q.mat == Mat.GUNMETAL || q.mat == Mat.BRASS || q.mat == Mat.HULL || STEEL_BRIGHT && q.mat == Mat.STEEL ? base - 1 : base;
                 return edge ? mix(tone(metal, up), tone(metal, up + 1), 0.45) : tone(metal, up);
             }
         }
@@ -780,6 +792,12 @@ public class GaussModel {
             case FIELD_RAW:
                 glow[0] = true;
                 return ARC[(y + x) % 3 == 0 ? 3 : (f == Face.NORTH || f == Face.SOUTH) && midA ? 1 : 2];
+            case HULL:
+                return tone(HULL, t);
+            case DARK:
+                return tone(GUNMETAL, t);
+            case WOOD:
+                return tone(WOOD, base - 1 + ((f == Face.UP || f == Face.DOWN ? x : y) % 2));
             case PCB:
                 if (side && midB && a % 3 == 1) {
                     return BRASS[1];
@@ -895,7 +913,7 @@ public class GaussModel {
      * прибавляется к основе, а не заменяет её: полный цвет в обоих слоях удваивался, и голубой выходил белым.
      * Сумма долей — 1, поэтому на свету видно ровно цвет палитры, в темноте тот же оттенок чуть тусклее.
      */
-    static final double GLOW_BASE = 0.25;
+    static double GLOW_BASE = 0.25;
 
     /** У кристаллов фокусов свечение слабее: среди них есть светлые, а шейдерпак яркое выбеливает. */
     static double glowBase(Cube q) {
@@ -1121,8 +1139,6 @@ public class GaussModel {
         Arrays.fill(depth, Double.NEGATIVE_INFINITY);
         double cy = Math.cos(Math.toRadians(yaw)), sy = Math.sin(Math.toRadians(yaw));
         double cp = Math.cos(Math.toRadians(pitch)), sp = Math.sin(Math.toRadians(pitch));
-        // Центр кадра — середина модели.
-        double mx = CENTER[0], my = CENTER[1], mz = CENTER[2];
         boolean[] glow = new boolean[1];
         for (Cube q : CUBES) {
             if (!look.visible(q.bone)) {
@@ -1146,7 +1162,7 @@ public class GaussModel {
                     nrm = new double[]{(p1[0] - p0[0]) / len, (p1[1] - p0[1]) / len, (p1[2] - p0[2]) / len};
                 }
                 double[] rn = rot(nrm[0], nrm[1], nrm[2], cy, sy, cp, sp);
-                if (rn[2] <= 0.001) {
+                if (!EYE && rn[2] <= 0.001) {
                     continue;
                 }
                 double light = 0.62 + 0.38 * Math.max(0, rn[0] * -0.35 + rn[1] * 0.6 + rn[2] * 0.72);
@@ -1172,7 +1188,7 @@ public class GaussModel {
                             double[] wp = turn(q, q.x - k + lx * (q.w + 2 * k) / q.w, q.y - k + ly * (q.h + 2 * k) / q.h,
                                     q.z - k + lz * (q.d + 2 * k) / q.d, true);
                             wp = posed(q.bone, wp);
-                            double[] v = rot(wp[0] - mx, wp[1] - my, wp[2] - mz, cy, sy, cp, sp);
+                            double[] v = project(wp, cy, sy, cp, sp);
                             corners[cnr] = new double[]{W / 2.0 + v[0] * scale, H / 2.0 - v[1] * scale, v[2]};
                         }
                         fill(img, depth, corners, rgb);
@@ -1183,7 +1199,34 @@ public class GaussModel {
         return img;
     }
 
+    /**
+     * Точный вид из игры вместо поворота yaw/pitch: матрица 3×4 из координат файла в координаты кадра (зритель на +Z).
+     * EYE — перспектива: зритель в начале координат смотрит в −Z, как камера от первого лица.
+     */
+    static double[] VIEW;
+    static boolean EYE;
+
+    /** Точка модели на кадре: {x, y, глубина}. */
+    static double[] project(double[] p, double cy, double sy, double cp, double sp) {
+        if (VIEW == null) {
+            return rot(p[0] - CENTER[0], p[1] - CENTER[1], p[2] - CENTER[2], cy, sy, cp, sp);
+        }
+        double[] v = rot(p[0], p[1], p[2], cy, sy, cp, sp);
+        for (int i = 0; i < 3; i++) {
+            v[i] += VIEW[i * 4 + 3];
+        }
+        if (EYE) {
+            double z = Math.max(1e-3, -v[2]);
+            return new double[]{v[0] / z, v[1] / z, 1 / z};
+        }
+        return v;
+    }
+
     static double[] rot(double x, double y, double z, double cy, double sy, double cp, double sp) {
+        if (VIEW != null) {
+            return new double[]{VIEW[0] * x + VIEW[1] * y + VIEW[2] * z, VIEW[4] * x + VIEW[5] * y + VIEW[6] * z,
+                    VIEW[8] * x + VIEW[9] * y + VIEW[10] * z};
+        }
         double x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
         double y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
         return new double[]{x1, y2, z2};
