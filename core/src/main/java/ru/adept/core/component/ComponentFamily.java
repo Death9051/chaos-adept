@@ -11,6 +11,7 @@ public enum ComponentFamily {
     COIL("coil", Nature.BOTH),
     CAPACITOR("capacitor", Nature.BOTH),
     FRAME("frame", Nature.TECH),
+    ARMOR_PANEL("armor_panel", Nature.TECH),
     RADIATOR("radiator", Nature.TECH),
     NOZZLE("nozzle", Nature.TECH),
     ACTUATOR("actuator", Nature.BOTH),

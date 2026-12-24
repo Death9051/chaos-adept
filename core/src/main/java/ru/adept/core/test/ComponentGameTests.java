@@ -24,7 +24,7 @@ public final class ComponentGameTests {
 
     @GameTest(template = "empty")
     public static void componentSetComplete(GameTestHelper helper) {
-        helper.assertTrue(ModComponents.all().size() == 66, "Ожидалось 66 компонентов, есть " + ModComponents.all().size());
+        helper.assertTrue(ModComponents.all().size() == 69, "Ожидалось 69 компонентов, есть " + ModComponents.all().size());
         for (ComponentFamily family : ComponentFamily.values()) {
             for (ComponentVariant variant : ComponentVariant.values()) {
                 boolean expected = family.variants().contains(variant);
@@ -61,10 +61,13 @@ public final class ComponentGameTests {
         var commands = helper.getLevel().getServer().getCommands();
         commands.performPrefixedCommand(source, "adept component coil 2 magic 5");
         commands.performPrefixedCommand(source, "adept component wiring 3");
+        commands.performPrefixedCommand(source, "adept component armor_panel 2 7");
         int coils = player.getInventory().countItem(ModComponents.get(ComponentFamily.COIL, 2, ComponentVariant.MAGIC));
         int wiring = player.getInventory().countItem(ModComponents.get(ComponentFamily.WIRING, 3, ComponentVariant.TECH));
+        int panels = player.getInventory().countItem(ModComponents.get(ComponentFamily.ARMOR_PANEL, 2, ComponentVariant.TECH));
         helper.assertTrue(coils == 5, "Магических катушек II выдано " + coils + " вместо 5");
         helper.assertTrue(wiring == 16, "Проводки III выдано " + wiring + " вместо 16");
+        helper.assertTrue(panels == 7, "Бронепанелей II выдано " + panels + " вместо 7");
         helper.succeed();
     }
 }

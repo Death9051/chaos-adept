@@ -23,6 +23,7 @@ public class ComponentNames {
             new Family("coil", "both", 'f', "катушка", "Coil", CU_AG_EL),
             new Family("capacitor", "both", 'm', "конденсатор", "Capacitor", BR_DU_TI),
             new Family("frame", "tech", 'f', "рама", "Frame", BR_ST_TI),
+            new Family("armor_panel", "tech", 'f', "бронепанель", "Armor Panel", BR_ST_TI),
             new Family("radiator", "tech", 'm', "радиатор", "Radiator", CU_DU_TI),
             new Family("nozzle", "tech", 'n', "сопло", "Nozzle", BR_ST_TI),
             new Family("actuator", "both", 'f', "шестерня", "Gear", BR_ST_TI),
