@@ -589,6 +589,24 @@ public class RailModel extends GaussModel {
         pack();
     }
 
+    /** Центры сегментов для камеры мастерской: середина габарита по всем обликам, координаты файла (X в игре отражён). */
+    static void centers() {
+        for (String s : SEGMENTS) {
+            double[] e = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9};
+            for (Cube q : CUBES) {
+                if (q.bone.startsWith(s + "_")) {
+                    double[] b = bounds(q);
+                    for (int a = 0; a < 3; a++) {
+                        e[a] = Math.min(e[a], b[a]);
+                        e[a + 3] = Math.max(e[a + 3], b[a + 3]);
+                    }
+                }
+            }
+            System.out.printf(Locale.ROOT, "  %s: центр %.0f %.0f %.0f, размер %.0f×%.0f×%.0f%n", s, (e[0] + e[3]) / 2, (e[1] + e[4]) / 2, (e[2] + e[5]) / 2,
+                    e[3] - e[0], e[4] - e[1], e[5] - e[2]);
+        }
+    }
+
     public static void main(String[] args) throws IOException {
         Path assets = Path.of(args.length > 0 ? args[0] : "core/src/main/resources/assets/adept_core");
         setup();
@@ -602,6 +620,7 @@ public class RailModel extends GaussModel {
         Files.writeString(assets.resolve("models/item/rail_gun.json"), "{\n  \"parent\": \"minecraft:builtin/entity\",\n  \"gui_light\": \"front\",\n  \"display\": {\n"
                 + String.join(",\n", lines) + "\n  }\n}\n", StandardCharsets.UTF_8);
         System.out.println("Кубов: " + CUBES.size() + ", костей: " + BONES.size() + ", текстура " + texW + "×" + texH);
+        centers();
         if (args.length > 1) {
             Path preview = Path.of(args[1]);
             ImageIO.write(railSheet("Рельса: облик по ступеням (все сегменты разом), слева — от дула, справа — сбоку", List.of(
