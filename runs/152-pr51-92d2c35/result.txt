@@ -1,2 +1,0 @@
-build=cancelled servertest=cancelled clienttest=cancelled fullpack=cancelled
-branch=core/slice4-foci pr=51 sha=92d2c35b01835afeddbbf34437f061d24b4cf770 run=152
