@@ -179,7 +179,7 @@ public final class TableActions {
         }
         cost.pay(player);
         ItemStack gun = new ItemStack(ModItems.RAIL_GUN.get());
-        ru.adept.core.artifact.RailGunItem.setCharge(gun, ru.adept.core.artifact.RailGunItem.capacity());
+        ru.adept.core.artifact.RailGunItem.setCharge(gun, ru.adept.core.artifact.RailGunItem.capacity(gun));
         give(player, gun);
         boolean first = p.step(RAIL_BUILT) == 0;
         if (first) {
