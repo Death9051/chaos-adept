@@ -11,6 +11,8 @@ import ru.adept.core.AdeptCore;
 import ru.adept.core.artifact.GaussGunItem;
 import ru.adept.core.artifact.GaussLook;
 import ru.adept.core.artifact.GaussLook.Segment;
+import ru.adept.core.component.ComponentFamily;
+import ru.adept.core.component.ComponentItem;
 import ru.adept.core.data.ArtifactProgress;
 import ru.adept.core.registry.ModItems;
 import ru.adept.core.registry.ModRegistries;
@@ -157,6 +159,50 @@ public final class GaussUpgradeGameTests {
         helper.assertTrue(GaussUpgrades.unlock(player, first) == TableActions.Result.OK, "Ступень клинка с компонентами");
         helper.assertTrue(TableActions.progress(player).step(Segment.BLADE_DRIVE.key(0)) == 1, "Ступень клинка не записана");
         helper.assertTrue(player.getInventory().isEmpty(), "Компоненты не списаны");
+        helper.succeed();
+    }
+
+    /** Количество предметов компонента в цене узла. */
+    private static int inCost(Node node, ComponentFamily family, int rank) {
+        int count = 0;
+        for (ItemStack stack : GaussUpgrades.cost(node).items()) {
+            if (stack.getItem() instanceof ComponentItem item && item.family() == family && item.rank() == rank) {
+                count += stack.getCount();
+            }
+        }
+        return count;
+    }
+
+    @GameTest(template = "empty")
+    public static void heavyArmorCostsArmorPanels(GameTestHelper helper) {
+        Node helmet = new Node(Segment.HEAVY_HELMET, 0, 1);
+        helper.assertTrue(inCost(helmet, ComponentFamily.ARMOR_PANEL, 1) == 3 && inCost(helmet, ComponentFamily.SENSOR, 1) == 1,
+                "Шлем I: ожидалось 3 бронепанели и 1 датчик");
+        Node chest = new Node(Segment.HEAVY_CHEST, 0, 3);
+        helper.assertTrue(inCost(chest, ComponentFamily.ARMOR_PANEL, 3) == 6 && inCost(chest, ComponentFamily.FRAME, 3) == 2,
+                "Нагрудник III: ожидалось 6 бронепанелей и 2 рамы");
+        Node arms = new Node(Segment.HEAVY_ARMS, 1, 3);
+        helper.assertTrue(inCost(arms, ComponentFamily.ARMOR_PANEL, 3) == 6 && inCost(arms, ComponentFamily.ACTUATOR, 3) == 2,
+                "Руки III: ожидалось 6 бронепанелей и 2 шестерни");
+        Node apex = GaussUpgrades.apex(Segment.HEAVY_CHEST);
+        helper.assertTrue(inCost(apex, ComponentFamily.ARMOR_PANEL, 3) == inCost(apex, ComponentFamily.FRAME, 3)
+                && inCost(apex, ComponentFamily.ARMOR_PANEL, 3) > 0, "Вершина нагрудника: бронепанели и рамы поровну");
+        for (int path = 0; path < 2; path++) {
+            for (int step = 1; step <= 3; step++) {
+                helper.assertTrue(inCost(new Node(Segment.HEAVY_HELMET, path, step), ComponentFamily.FRAME, step) == 0
+                        && inCost(new Node(Segment.HEAVY_ARMS, path, step), ComponentFamily.FRAME, step) == 0,
+                        "В цене шлема или рук осталась рама вместо бронепанели");
+            }
+        }
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setData(ModRegistries.ARTIFACT_PROGRESS, TableActions.progress(player).withStep(TableActions.HEAVY_BUILT, 1));
+        helper.assertTrue(GaussUpgrades.unlock(player, helmet) == TableActions.Result.NOT_ENOUGH, "Шлем I без компонентов");
+        for (ItemStack stack : GaussUpgrades.cost(helmet).items()) {
+            player.getInventory().add(stack.copy());
+        }
+        helper.assertTrue(GaussUpgrades.unlock(player, helmet) == TableActions.Result.OK, "Шлем I с бронепанелями");
+        helper.assertTrue(player.getInventory().isEmpty(), "Бронепанели не списаны");
         helper.succeed();
     }
 }
