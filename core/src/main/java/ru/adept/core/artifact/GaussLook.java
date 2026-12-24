@@ -16,8 +16,7 @@ import ru.adept.core.data.ArtifactProgress;
 public final class GaussLook {
     /**
      * Сегмент артефакта: id кости и ключа прогресса, путь основы, путь деталей, два семейства компонентов
-     * (основное и второе). Семейства — «Материалы», «Компоненты по артефактам»; бронепанели в коде пока нет,
-     * у брони её заменяет каркас.
+     * (основное и второе). Семейства — «Материалы», «Семейства по сегментам».
      */
     public static final class Segment {
         public static final Segment BARREL = new Segment(0, 0, "barrel", "boost", "tempo", ComponentFamily.COIL, ComponentFamily.FRAME);
@@ -34,9 +33,9 @@ public final class GaussLook {
         public static final Segment BLADE_CONTOUR = new Segment(1, 4, "contour", "reserve", "absorb", ComponentFamily.MANA_CIRCUIT, ComponentFamily.MATRIX);
         public static final Segment BLADE_SYNC = new Segment(1, 5, "sync", "threshold", "feedback", ComponentFamily.CONTROL_BOARD, ComponentFamily.MANA_CIRCUIT);
 
-        public static final Segment HEAVY_HELMET = new Segment(2, 0, "helmet", "damping", "cleanse", ComponentFamily.FRAME, ComponentFamily.SENSOR);
-        public static final Segment HEAVY_CHEST = new Segment(2, 1, "chest", "bastion", "repair", ComponentFamily.FRAME, ComponentFamily.FRAME);
-        public static final Segment HEAVY_ARMS = new Segment(2, 2, "arms", "repel", "intercept", ComponentFamily.ACTUATOR, ComponentFamily.FRAME);
+        public static final Segment HEAVY_HELMET = new Segment(2, 0, "helmet", "damping", "cleanse", ComponentFamily.ARMOR_PANEL, ComponentFamily.SENSOR);
+        public static final Segment HEAVY_CHEST = new Segment(2, 1, "chest", "bastion", "repair", ComponentFamily.ARMOR_PANEL, ComponentFamily.FRAME);
+        public static final Segment HEAVY_ARMS = new Segment(2, 2, "arms", "repel", "intercept", ComponentFamily.ACTUATOR, ComponentFamily.ARMOR_PANEL);
         public static final Segment HEAVY_LEGS = new Segment(2, 3, "legs", "stability", "mobility", ComponentFamily.ACTUATOR, ComponentFamily.SPRING);
         public static final Segment HEAVY_REACTOR = new Segment(2, 4, "reactor", "capacity", "recuperation", ComponentFamily.CAPACITOR, ComponentFamily.RADIATOR);
         public static final Segment HEAVY_RUNE = new Segment(2, 5, "rune", "absorb", "saturation", ComponentFamily.MANA_CIRCUIT, ComponentFamily.CONTROL_BOARD);
