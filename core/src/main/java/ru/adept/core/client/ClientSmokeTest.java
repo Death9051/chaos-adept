@@ -86,6 +86,11 @@ public final class ClientSmokeTest {
             new Scene("armor_final", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("armor_back", 22.5, 1.2, 2.5, 0, 0, false),
             new Scene("armor_worn", 22.5, 1.0, 2.5, 0, 0, false),
+            // Части брони в слотах инвентаря (прототип и финал), в руке и на земле.
+            new Scene("armor_slots_proto", 22.5, 0.0, 2.5, 0, 0, true),
+            new Scene("armor_slots_final", 22.5, 0.0, 2.5, 0, 0, true),
+            new Scene("armor_items_first", 22.5, 0.0, 2.5, 0, 0, true),
+            new Scene("armor_items_third", 22.5, 0.0, 0.5, 0, 0, false),
             new Scene("blade_table", 22.5, 1.0, 2.5, 0, 0, true),
             new Scene("armor_table", 22.5, 1.0, 2.5, 0, 0, true),
             new Scene("armor_table_whole", 22.5, 1.0, 2.5, 0, 0, true),

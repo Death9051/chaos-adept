@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 
 /**
  * Генератор спрайтов остальных предметов 16×16 и их моделей: литьё, грубые детали, узлы, души, артефакты, трофеи,
- * значки брони. Карты — items.txt, правила — docs/context/models.md, «Спрайты предметов».
+ * значок лёгкой брони. Карты — items.txt, правила — docs/context/models.md, «Спрайты предметов».
  * Палитры общие: материалы из ComponentSprites, кристаллы и металлы из FocusSprites, недостающие — в EXTRA.
  *
  * Запуск из корня репозитория (Java 22+, соседние генераторы подхватываются сами):
@@ -54,7 +54,7 @@ public class ItemSprites {
         GROUPS.put("Души", List.of("soul_core", "glass_soul_vessel", "quartz_soul_vessel"));
         GROUPS.put("Артефакты", List.of("key", "resonator", "accumulator", "soul_cauldron", "camp"));
         GROUPS.put("Трофеи", List.of("commander_order", "hero_banner", "hero_emblem"));
-        GROUPS.put("Броня", List.of("heavy_helmet", "heavy_chestplate", "heavy_leggings", "light_chestplate"));
+        GROUPS.put("Броня", List.of("light_chestplate"));
         GROUPS.put("Бронепанель", List.of("armor_panel_1", "armor_panel_2", "armor_panel_3"));
     }
 
@@ -274,7 +274,7 @@ public class ItemSprites {
                 g.setColor(new Color(0x26262B));
                 Matcher m = Pattern.compile("\"item\\.adept_core\\." + id + "\": \"([^\"]*)\"").matcher(lang);
                 String name = PANEL_NAMES.containsKey(id) ? PANEL_NAMES.get(id) : m.find() ? m.group(1) : id;
-                name = name.replace("Пластина брони: ", "").replace(" тяжёлой брони (прототип)", "").replace("Лёгкий экзокостюм: ", "Экзо: ").replace(" для душ", "");
+                name = name.replace("Пластина брони: ", "").replace("Лёгкий экзокостюм: ", "Экзо: ").replace(" для душ", "");
                 g.drawString(name, x, y + cell + 12);
             }
             y += row;

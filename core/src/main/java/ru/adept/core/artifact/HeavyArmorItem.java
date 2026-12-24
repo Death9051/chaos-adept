@@ -41,11 +41,23 @@ public class HeavyArmorItem extends ArmorItem implements software.bernie.geckoli
         super(material, type, properties);
     }
 
-    /** Модель брони на игроке — GeckoLib; облик по сегментам лежит в данных предмета ({@link GaussLook}). */
+    /**
+     * Модель брони — GeckoLib, одна и та же на игроке и у предмета (слот, рука, земля); у предмета видна только своя
+     * часть. Облик по сегментам лежит в данных предмета ({@link GaussLook}).
+     */
     @Override
     public void createGeoRenderer(java.util.function.Consumer<software.bernie.geckolib.animatable.client.GeoRenderProvider> consumer) {
         consumer.accept(new software.bernie.geckolib.animatable.client.GeoRenderProvider() {
             private software.bernie.geckolib.renderer.GeoArmorRenderer<?> renderer;
+            private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer item;
+
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+                if (item == null) {
+                    item = new ru.adept.core.client.HeavyPartRenderer(getType());
+                }
+                return item;
+            }
 
             @Override
             public <T extends net.minecraft.world.entity.LivingEntity> net.minecraft.client.model.HumanoidModel<?> getGeoArmorRenderer(

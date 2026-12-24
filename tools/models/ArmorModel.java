@@ -88,6 +88,22 @@ public class ArmorModel extends GaussModel {
         legs();
         reactor();
         rune();
+        lining();
+    }
+
+    /**
+     * Подкладка прототипа: на игроке части держит тело, а у предмета в слоте они висели бы в воздухе.
+     * Кости с {@code _item} в имени ядро рисует только у предмета; у закрытых ступеней поддоспешник свой.
+     */
+    static void lining() {
+        on("armorHead", "helmet_base0_item");
+        c(Mat.GUNMETAL, 16, 62, 1, -7, 14);
+        c(Mat.GUNMETAL, 16, 50, 12, 7, 1);
+        sym(box(Mat.GUNMETAL, 7, 50, -7, 1, 12, 14));
+        on("armorBody", "chest_base0_item");
+        faceted(Mat.GUNMETAL, 25.4, 21, 9, 5, 3);
+        sides("arms_base0_item", "Arm", () -> box(Mat.GUNMETAL, 9, 27, -3, 6, 19, 6));
+        sides("legs_base0_item", "Leg", () -> box(Mat.GUNMETAL, 1, 2, -3, 6, 22, 6));
     }
 
     /**

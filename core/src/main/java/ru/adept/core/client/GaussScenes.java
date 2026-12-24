@@ -32,6 +32,9 @@ final class GaussScenes {
     /** Почти всё открыто, вершины прицела нет: на экране стола она доступна. */
     static final int ALMOST = GaussLook.with(FINAL, Segment.SCOPE, 3, 2, false);
 
+    private static final String[] ARMOR = {"heavy_helmet", "heavy_chestplate", "heavy_leggings"};
+    private static final String[] ARMOR_SLOTS = {"armor.head", "armor.chest", "armor.legs"};
+
     private GaussScenes() {
     }
 
@@ -73,6 +76,34 @@ final class GaussScenes {
                 run(server, "item replace entity @p armor.chest with adept_core:heavy_chestplate");
                 run(server, "item replace entity @p armor.legs with adept_core:heavy_leggings");
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            }
+            // Части брони предметами: те же надеты на игроке — видно, что слот и игрок не мешают друг другу.
+            case "armor_slots_proto", "armor_slots_final" -> {
+                run(server, "clear @p");
+                run(server, "gamemode survival @p");
+                run(server, "adept artifact heavy @p " + (scene.endsWith("proto") ? "0 0 0" : "3 3 1"));
+                for (int i = 0; i < ARMOR.length; i++) {
+                    run(server, "item replace entity @p " + ARMOR_SLOTS[i] + " with adept_core:" + ARMOR[i]);
+                    run(server, "item replace entity @p inventory." + (i + 9) + " with adept_core:" + ARMOR[i]);
+                    run(server, "item replace entity @p hotbar." + (i + 3) + " with adept_core:" + ARMOR[i]);
+                }
+            }
+            // Части брони в руке и на земле.
+            case "armor_items_first", "armor_items_third" -> {
+                run(server, "kill @e[tag=gauss_show]");
+                run(server, "clear @p");
+                run(server, "adept artifact heavy @p 3 3 1");
+                boolean third = scene.endsWith("third");
+                run(server, "item replace entity @p hotbar.0 with adept_core:" + (third ? "heavy_chestplate" : "heavy_helmet"));
+                for (int i = 0; i < ARMOR.length; i++) {
+                    run(server, String.format(Locale.ROOT, "summon minecraft:item %.1f %.1f %.1f {NoGravity:1b,PickupDelay:32767,Age:-32768,"
+                                    + "Tags:[\"gauss_show\"],Item:{id:\"adept_core:%s\",count:1,components:{\"minecraft:custom_data\":{look:%d}}}}",
+                            o.getX() + 23.5 - i, o.getY() + 0.9, o.getZ() + (third ? 1.5 : 4.5), ARMOR[i], FINAL));
+                }
+                if (mc.player != null) {
+                    mc.player.getInventory().selected = 0;
+                }
+                mc.options.setCameraType(third ? CameraType.THIRD_PERSON_FRONT : CameraType.FIRST_PERSON);
             }
             case "blade_table" -> {
                 // Два фокуса в гнёздах (один треснул) и два в инвентаре — чтобы была видна полоса гнёзд.
@@ -165,6 +196,10 @@ final class GaussScenes {
      * анимация доходит до середины и замирает, ванильный взмах руки держится на своей середине — видно, как они складываются.
      */
     static void tick(Minecraft mc, String scene, int ticks) {
+        // Инвентарь открывается, когда клиент уже знает о режиме выживания: иначе откроется окно творческого.
+        if (scene.startsWith("armor_slots") && ticks == 15 && mc.player != null) {
+            mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+        }
         if (!scene.startsWith(ANIM) || mc.player == null || mc.getSingleplayerServer() == null) {
             return;
         }
@@ -229,6 +264,14 @@ final class GaussScenes {
                 run(server, "item replace entity @p armor.head with minecraft:air");
                 run(server, "item replace entity @p armor.chest with minecraft:air");
                 run(server, "item replace entity @p armor.legs with minecraft:air");
+            }
+            case "armor_slots_proto", "armor_slots_final", "armor_items_first", "armor_items_third" -> {
+                mc.setScreen(null);
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                run(server, "kill @e[tag=gauss_show]");
+                run(server, "clear @p");
+                run(server, "gamemode creative @p");
+                run(server, "item replace entity @p hotbar.0 with adept_core:energy_blade");
             }
             case "armor_back" -> run(server, "kill @e[tag=gauss_show]");
             case "gauss_table_apex" -> {
