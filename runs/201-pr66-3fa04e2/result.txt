@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=core/rail pr=66 sha=3fa04e2ddfa456b35b3e913970f1fae9e3316a1f run=201
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
