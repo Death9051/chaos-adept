@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=claude/artifact-models pr=63 sha=b3610598aed33c47a7825d26ba02ef7e7e49ace0 run=195
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
