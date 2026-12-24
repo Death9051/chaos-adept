@@ -87,8 +87,8 @@ public class GaussUpgradeScreen extends Screen {
                         {0, 15, 19, 1.8f, 118}, {0, 10, -1.5f, 1.9f, 118}, {0, 26, 3, 1.8f, 118}},
                 new float[]{0, 18, -9, 1.0f, 118}, 0f, 5.4f, 2.6f);
         public static final Subject RAIL = new Subject("rail", GaussLook.RAIL, () -> new ItemStack(ModItems.RAIL_GUN.get()),
-                new float[][]{{0, 19, -42, 1.5f, 118}, {0, 24, -9, 1.9f, 118}, {0, 12, 18, 1.9f, 118},
-                        {0, 18, 6, 1.9f, 118}, {0, 10, -30, 1.8f, 118}, {0, 29, 3, 1.9f, 118}},
+                new float[][]{{0, 20, -37, 1.5f, 118}, {0, 10, -14, 1.6f, 118}, {0, 15, 20, 1.6f, 118},
+                        {0, 14, -1, 1.9f, 118}, {0, 8, -34, 1.8f, 118}, {0, 32, 3, 1.9f, 118}},
                 new float[]{0, 18, -16, 1.0f, 118}, 0f, 6.4f, 2.6f);
         public static final Subject BLADE = new Subject("blade", GaussLook.BLADE, () -> new ItemStack(ModItems.ENERGY_BLADE.get()),
                 new float[][]{{0, 46, 0, 1.5f, 20}, {0, 21, 0, 2.6f, 20}, {0, 3, 0, 2.8f, 20},
