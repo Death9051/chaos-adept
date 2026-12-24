@@ -1,0 +1,2 @@
+build=success servertest=cancelled clienttest=cancelled fullpack=cancelled
+branch=claude/rail-gun-model pr=65 sha=13b77e4208d6906e31a3e140bdeac12194283339 run=198
