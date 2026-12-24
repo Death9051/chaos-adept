@@ -1,0 +1,162 @@
+[24Dec2026 16:29:48.606] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.264, --fml.neoFormVersion, 20240808.144430]
+[24Dec2026 16:29:48.608] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[24Dec2026 16:29:48.611] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[24Dec2026 16:29:48.712] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[24Dec2026 16:29:48.747] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[24Dec2026 16:29:49.026] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 4 dependencies adding them to mods collection
+[24Dec2026 16:29:49.028] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		GeckoLib 4 4.9.3 (geckolib)
+		Minecraft 1.21.1 (minecraft)
+		Naturalist 2.0.7 (naturalist)
+		NeoForge 21.1.264 (neoforge)
+		Player Animation Library 1.1.6+mc.1.21.1 (player_animation_library)
+		Сюжет 0.1.0 (adept_story)
+		Ядро 0.1.0 (adept_core)
+[24Dec2026 16:29:49.810] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[24Dec2026 16:29:49.828] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[24Dec2026 16:29:49.918] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[24Dec2026 16:29:51.537] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[24Dec2026 16:29:57.965] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[24Dec2026 16:29:57.968] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[24Dec2026 16:29:57.971] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[24Dec2026 16:29:57.972] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[24Dec2026 16:29:57.973] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[24Dec2026 16:29:58.065] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.264, for MC 1.21.1
+[24Dec2026 16:29:58.153] [modloading-worker-0/INFO] [ru.adept.core.AdeptCore/]: Ядро загружено, версия 0.1.0
+[24Dec2026 16:29:58.206] [modloading-worker-0/INFO] [ru.adept.story.AdeptStory/]: Сюжет загружен, версия 0.1.0
+[24Dec2026 16:29:58.986] [main/ERROR] [net.minecraft.server.dedicated.Settings/]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?]
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?]
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?]
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261) ~[?:?]
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?]
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?]
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420) ~[?:?]
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:38) ~[neoforge-21.1.264.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:132) ~[neoforge-21.1.264.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[neoforge-21.1.264.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:125) ~[neoforge-21.1.264.jar%23126!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[24Dec2026 16:29:59.014] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[24Dec2026 16:29:59.061] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/chaos-adept/chaos-adept/story/build/moddev/artifacts/neoforge-21.1.264.jar%23126!/assets/.mcassetsroot' uses unexpected schema
+[24Dec2026 16:29:59.062] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/chaos-adept/chaos-adept/story/build/moddev/artifacts/neoforge-21.1.264.jar%23126!/data/.mcassetsroot' uses unexpected schema
+[24Dec2026 16:29:59.072] [main/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [adept_story, adept_core]
+[24Dec2026 16:30:00.487] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1403 recipes
+[24Dec2026 16:30:00.724] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1440 advancements
+[24Dec2026 16:30:00.727] [main/INFO] [ru.adept.core.AdeptCore/]: Пулы имён: деревень 32, командиров 24
+[24Dec2026 16:30:00.729] [main/INFO] [ru.adept.story.AdeptStory/]: Журнал: 55 записей; ждут событий следующих срезов: [final_outcome, pillar_defeated, pillar_materials_collected, transport_built]
+[24Dec2026 16:30:01.867] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[24Dec2026 16:30:01.910] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[24Dec2026 16:30:02.209] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 341 ms
+[24Dec2026 16:30:02.219] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Started game test server
+[24Dec2026 16:30:02.239] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[24Dec2026 16:30:02.242] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Ветка сюжета для этого мира: PUBLIC
+[24Dec2026 16:30:02.305] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 131 tests are now running at position 4076460, -59, 2822355!
+[24Dec2026 16:30:02.732] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:0' (50 tests)...
+[24Dec2026 16:30:02.895] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [                                                                                                                                   ]
+[24Dec2026 16:30:02.935] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_resonance
+[24Dec2026 16:30:02.953] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись prologue/seed
+[24Dec2026 16:30:02.962] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_threat
+[24Dec2026 16:30:02.963] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/tier_2
+[24Dec2026 16:30:02.964] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_heroes
+[24Dec2026 16:30:02.965] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_ruins
+[24Dec2026 16:30:03.038] [Server thread/INFO] [ru.adept.core.AdeptCore/]: Броненосец в тесте: масштаб 1.0
+[24Dec2026 16:30:03.040] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_pair
+[24Dec2026 16:30:03.068] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_prototype
+[24Dec2026 16:30:03.068] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/cauldron
+[24Dec2026 16:30:03.071] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_soul
+[24Dec2026 16:30:03.073] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_soul_core
+[24Dec2026 16:30:03.077] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_pair
+[24Dec2026 16:30:03.108] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/first
+[24Dec2026 16:30:03.108] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/level_1_repeat
+[24Dec2026 16:30:03.109] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/level_1_repeat
+[24Dec2026 16:30:03.109] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/level_1_repeat
+[24Dec2026 16:30:03.140] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_apex
+[24Dec2026 16:30:03.141] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_soul
+[24Dec2026 16:30:03.271] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись trader/soul_cores
+[24Dec2026 16:30:03.305] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_soul
+[24Dec2026 16:30:03.315] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_soul
+[24Dec2026 16:30:03.318] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_apex
+[24Dec2026 16:30:03.319] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_shield_broken
+[24Dec2026 16:30:03.327] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_pair
+[24Dec2026 16:30:03.327] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_prototype
+[24Dec2026 16:30:03.331] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_resonance
+[24Dec2026 16:30:03.340] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_rune
+[24Dec2026 16:30:03.480] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:1' (50 tests)...
+[24Dec2026 16:30:03.568] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                 ]
+[24Dec2026 16:30:03.618] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_shield_broken
+[24Dec2026 16:30:03.619] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_focus
+[24Dec2026 16:30:03.620] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись prologue/artifact_table
+[24Dec2026 16:30:03.785] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_threat
+[24Dec2026 16:30:03.819] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_pair
+[24Dec2026 16:30:03.830] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++ +++++++ ++++_++ _++++   _++++                                             ]
+[24Dec2026 16:30:03.873] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_threat
+[24Dec2026 16:30:03.876] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_pair
+[24Dec2026 16:30:03.876] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_prototype
+[24Dec2026 16:30:03.884] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager ResidentEntity['entity.adept_core.resident.none'/99, l='ServerLevel[Test Level]', x=4076467.50, y=-58.00, z=2822440.50] died, message: 'entity.adept_core.resident.none was slain by test-mock-player'
+[24Dec2026 16:30:03.895] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_apex
+[24Dec2026 16:30:03.912] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/first
+[24Dec2026 16:30:03.912] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/level_1_repeat
+[24Dec2026 16:30:03.913] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/level_2_first
+[24Dec2026 16:30:03.913] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/level_2_repeat
+[24Dec2026 16:30:03.980] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++                               ]
+[24Dec2026 16:30:04.063] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++                               ]
+[24Dec2026 16:30:04.145] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++                               ]
+[24Dec2026 16:30:04.190] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++                               ]
+[24Dec2026 16:30:04.228] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++                               ]
+[24Dec2026 16:30:04.338] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:2' (31 tests)...
+[24Dec2026 16:30:04.458] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                               ]
+[24Dec2026 16:30:04.468] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/rune_erased
+[24Dec2026 16:30:04.547] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись nodes/tier_2
+[24Dec2026 16:30:04.555] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_focus
+[24Dec2026 16:30:04.575] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                   ]
+[24Dec2026 16:30:04.605] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_apex
+[24Dec2026 16:30:04.613] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_prototype
+[24Dec2026 16:30:04.615] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/cauldron
+[24Dec2026 16:30:04.617] [Server thread/WARN] [ru.adept.core.AdeptCore/]: Неизвестный товар у торговца: minecraft:nope
+[24Dec2026 16:30:04.619] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_rune
+[24Dec2026 16:30:04.619] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_word
+[24Dec2026 16:30:04.619] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/rune_erased
+[24Dec2026 16:30:04.620] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_focus
+[24Dec2026 16:30:04.620] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_cracked_focus
+[24Dec2026 16:30:04.620] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись firsts/first_shield_broken
+[24Dec2026 16:30:04.630] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись ritual/first
+[24Dec2026 16:30:04.631] [Server thread/INFO] [ru.adept.story.AdeptStory/]: Журнал: запись trader/level_3
+[24Dec2026 16:30:04.632] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++   ]
+[24Dec2026 16:30:04.638] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[24Dec2026 16:30:04.639] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 131 GAME TESTS COMPLETE IN 2.332 s ======================
+[24Dec2026 16:30:04.640] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: All 131 required tests passed :)
+[24Dec2026 16:30:04.640] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================
+[24Dec2026 16:30:04.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[24Dec2026 16:30:04.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[24Dec2026 16:30:04.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[24Dec2026 16:30:05.335] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[24Dec2026 16:30:05.986] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[24Dec2026 16:30:05.988] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[24Dec2026 16:30:06.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[24Dec2026 16:30:06.001] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[24Dec2026 16:30:06.001] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[24Dec2026 16:30:06.001] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[24Dec2026 16:30:06.014] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Game test server shutting down

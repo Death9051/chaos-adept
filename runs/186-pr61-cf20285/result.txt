@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=claude/tails pr=61 sha=cf202851de74d72adea4ecc1da2b707d6d5f2058 run=186
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success
