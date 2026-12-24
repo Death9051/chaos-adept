@@ -1042,6 +1042,33 @@ public class GaussModel {
         }
     }
 
+    /**
+     * Поза для предпросмотра анимаций: кость → {поворот x, y, z, сдвиг x, y, z, масштаб x, y, z}; пусто — покой.
+     * Порядок и знаки — как у GeckoLib: масштаб, повороты X, Y, Z вокруг опоры, сдвиг, затем то же у родителя.
+     */
+    static Map<String, double[]> POSE = Map.of();
+
+    static double[] posed(String bone, double[] p) {
+        for (Bone b = BONES.get(bone); b != null; b = b.parent == null ? null : BONES.get(b.parent)) {
+            double[] v = POSE.get(b.name);
+            if (v == null) {
+                continue;
+            }
+            double x = (p[0] - b.px) * v[6], y = (p[1] - b.py) * v[7], z = (p[2] - b.pz) * v[8];
+            double t = Math.toRadians(-v[0]), c = Math.cos(t), s = Math.sin(t);
+            double y1 = y * c - z * s, z1 = y * s + z * c;
+            t = Math.toRadians(-v[1]);
+            c = Math.cos(t);
+            s = Math.sin(t);
+            double x2 = x * c - z1 * s, z2 = x * s + z1 * c;
+            t = Math.toRadians(-v[2]);
+            c = Math.cos(t);
+            s = Math.sin(t);
+            p = new double[]{x2 * c - y1 * s + b.px + v[3], x2 * s + y1 * c + b.py + v[4], z2 + b.pz + v[5]};
+        }
+        return p;
+    }
+
     /** Ортографический снимок модели: поворот вокруг Y (yaw) и наклон (pitch), градусы. */
     static BufferedImage render(Look look, double yaw, double pitch, double scale, int W, int H) {
         BufferedImage img = new BufferedImage(W, H, BufferedImage.TYPE_INT_RGB);
@@ -1073,6 +1100,12 @@ public class GaussModel {
                     case SOUTH -> new double[]{0, 0, 1};
                 };
                 nrm = turn(q, nrm[0], nrm[1], nrm[2], false);
+                if (!POSE.isEmpty()) {
+                    double[] at = {q.x + q.w / 2.0, q.y + q.h / 2.0, q.z + q.d / 2.0};
+                    double[] p0 = posed(q.bone, at), p1 = posed(q.bone, new double[]{at[0] + nrm[0], at[1] + nrm[1], at[2] + nrm[2]});
+                    double len = Math.max(1e-6, Math.hypot(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), p1[2] - p0[2]));
+                    nrm = new double[]{(p1[0] - p0[0]) / len, (p1[1] - p0[1]) / len, (p1[2] - p0[2]) / len};
+                }
                 double[] rn = rot(nrm[0], nrm[1], nrm[2], cy, sy, cp, sp);
                 if (rn[2] <= 0.001) {
                     continue;
@@ -1099,6 +1132,7 @@ public class GaussModel {
                             }
                             double[] wp = turn(q, q.x - k + lx * (q.w + 2 * k) / q.w, q.y - k + ly * (q.h + 2 * k) / q.h,
                                     q.z - k + lz * (q.d + 2 * k) / q.d, true);
+                            wp = posed(q.bone, wp);
                             double[] v = rot(wp[0] - mx, wp[1] - my, wp[2] - mz, cy, sy, cp, sp);
                             corners[cnr] = new double[]{W / 2.0 + v[0] * scale, H / 2.0 - v[1] * scale, v[2]};
                         }

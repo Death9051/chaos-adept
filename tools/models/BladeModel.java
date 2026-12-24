@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * Генератор модели энергоклинка для GeckoLib. Общие инструменты (кубы, раскраска, развёртка, geo, предпросмотр) —
- * в {@link GaussModel}; здесь только форма клинка, его анимации и листы предпросмотра.
+ * в {@link GaussModel}; здесь только форма клинка и листы предпросмотра, анимации — в {@link BladeAnimations}.
  *
  * Запуск (JDK 22+, файлы лежат рядом): {@code java tools/models/BladeModel.java <assets> [preview]}.
  *
@@ -332,34 +332,6 @@ public class BladeModel extends GaussModel {
         box(Mat.ARC, -0.5, 20, 4.2, 1, 1, 1);
     }
 
-    // Анимации: ignite — поле вырастает из эмиттера при включении; idle — лёгкая пульсация поля.
-    static final String BLADE_ANIMATIONS = """
-            {
-              "format_version": "1.8.0",
-              "animations": {
-                "ignite": {
-                  "animation_length": 0.35,
-                  "bones": {
-                    "emitter_base0_field": {"scale": {"0.0": [1, 0, 1], "0.25": [1.15, 1.05, 1], "0.35": [1, 1, 1]}},
-                    "emitter_base1_field": {"scale": {"0.0": [1, 0, 1], "0.25": [1.15, 1.05, 1], "0.35": [1, 1, 1]}},
-                    "emitter_base2_field": {"scale": {"0.0": [1, 0, 1], "0.25": [1.15, 1.05, 1], "0.35": [1, 1, 1]}},
-                    "emitter_base3_field": {"scale": {"0.0": [1, 0, 1], "0.25": [1.15, 1.05, 1], "0.35": [1, 1, 1]}}
-                  }
-                },
-                "idle": {
-                  "loop": true,
-                  "animation_length": 1.2,
-                  "bones": {
-                    "emitter_base0_field": {"scale": {"0.0": [1, 1, 1], "0.15": [1.2, 0.97, 1], "0.3": [0.9, 1.02, 1], "0.6": [1.15, 0.98, 1], "0.9": [0.95, 1.01, 1], "1.2": [1, 1, 1]}},
-                    "emitter_base1_field": {"scale": {"0.0": [1, 1, 1], "0.6": [1.06, 1, 1], "1.2": [1, 1, 1]}},
-                    "emitter_base2_field": {"scale": {"0.0": [1, 1, 1], "0.6": [1.04, 1, 1], "1.2": [1, 1, 1]}},
-                    "emitter_base3_field": {"scale": {"0.0": [1, 1, 1], "0.6": [1.03, 1, 1], "1.2": [1, 1, 1]}}
-                  }
-                }
-              }
-            }
-            """;
-
     /** Лист: столбцы — состояния, клинок стоит лезвием вверх. */
     static BufferedImage bladeSheet(String title, List<Shot> shots) {
         int cw = 250, ch = 560, head = 34;
@@ -401,7 +373,6 @@ public class BladeModel extends GaussModel {
         Files.createDirectories(assets.resolve("textures/artifact"));
         Files.createDirectories(assets.resolve("animations/item"));
         Files.writeString(assets.resolve("geo/item/energy_blade.geo.json"), geoJson(), StandardCharsets.UTF_8);
-        writeNew(assets.resolve("animations/item/energy_blade.animation.json"), BLADE_ANIMATIONS);
         ImageIO.write(texture, "png", assets.resolve("textures/artifact/energy_blade.png").toFile());
         ImageIO.write(glowmask, "png", assets.resolve("textures/artifact/energy_blade_glowmask.png").toFile());
         System.out.println("Кубов: " + CUBES.size() + ", костей: " + BONES.size() + ", текстура " + texW + "×" + texH);

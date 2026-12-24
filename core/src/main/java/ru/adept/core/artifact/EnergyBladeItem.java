@@ -36,7 +36,6 @@ import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
@@ -58,8 +57,8 @@ import java.util.function.Consumer;
  */
 public class EnergyBladeItem extends Item implements GeoItem {
     private static final ResourceLocation REACH_ID = ResourceLocation.fromNamespaceAndPath(AdeptCore.MOD_ID, "blade_reach");
-    private static final String ANIM_CONTROLLER = "draw";
-    private static final String ANIM_IGNITE = "ignite";
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
+    private static final RawAnimation OVERDRIVE = RawAnimation.begin().thenLoop("overdrive");
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
 
@@ -86,13 +85,15 @@ public class EnergyBladeItem extends Item implements GeoItem {
         });
     }
 
-    /** Поле лезвия всё время слегка пульсирует (idle), а при доставании и перегрузке вырастает из рукояти (ignite). */
+    /** Поле лезвия всё время слегка пульсирует (idle), в перегрузке — длинное (overdrive); действия — {@link BladeAnimController}. */
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "main", 0,
-                state -> state.setAndContinue(RawAnimation.begin().thenLoop("idle"))));
-        controllers.add(new AnimationController<>(this, ANIM_CONTROLLER, 0, state -> PlayState.STOP)
-                .triggerableAnim(ANIM_IGNITE, RawAnimation.begin().thenPlay(ANIM_IGNITE)));
+        controllers.add(new AnimationController<>(this, "main", 0, state -> {
+            ItemStack stack = state.getData(software.bernie.geckolib.constant.DataTickets.ITEMSTACK);
+            boolean over = stack != null && stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).getUnsafe().getBoolean("over");
+            return state.setAndContinue(over ? OVERDRIVE : IDLE);
+        }));
+        controllers.add(new BladeAnimController(this));
     }
 
     @Override
@@ -100,9 +101,9 @@ public class EnergyBladeItem extends Item implements GeoItem {
         return geoCache;
     }
 
-    private static void ignite(Player player, ItemStack stack) {
+    static void animate(Player player, ItemStack stack, String animation) {
         if (player instanceof ServerPlayer && player.level() instanceof ServerLevel level && stack.getItem() instanceof EnergyBladeItem blade) {
-            blade.triggerAnim(player, GeoItem.getOrAssignId(stack, level), ANIM_CONTROLLER, ANIM_IGNITE);
+            blade.triggerAnim(player, GeoItem.getOrAssignId(stack, level), BladeAnimController.NAME, animation);
         }
     }
 
@@ -223,7 +224,7 @@ public class EnergyBladeItem extends Item implements GeoItem {
                 return InteractionResultHolder.pass(stack);
             }
             if (level instanceof ServerLevel server && BladeCombat.overload(server, player, stack)) {
-                ignite(player, stack);
+                animate(player, stack, BladeAnimController.OVERLOAD);
             }
             return InteractionResultHolder.consume(stack);
         }
@@ -231,8 +232,8 @@ public class EnergyBladeItem extends Item implements GeoItem {
         if (!stats.dash() || tag.getLong("dash_until") > now) {
             return InteractionResultHolder.pass(stack);
         }
-        if (level instanceof ServerLevel server) {
-            BladeCombat.dash(server, player, stack);
+        if (level instanceof ServerLevel server && BladeCombat.dash(server, player, stack)) {
+            animate(player, stack, BladeAnimController.DASH);
         }
         return InteractionResultHolder.consume(stack);
     }
@@ -279,7 +280,7 @@ public class EnergyBladeItem extends Item implements GeoItem {
             save(stack, tag);
         }
         if (selected && !drawn) {
-            ignite(player, stack);
+            animate(player, stack, BladeAnimController.IGNITE);
         }
     }
 
