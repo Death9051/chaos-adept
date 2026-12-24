@@ -1,0 +1,6 @@
+build=success servertest=success clienttest=success fullpack=success
+branch=claude/item-sprites pr=62 sha=8cd22b03f71274be8031e60f90036eb0acb4d0e8 run=193
+fullpack: lock=ok
+fullpack: gametest=success
+fullpack: client=success
+fullpack: shaders=success

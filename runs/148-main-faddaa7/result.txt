@@ -1,6 +1,0 @@
-build=success servertest=success clienttest=success fullpack=cancelled
-branch=main pr= sha=faddaa744f32809b286710ba027b451287b09b3d run=148
-fullpack: lock=ok
-fullpack: gametest=success
-fullpack: client=success
-fullpack: shaders=success
